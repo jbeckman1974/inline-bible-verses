@@ -1,0 +1,1809 @@
+# Copyright (C) 2026 Joseph Beckman
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-27T17:27:18+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
+"X-Domain: inline-bible-verses\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: inline-bible-verses.php:3
+#: includes/class-admin.php:47
+#: includes/class-admin.php:48
+#: includes/class-admin.php:290
+msgid "Inline Bible Verses"
+msgstr ""
+
+#. Description of the plugin
+#: inline-bible-verses.php:4
+msgid "Preview Bible passages in posts and pages using translations you import. Export your library before deleting the plugin. Deletion removes verified imports and settings."
+msgstr ""
+
+#. Author of the plugin
+#: inline-bible-verses.php:6
+msgid "Joseph Beckman"
+msgstr ""
+
+#: includes/class-admin.php:31
+msgid "Activate the library on one site at a time."
+msgstr ""
+
+#: includes/class-admin.php:38
+msgid "Activate the library on one site at a time. Check table permissions, prefix length and compatibility."
+msgstr ""
+
+#: includes/class-admin.php:63
+#: includes/class-inspection.php:94
+#: includes/class-inspection.php:183
+msgid "Storage inspection"
+msgstr ""
+
+#: includes/class-admin.php:64
+msgid "Inspect storage to check the current site for missing, incomplete or unregistered translation tables. The report leaves your translations and reader settings unchanged. Follow the suggested action for each issue. Keep your backup and original files. A table name alone cannot confirm ownership."
+msgstr ""
+
+#: includes/class-admin.php:70
+msgid "Library"
+msgstr ""
+
+#: includes/class-admin.php:71
+msgid "Get more translations opens the public download guide on GitHub. Download one edition, then choose Import translation. The site keeps the importing account ID until the import finishes or is discarded."
+msgstr ""
+
+#: includes/class-admin.php:72
+msgid "Use HTTPS with JavaScript, Web Crypto and access to the WordPress REST API. Site settings access is required to manage translations. Import also requires upload permission. Downloads require export permission. Select one ZIP of USFM or USJ books or select the loose books together. The limits are 256 UTF-8 books, 8 MiB per book, 64 MiB total after opening and 68 MiB per ZIP. Use one edition in one format. Chapters and verses may start late or skip numbers. For a selection from a larger export, choose a separate partial edition and enter a different edition ID. Stored and Deflate ZIPs open in your browser. Extract multi-edition backups first. For annotated USFM, review the reading copy choices and any exclusions before staging. Verify their order and final verse numbers. Supply missing details for outside files. You are responsible for permission to use translations you add."
+msgstr ""
+
+#: includes/class-admin.php:73
+msgid "Choose Stage translation. If a request fails, note the step and any HTTP status for your administrator. After a pause, retry with the same files and details. Discard unfinished import clears partial work after confirmation. A staged copy leaves the current selection unchanged."
+msgstr ""
+
+#: includes/class-admin.php:74
+msgid "Choose Reload library. Search by title or code, or filter by language. Activate uses the available code shown. Check the default box to use that edition for untagged references too. Change the default and edit codes later in Reader settings. Switch back restores the previous copy."
+msgstr ""
+
+#: includes/class-admin.php:74
+msgid "In Manage translation, Deactivate stops previews for that edition and clears its code and default assignment. The books stay available for export or reactivation. Delete removes all revisions of that edition and any names unique to them. Built-in names and names you added stay available."
+msgstr ""
+
+#: includes/class-admin.php:80
+msgid "Backups and removal"
+msgstr ""
+
+#: includes/class-admin.php:81
+msgid "Choose Export USFM or Export USJ for a revision. Prepare for uninstall offers a ZIP of all retained revisions, including staged and previous copies. Keep it private. Import an individual edition ZIP directly. For a multi-edition backup, extract it and select all books from one edition folder at a time. Back up site settings separately."
+msgstr ""
+
+#: includes/class-admin.php:82
+msgid "Select a translation, choose Delete and then Confirm. This removes all its revisions and its registry record, and clears its citation code and default selection. Press Escape to cancel. To delete a whole language, clear the search, filter by that language and choose Delete language. Finish or discard a paused import first. Deactivation preserves imports and settings. WordPress Delete removes verified copies and settings. If ownership cannot be verified, resolve the warning before retrying."
+msgstr ""
+
+#: includes/class-admin.php:88
+msgid "References"
+msgstr ""
+
+#: includes/class-admin.php:89
+msgid "Type a reference such as Luke 3:16 or John 4:3–5:10 (KJV). Choose a default and assign each translation code under Reader settings. Missing, ambiguous or invalid references stay plain. Display labels can preserve the original or use full, abbreviated or short book names. On WordPress 6.7 or later, try an individual published post. To include Pages, enable Show scripture previews on Pages in Reading and save. Hover or focus for a preview, then click, tap or press Enter to read. Use Read full passage for a longer selection. At high zoom, press Enter to give the passage more room. Tab to the text to scroll, then Tab again to continue. Press Escape or choose Close to return. Use Scripture check in the editor to keep a single occurrence as plain text or restore its preview. Automatic detection never resaves posts. Deactivate the plugin to show the saved references and any translation codes as ordinary text. Refresh page caches and check as a signed-out visitor. Settings, imported copies and individual exclusions are retained. The reader follows the site theme by default. Under Appearance choose a light or dark palette, adjust colors and size, or remove the appearance override to restore the theme."
+msgstr ""
+
+#: includes/class-admin.php:118
+msgid "The revision uses a different translation code. Clear the existing assignment in Reader settings and save before switching revisions."
+msgstr ""
+
+#: includes/class-admin.php:120
+msgid "Translation activated without a citation code. Set it as the default or assign a free code in Reader settings to enable previews."
+msgstr ""
+
+#: includes/class-admin.php:122
+msgid "Translation deactivated. You can still export it or activate it again. Check your default and citation codes in Reader settings."
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "Translation activated. Review its citation code and default status below."
+msgstr ""
+
+#: includes/class-admin.php:126
+msgid "Default translation saved. Check an untagged reference in a published post."
+msgstr ""
+
+#: includes/class-admin.php:128
+msgid "The source is active, but reader settings could not be saved. Review the default and codes in Reader settings."
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "Source verified and selected. Review the default and codes in Reader settings."
+msgstr ""
+
+#: includes/class-admin.php:132
+msgid "The stored copy failed verification. Keep the current source and restore a verified backup."
+msgstr ""
+
+#: includes/class-admin.php:134
+msgid "Translation data deleted."
+msgstr ""
+
+#: includes/class-admin.php:136
+msgid "Could not update reader settings. No translations were deleted. Check the saved settings and try again."
+msgstr ""
+
+#: includes/class-admin.php:138
+msgid "A table no longer matches its ownership record. Check the database backup and table ownership before trying again."
+msgstr ""
+
+#: includes/class-admin.php:140
+msgid "Removal did not finish. Check table permissions, reload the library and repeat the confirmed removal to finish cleanup."
+msgstr ""
+
+#: includes/class-admin.php:142
+msgid "The library is incomplete. Restore the catalog or finish the interrupted removal."
+msgstr ""
+
+#: includes/class-admin.php:144
+msgid "Finish or discard the unfinished import before removing its translation or language."
+msgstr ""
+
+#: includes/class-admin.php:146
+msgid "Another operation is in progress. Refresh the page and retry."
+msgstr ""
+
+#: includes/class-admin.php:148
+msgid "Choose a verified copy in the translation library. If none is available, restore a backup or import a new edition."
+msgstr ""
+
+#: includes/class-admin.php:150
+msgid "Operation stopped. Reload the library and check the approved source, available space and database permissions."
+msgstr ""
+
+#: includes/class-admin.php:265
+msgid "This action is not authorized. Reload the library and try again."
+msgstr ""
+
+#: includes/class-admin.php:291
+msgid "Translation library"
+msgstr ""
+
+#: includes/class-admin.php:313
+msgid "The library could not load. Check the registry, ownership labels and catalog against a trusted backup."
+msgstr ""
+
+#: includes/class-admin.php:322
+#: includes/class-preferences.php:80
+msgid "Reader settings"
+msgstr ""
+
+#: includes/class-booklist.php:37
+msgid "Tobit"
+msgstr ""
+
+#: includes/class-booklist.php:38
+msgid "Judith"
+msgstr ""
+
+#: includes/class-booklist.php:39
+msgid "Greek Esther"
+msgstr ""
+
+#: includes/class-booklist.php:40
+msgid "Wisdom of Solomon"
+msgstr ""
+
+#: includes/class-booklist.php:41
+msgid "Sirach"
+msgstr ""
+
+#: includes/class-booklist.php:42
+msgid "Baruch"
+msgstr ""
+
+#: includes/class-booklist.php:43
+msgid "Letter of Jeremiah"
+msgstr ""
+
+#: includes/class-booklist.php:44
+msgid "Song of the Three Young Men"
+msgstr ""
+
+#: includes/class-booklist.php:45
+msgid "Susanna"
+msgstr ""
+
+#: includes/class-booklist.php:46
+msgid "Bel and the Dragon"
+msgstr ""
+
+#: includes/class-booklist.php:47
+msgid "1 Maccabees"
+msgstr ""
+
+#: includes/class-booklist.php:48
+msgid "2 Maccabees"
+msgstr ""
+
+#: includes/class-booklist.php:49
+msgid "3 Maccabees"
+msgstr ""
+
+#: includes/class-booklist.php:50
+msgid "4 Maccabees"
+msgstr ""
+
+#: includes/class-booklist.php:51
+msgid "1 Esdras"
+msgstr ""
+
+#: includes/class-booklist.php:52
+msgid "2 Esdras"
+msgstr ""
+
+#: includes/class-booklist.php:53
+msgid "Prayer of Manasseh"
+msgstr ""
+
+#: includes/class-booklist.php:54
+msgid "Psalm 151"
+msgstr ""
+
+#: includes/class-booklist.php:55
+msgid "Odes"
+msgstr ""
+
+#: includes/class-booklist.php:56
+msgid "Apocalypse of Ezra"
+msgstr ""
+
+#: includes/class-booklist.php:57
+msgid "5 Ezra"
+msgstr ""
+
+#: includes/class-booklist.php:58
+msgid "6 Ezra"
+msgstr ""
+
+#: includes/class-booklist.php:59
+msgid "Greek Daniel"
+msgstr ""
+
+#: includes/class-booklist.php:60
+msgid "Psalms 152–155"
+msgstr ""
+
+#: includes/class-booklist.php:61
+msgid "2 Baruch"
+msgstr ""
+
+#: includes/class-booklist.php:62
+msgid "Letter of Baruch"
+msgstr ""
+
+#: includes/class-booklist.php:63
+msgid "Jubilees"
+msgstr ""
+
+#: includes/class-booklist.php:64
+msgid "Enoch"
+msgstr ""
+
+#: includes/class-booklist.php:65
+msgid "1 Meqabyan"
+msgstr ""
+
+#: includes/class-booklist.php:66
+msgid "2 Meqabyan"
+msgstr ""
+
+#: includes/class-booklist.php:67
+msgid "3 Meqabyan"
+msgstr ""
+
+#: includes/class-booklist.php:68
+msgid "Reproof"
+msgstr ""
+
+#: includes/class-booklist.php:69
+msgid "4 Baruch"
+msgstr ""
+
+#: includes/class-booklist.php:70
+msgid "Letter to the Laodiceans"
+msgstr ""
+
+#: includes/class-booklist.php:105
+msgid "Untitled book"
+msgstr ""
+
+#: includes/class-bookreview.php:165
+msgid "Undo"
+msgstr ""
+
+#: includes/class-bookreview.php:165
+msgid "Disable"
+msgstr ""
+
+#. translators: 1: distinct books in active translations, 2: conflicting names.
+#: includes/class-bookreview.php:227
+#, php-format
+msgid "Books in active translations %1$d · Names to review %2$d"
+msgstr ""
+
+#. translators: 1: all supported books, 2: conflicting names.
+#: includes/class-bookreview.php:229
+#, php-format
+msgid "Supported books %1$d · Names to review %2$d"
+msgstr ""
+
+#: includes/class-bookreview.php:231
+msgid "Book names"
+msgstr ""
+
+#: includes/class-bookreview.php:232
+msgid "Show all supported books"
+msgstr ""
+
+#: includes/class-bookreview.php:233
+msgid "Apply filter"
+msgstr ""
+
+#: includes/class-bookreview.php:236
+msgid "Book names updated. Check the enabled languages in Reader settings."
+msgstr ""
+
+#: includes/class-bookreview.php:236
+msgid "No change. Reload and check the language, book and name. You can save up to 512 changes."
+msgstr ""
+
+#: includes/class-bookreview.php:238
+msgid "No active translations. Activate a translation or select Show all supported books to review names."
+msgstr ""
+
+#: includes/class-bookreview.php:242
+msgid "Shared book names and abbreviations"
+msgstr ""
+
+#: includes/class-bookreview.php:246
+msgid "References using these names stay plain. Choose Disable below for each unwanted meaning. Previews resume when only one book matches."
+msgstr ""
+
+#: includes/class-bookreview.php:248
+msgid "Select Show all supported books to compare meanings outside your active translations."
+msgstr ""
+
+#: includes/class-bookreview.php:252
+msgid "Each change applies to the chosen book and language across all editions. Exports keep the original names."
+msgstr ""
+
+#: includes/class-bookreview.php:255
+msgid "Name"
+msgstr ""
+
+#: includes/class-bookreview.php:255
+#: includes/class-bookreview.php:338
+#: includes/class-editionbrowser.php:230
+#: includes/class-inspection.php:150
+msgid "Language"
+msgstr ""
+
+#: includes/class-bookreview.php:255
+#: includes/class-bookreview.php:342
+msgid "Book"
+msgstr ""
+
+#: includes/class-bookreview.php:255
+msgid "Source"
+msgstr ""
+
+#: includes/class-bookreview.php:255
+msgid "Action"
+msgstr ""
+
+#: includes/class-bookreview.php:266
+#: includes/class-bookreview.php:296
+msgid "Added here"
+msgstr ""
+
+#: includes/class-bookreview.php:266
+msgid "Disabled here"
+msgstr ""
+
+#: includes/class-bookreview.php:270
+msgid "Add a book name"
+msgstr ""
+
+#: includes/class-bookreview.php:272
+#: includes/class-transferspanel.php:95
+msgid "Language tag"
+msgstr ""
+
+#: includes/class-bookreview.php:276
+#: includes/class-referencedemo.php:129
+msgid "Book identifier"
+msgstr ""
+
+#: includes/class-bookreview.php:280
+msgid "Name or abbreviation"
+msgstr ""
+
+#: includes/class-bookreview.php:280
+msgid "Add name"
+msgstr ""
+
+#: includes/class-bookreview.php:281
+msgid "Use a lowercase tag such as de, an uppercase identifier such as JHN and a literal name such as Johannes. Enable the language under Reader settings. To restore a disabled name, choose Undo."
+msgstr ""
+
+#: includes/class-bookreview.php:295
+msgid "Built in"
+msgstr ""
+
+#: includes/class-bookreview.php:336
+msgid "Review a book"
+msgstr ""
+
+#: includes/class-bookreview.php:346
+msgid "Show names"
+msgstr ""
+
+#: includes/class-bookreview.php:368
+msgid "Alternate name. Confirm its language with Add name to use it."
+msgstr ""
+
+#: includes/class-editionbrowser.php:42
+msgid "Import translation"
+msgstr ""
+
+#: includes/class-editionbrowser.php:53
+msgid "Staged"
+msgstr ""
+
+#: includes/class-editionbrowser.php:54
+msgid "Active"
+msgstr ""
+
+#: includes/class-editionbrowser.php:55
+msgid "Default"
+msgstr ""
+
+#: includes/class-editionbrowser.php:56
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-editionbrowser.php:65
+msgid "Get more translations"
+msgstr ""
+
+#: includes/class-editionbrowser.php:66
+msgid "About translation downloads"
+msgstr ""
+
+#: includes/class-editionbrowser.php:67
+msgid "Translations are not included, but there are many public domain versions available for free download online."
+msgstr ""
+
+#. translators: %s: Public GitHub repository URL.
+#: includes/class-editionbrowser.php:69
+#, php-format
+msgid "Visit %s for more translations and languages."
+msgstr ""
+
+#: includes/class-editionbrowser.php:80
+msgid "Download the English King James Version"
+msgstr ""
+
+#: includes/class-editionbrowser.php:85
+msgid "Available with the first public release. You can import your own ZIP now."
+msgstr ""
+
+#: includes/class-editionbrowser.php:157
+msgid "Some translations are incomplete or unavailable. Check the affected editions and your backup before deleting anything. Tables with uncertain ownership are preserved."
+msgstr ""
+
+#: includes/class-editionbrowser.php:161
+#: includes/class-preferences.php:289
+msgid "Translations"
+msgstr ""
+
+#: includes/class-editionbrowser.php:163
+msgid "Search translations"
+msgstr ""
+
+#: includes/class-editionbrowser.php:163
+msgid "Search by title, code or language"
+msgstr ""
+
+#: includes/class-editionbrowser.php:164
+msgid "Filter by language"
+msgstr ""
+
+#: includes/class-editionbrowser.php:164
+msgid "All languages"
+msgstr ""
+
+#: includes/class-editionbrowser.php:175
+msgid "No matching translations."
+msgstr ""
+
+#: includes/class-editionbrowser.php:175
+msgid "No translations imported yet."
+msgstr ""
+
+#: includes/class-editionbrowser.php:182
+msgid "No matches"
+msgstr ""
+
+#: includes/class-editionbrowser.php:182
+msgid "Try a different title, code or language."
+msgstr ""
+
+#: includes/class-editionbrowser.php:183
+msgid "Clear filters"
+msgstr ""
+
+#: includes/class-editionbrowser.php:185
+msgid "Import your first translation"
+msgstr ""
+
+#: includes/class-editionbrowser.php:186
+msgid "Select a translation ZIP or all the USFM or USJ books for one edition. Review it before activating it for readers."
+msgstr ""
+
+#: includes/class-editionbrowser.php:226
+#: includes/class-transferspanel.php:100
+msgid "Edition details"
+msgstr ""
+
+#: includes/class-editionbrowser.php:231
+#: includes/class-transferspanel.php:96
+msgid "Citation code"
+msgstr ""
+
+#: includes/class-editionbrowser.php:231
+msgid "Unassigned"
+msgstr ""
+
+#. translators: %d: number of books in this revision.
+#: includes/class-editionbrowser.php:233
+#, php-format
+msgid "%d book"
+msgid_plural "%d books"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-editionbrowser.php:234
+#: includes/class-transferspanel.php:107
+msgid "Coverage"
+msgstr ""
+
+#: includes/class-editionbrowser.php:235
+#: includes/class-inspection.php:151
+#: includes/class-transferspanel.php:106
+msgid "Revision"
+msgstr ""
+
+#: includes/class-editionbrowser.php:237
+msgid "This revision has no verified copy. Restore a backup or import the books as a new edition."
+msgstr ""
+
+#: includes/class-editionbrowser.php:241
+msgid "Restore the original title and book names before exporting."
+msgstr ""
+
+#: includes/class-editionbrowser.php:260
+#: includes/class-referencedemo.php:115
+msgid "Default translation"
+msgstr ""
+
+#: includes/class-editionbrowser.php:260
+msgid "Active translation"
+msgstr ""
+
+#: includes/class-editionbrowser.php:261
+msgid "Ready to activate"
+msgstr ""
+
+#: includes/class-editionbrowser.php:264
+msgid "This revision uses a different translation code. To switch, clear the current code in Reader settings and save first. References using the old code will stay plain."
+msgstr ""
+
+#. translators: %s: Translation citation code.
+#: includes/class-editionbrowser.php:270
+#, php-format
+msgid "Activate to show previews for references like John 4:3 (%s)."
+msgstr ""
+
+#. translators: %s: Translation citation code.
+#: includes/class-editionbrowser.php:273
+#, php-format
+msgid "Readers see this edition for John 4:3 (%s)."
+msgstr ""
+
+#: includes/class-editionbrowser.php:277
+msgid "No citation code assigned. To enable tagged references, assign an available code to the active edition in Reader settings."
+msgstr ""
+
+#: includes/class-editionbrowser.php:281
+msgid "Activation replaces the current revision of this edition and keeps its existing assignments."
+msgstr ""
+
+#: includes/class-editionbrowser.php:286
+msgid "References without a code, like John 4:3, use this translation."
+msgstr ""
+
+#. translators: %s: translation code.
+#: includes/class-editionbrowser.php:317
+#, php-format
+msgid "Use %s for references without a code, like John 4:3"
+msgstr ""
+
+#. translators: %s: current default citation code.
+#: includes/class-editionbrowser.php:321
+#, php-format
+msgid "This replaces %s as the default."
+msgstr ""
+
+#: includes/class-editionbrowser.php:321
+msgid "This changes the current default."
+msgstr ""
+
+#. translators: %s: translation code.
+#: includes/class-editionbrowser.php:327
+#, php-format
+msgid "Activate %s"
+msgstr ""
+
+#: includes/class-editionbrowser.php:329
+msgid "Deactivate"
+msgstr ""
+
+#. translators: %s: translation code.
+#: includes/class-editionbrowser.php:332
+#, php-format
+msgid "Set %s as default"
+msgstr ""
+
+#: includes/class-editionbrowser.php:334
+msgid "Switch back"
+msgstr ""
+
+#: includes/class-inspection.php:55
+msgid "Inline Bible Verses found a storage issue during maintenance."
+msgstr ""
+
+#: includes/class-inspection.php:56
+msgid "Review storage"
+msgstr ""
+
+#: includes/class-inspection.php:95
+msgid "Checks this site’s registry, ownership labels and row counts. This report does not change your data or verify the text."
+msgstr ""
+
+#: includes/class-inspection.php:98
+msgid "Inspect storage"
+msgstr ""
+
+#: includes/class-inspection.php:102
+msgid "Recheck and clear notice if resolved"
+msgstr ""
+
+#: includes/class-inspection.php:106
+msgid "The inspection request expired. Please try again."
+msgstr ""
+
+#: includes/class-inspection.php:111
+msgid "Optional checks run during scheduled WordPress Site Health maintenance. Only a notice is saved if an administrator needs to review a problem."
+msgstr ""
+
+#: includes/class-inspection.php:114
+msgid "Disable checks during Site Health maintenance"
+msgstr ""
+
+#: includes/class-inspection.php:115
+msgid "Enable checks during Site Health maintenance"
+msgstr ""
+
+#: includes/class-inspection.php:127
+msgid "Storage needs attention. Back up the database before making any changes."
+msgstr ""
+
+#: includes/class-inspection.php:128
+msgid "No storage issues found."
+msgstr ""
+
+#: includes/class-inspection.php:130
+msgid "The registry is unavailable. Restore the registry and translation tables from the same backup."
+msgstr ""
+
+#: includes/class-inspection.php:133
+msgid "Some records could not be checked. Ask your host to verify the database and compare it with a trusted backup."
+msgstr ""
+
+#: includes/class-inspection.php:148
+msgid "Physical table"
+msgstr ""
+
+#: includes/class-inspection.php:149
+msgid "Edition"
+msgstr ""
+
+#: includes/class-inspection.php:152
+msgid "Registration"
+msgstr ""
+
+#: includes/class-inspection.php:153
+msgid "Ownership"
+msgstr ""
+
+#: includes/class-inspection.php:154
+msgid "Rows found / expected"
+msgstr ""
+
+#: includes/class-inspection.php:155
+msgid "Recommended action"
+msgstr ""
+
+#: includes/class-inspection.php:158
+msgid "Registered"
+msgstr ""
+
+#: includes/class-inspection.php:159
+msgid "Pending import"
+msgstr ""
+
+#: includes/class-inspection.php:160
+msgid "Registered with pending import"
+msgstr ""
+
+#: includes/class-inspection.php:161
+msgid "Unregistered"
+msgstr ""
+
+#: includes/class-inspection.php:162
+msgid "Catalog only"
+msgstr ""
+
+#: includes/class-inspection.php:163
+msgid "Catalog entry missing"
+msgstr ""
+
+#: includes/class-inspection.php:164
+msgid "Book labels missing or damaged"
+msgstr ""
+
+#: includes/class-inspection.php:165
+msgid "Removal interrupted"
+msgstr ""
+
+#: includes/class-inspection.php:166
+msgid "Registration incomplete"
+msgstr ""
+
+#: includes/class-inspection.php:167
+msgid "Row count mismatch"
+msgstr ""
+
+#: includes/class-inspection.php:168
+msgid "Matches"
+msgstr ""
+
+#: includes/class-inspection.php:169
+msgid "Label missing"
+msgstr ""
+
+#: includes/class-inspection.php:170
+msgid "Conflict"
+msgstr ""
+
+#: includes/class-inspection.php:171
+msgid "Table missing"
+msgstr ""
+
+#: includes/class-inspection.php:172
+msgid "Unverified"
+msgstr ""
+
+#: includes/class-inspection.php:175
+msgid "No action needed."
+msgstr ""
+
+#: includes/class-inspection.php:176
+msgid "Resume with the same files or discard the unfinished import in the library."
+msgstr ""
+
+#: includes/class-inspection.php:177
+msgid "Restore a matching backup or reimport a verified edition."
+msgstr ""
+
+#: includes/class-inspection.php:178
+msgid "Preserve this table. Verify its origin against a trusted backup before any change."
+msgstr ""
+
+#: includes/class-inspection.php:179
+msgid "Check the catalog and registry against a backup before retrying removal."
+msgstr ""
+
+#: includes/class-inspection.php:180
+msgid "Check the site’s import permissions and catalog against a trusted backup."
+msgstr ""
+
+#: includes/class-librarypanel.php:63
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-librarypanel.php:78
+msgid "Delete"
+msgstr ""
+
+#: includes/class-librarypanel.php:78
+msgid "Delete language"
+msgstr ""
+
+#: includes/class-librarypanel.php:88
+msgid "Confirm"
+msgstr ""
+
+#: includes/class-librarypanel.php:110
+msgid "Manage translation"
+msgstr ""
+
+#: includes/class-librarypanel.php:112
+msgid "One book file"
+msgstr ""
+
+#: includes/class-librarypanel.php:112
+msgid "One file per book in a ZIP"
+msgstr ""
+
+#. translators: %s: Citation code of the current default translation.
+#: includes/class-librarypanel.php:126
+#, php-format
+msgid "%s (default)"
+msgstr ""
+
+#. translators: 1: Number of stored revisions, 2: Translation code.
+#: includes/class-librarypanel.php:131
+#, php-format
+msgid "Delete all %1$d revisions of %2$s?"
+msgstr ""
+
+#. translators: %s: Translation code.
+#: includes/class-librarypanel.php:134
+#, php-format
+msgid "Delete %s?"
+msgstr ""
+
+#: includes/class-librarypanel.php:149
+msgid "Restore hidden translations before deleting this language."
+msgstr ""
+
+#. translators: 1: Number of editions, 2: Exact language tag.
+#: includes/class-librarypanel.php:153
+#, php-format
+msgid "Delete %1$d edition in %2$s?"
+msgid_plural "Delete all %1$d editions in %2$s?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-librarypanel.php:163
+msgid "The catalog is missing an imported revision or a removal was interrupted. Restore the catalog or complete removal before exporting all."
+msgstr ""
+
+#: includes/class-librarypanel.php:167
+msgid "No imported copies to download. Keep your original files separately."
+msgstr ""
+
+#: includes/class-librarypanel.php:172
+msgid "Restore the missing titles and book names before exporting all translations."
+msgstr ""
+
+#: includes/class-librarypanel.php:177
+msgid "Download all retained revisions as a ZIP up to 128 MiB. For larger libraries, export revisions separately. Keep backups private and restore one edition at a time."
+msgstr ""
+
+#: includes/class-librarypanel.php:190
+#: includes/class-librarypanel.php:197
+msgid "Prepare for uninstall"
+msgstr ""
+
+#: includes/class-librarypanel.php:198
+msgid "Would you like to export your translations first? Back up the whole site for settings and recovery. Deactivation keeps your data. WordPress Delete removes all imported revisions and preferences without another export prompt."
+msgstr ""
+
+#: includes/class-librarypanel.php:201
+msgid "Deactivate and return to Plugins"
+msgstr ""
+
+#: includes/class-librarypanel.php:201
+msgid "I saved the translations I need or choose to continue without exporting."
+msgstr ""
+
+#: includes/class-preferences.php:81
+msgid "Select an active edition for untagged references. Expand Edit translation codes to assign suffixes. Leave a code blank to keep that suffix plain. Choose a reference language separately from the translation. Enable up to 11 more languages. Commas are optional and colons always work. Review overlapping names under Book names. An ambiguous name stays plain until its meaning is clear. Original labels and plain names are the defaults. Use one reference to test labels, marks and the opening length. Joined verses count as one entry."
+msgstr ""
+
+#: includes/class-preferences.php:82
+msgid "The Book names section lists each book in your active translations once. Select Show all supported books to review other titles. This filter only changes the list on this screen."
+msgstr ""
+
+#: includes/class-preferences.php:83
+msgid "Posts are eligible by default. To include published WordPress Pages, select Show scripture previews on Pages under Reading, then Save changes. This also enables Scripture check in Page editors. Clear the checkbox and save to return to Posts only. Neither choice changes the saved text."
+msgstr ""
+
+#: includes/class-preferences.php:84
+msgid "Preview changes and Reset appearance do not save. The site theme, empty overrides and three opening entries are the defaults. Save changes applies the entire form. If your form expired, reload and check the active editions. Clear external page caches after changes and verify a signed-out post."
+msgstr ""
+
+#: includes/class-preferences.php:85
+msgid "Persistent passage caching is off by default. Enable it only for a trusted WordPress object cache. Any selected edition can be cached for five minutes. The reader already shares work within a post. It can group nearby verses in a WordPress copy. An external cache can add time, so compare the same post with this setting off and on. Without a provider the reader uses the active source."
+msgstr ""
+
+#: includes/class-preferences.php:99
+msgid "Reader settings saved. Check a signed-out post and refresh any external page caches."
+msgstr ""
+
+#: includes/class-preferences.php:100
+msgid "Preview only. Save changes to apply these settings."
+msgstr ""
+
+#: includes/class-preferences.php:101
+msgid "Site appearance restored in the preview. Save changes to apply it."
+msgstr ""
+
+#: includes/class-preferences.php:102
+msgid "This form expired or the library changed. Reload and try again."
+msgstr ""
+
+#: includes/class-preferences.php:103
+msgid "Choose up to 12 reference languages including the default."
+msgstr ""
+
+#: includes/class-preferences.php:104
+msgid "Assign up to 32 unique codes. Use the edition code or add a suffix such as -ES. Nothing was saved."
+msgstr ""
+
+#: includes/class-preferences.php:105
+msgid "Check the preset, dimensions and six-digit colors. Text and accent need 4.5:1 contrast with the background and border needs 3:1. Nothing was saved."
+msgstr ""
+
+#: includes/class-preferences.php:106
+msgid "Restore the missing editions or confirm removal of their settings. Nothing was saved."
+msgstr ""
+
+#: includes/class-preferences.php:107
+msgid "Check the fields and active editions, then try again. Nothing was saved."
+msgstr ""
+
+#: includes/class-preferences.php:108
+msgid "Check the catalog, database permissions and saved settings before trying again."
+msgstr ""
+
+#: includes/class-preferences.php:147
+msgid "None · keep untagged text plain"
+msgstr ""
+
+#: includes/class-preferences.php:152
+msgid "The default handles untagged references such as Luke 3:16 in published Posts and, if enabled under Reading, Pages. Save changes to apply your choices."
+msgstr ""
+
+#: includes/class-preferences.php:156
+msgid "Unavailable editions"
+msgstr ""
+
+#: includes/class-preferences.php:158
+msgid "Remove unavailable selections when I save"
+msgstr ""
+
+#: includes/class-preferences.php:164
+msgid "Edit translation codes"
+msgstr ""
+
+#: includes/class-preferences.php:165
+msgid "Enter KJV to recognize (KJV). Leave blank to keep that suffix plain. For duplicates use distinct codes such as DEMO-EN and DEMO-ES. Up to 32 codes, 2–16 characters each."
+msgstr ""
+
+#: includes/class-preferences.php:176
+msgid "Reading"
+msgstr ""
+
+#: includes/class-preferences.php:177
+msgid "Show scripture previews on Pages"
+msgstr ""
+
+#: includes/class-preferences.php:178
+msgid "Off by default. Include individual published Pages alongside Posts and enable Scripture check in the Page editor. Archives, excerpts and password-protected content stay plain."
+msgstr ""
+
+#: includes/class-preferences.php:181
+msgid "Book labels"
+msgstr ""
+
+#: includes/class-preferences.php:183
+msgid "As written"
+msgstr ""
+
+#: includes/class-preferences.php:184
+msgid "Full"
+msgstr ""
+
+#: includes/class-preferences.php:185
+msgid "Abbreviated"
+msgstr ""
+
+#: includes/class-preferences.php:186
+msgid "Short"
+msgstr ""
+
+#: includes/class-preferences.php:189
+msgid "Opening entries (1–10)"
+msgstr ""
+
+#: includes/class-preferences.php:190
+msgid "Show three by default. Joined verses count once. Readers can expand the rest."
+msgstr ""
+
+#: includes/class-preferences.php:191
+msgid "Show pronunciation marks"
+msgstr ""
+
+#: includes/class-preferences.php:192
+msgid "Off by default. Use marked names where supplied. Ordinary accents stay visible."
+msgstr ""
+
+#: includes/class-preferences.php:197
+msgid "Appearance"
+msgstr ""
+
+#: includes/class-preferences.php:200
+msgid "Color preset"
+msgstr ""
+
+#: includes/class-preferences.php:202
+msgid "Use site theme"
+msgstr ""
+
+#: includes/class-preferences.php:203
+msgid "Light"
+msgstr ""
+
+#: includes/class-preferences.php:204
+msgid "Dark"
+msgstr ""
+
+#: includes/class-preferences.php:207
+msgid "Leave overrides blank for defaults. Custom colors use #RRGGBB. With the site theme, any custom color starts from the light palette."
+msgstr ""
+
+#: includes/class-preferences.php:209
+msgid "Text"
+msgstr ""
+
+#: includes/class-preferences.php:210
+msgid "Background"
+msgstr ""
+
+#: includes/class-preferences.php:211
+msgid "Accent"
+msgstr ""
+
+#: includes/class-preferences.php:212
+msgid "Border"
+msgstr ""
+
+#: includes/class-preferences.php:218
+msgid "Width (280–720 px)"
+msgstr ""
+
+#: includes/class-preferences.php:219
+msgid "Side spacing (8–32 px)"
+msgstr ""
+
+#: includes/class-preferences.php:224
+msgid "Reset appearance"
+msgstr ""
+
+#: includes/class-preferences.php:241
+msgid "Enter one complete reference in the selected book language."
+msgstr ""
+
+#: includes/class-preferences.php:262
+msgid "Choose a default translation or try a reference with an assigned code."
+msgstr ""
+
+#: includes/class-preferences.php:266
+msgid "Translation unavailable. Check the active source and code. The reference will stay plain."
+msgstr ""
+
+#: includes/class-preferences.php:270
+msgid "The sample could not load. Check the source in the Library."
+msgstr ""
+
+#: includes/class-preferences.php:276
+msgid "Passage unavailable. Check the chapter, range and edition coverage."
+msgstr ""
+
+#: includes/class-preferences.php:288
+#: includes/class-preferences.php:303
+msgid "Preview changes"
+msgstr ""
+
+#: includes/class-preferences.php:290
+msgid "Manage library"
+msgstr ""
+
+#: includes/class-preferences.php:296
+msgid "Performance"
+msgstr ""
+
+#: includes/class-preferences.php:297
+msgid "Use persistent passage caching"
+msgstr ""
+
+#: includes/class-preferences.php:298
+msgid "Off by default. An external object cache can reuse passage text for five minutes for all selected editions. Nearby verses can load together even with this off."
+msgstr ""
+
+#: includes/class-preferences.php:299
+msgid "WordPress reports an external object cache."
+msgstr ""
+
+#: includes/class-preferences.php:299
+msgid "No external cache detected. The reader uses the verified WordPress copy."
+msgstr ""
+
+#: includes/class-preferences.php:300
+msgid "Reader preview"
+msgstr ""
+
+#: includes/class-preferences.php:301
+msgid "Sample reference"
+msgstr ""
+
+#: includes/class-preferences.php:302
+msgid "Try a reference in any enabled language. Leave blank for an example. The sample is never saved."
+msgstr ""
+
+#: includes/class-preferences.php:304
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-preferences.php:311
+msgid "The preview uses the form values and available width. Check the published theme separately. Site filters can override preferences."
+msgstr ""
+
+#: includes/class-referencedemo.php:23
+msgid "English"
+msgstr ""
+
+#: includes/class-referencedemo.php:24
+msgid "Spanish"
+msgstr ""
+
+#: includes/class-referencedemo.php:25
+msgid "German"
+msgstr ""
+
+#: includes/class-referencedemo.php:26
+msgid "French"
+msgstr ""
+
+#: includes/class-referencedemo.php:27
+msgid "Italian"
+msgstr ""
+
+#: includes/class-referencedemo.php:28
+msgid "Simplified Chinese"
+msgstr ""
+
+#: includes/class-referencedemo.php:29
+msgid "Traditional Chinese"
+msgstr ""
+
+#: includes/class-referencedemo.php:101
+msgid "Default reference language"
+msgstr ""
+
+#: includes/class-referencedemo.php:105
+msgid "Chapter and verse separator"
+msgstr ""
+
+#: includes/class-referencedemo.php:106
+msgid "Colon (3:16)"
+msgstr ""
+
+#: includes/class-referencedemo.php:106
+msgid "Comma (3,16)"
+msgstr ""
+
+#: includes/class-referencedemo.php:108
+msgid "Also recognize commas when the colon is preferred"
+msgstr ""
+
+#: includes/class-referencedemo.php:109
+msgid "Colons always work. Choosing a comma also enables it for recognition. Original punctuation stays as written."
+msgstr ""
+
+#: includes/class-referencedemo.php:110
+msgid "Additional reference languages"
+msgstr ""
+
+#: includes/class-referencedemo.php:114
+msgid "Choose up to 11 more. The default is always included. Check overlapping names under Book names."
+msgstr ""
+
+#: includes/class-referencedemo.php:121
+#: assets/editor.js:31
+msgid "Plain text"
+msgstr ""
+
+#: includes/class-referencedemo.php:122
+msgid "Example in a post"
+msgstr ""
+
+#: includes/class-referencedemo.php:123
+msgid "Try a shorter name"
+msgstr ""
+
+#: includes/class-referencedemo.php:125
+msgid "Request the King James Version with (KJV)"
+msgstr ""
+
+#: includes/class-referencedemo.php:130
+msgid "Passage"
+msgstr ""
+
+#: includes/class-referencedemo.php:131
+msgid "Translation"
+msgstr ""
+
+#: includes/class-referencedemo.php:132
+msgid "Passage language"
+msgstr ""
+
+#: includes/class-referencedemo.php:133
+msgid "Also recognized"
+msgstr ""
+
+#: includes/class-referencedemo.php:135
+msgid "Chapter 3, verse 16"
+msgstr ""
+
+#: includes/class-referencedemo.php:137
+msgid "This example shows your choices. Use Preview changes to check the passage before saving."
+msgstr ""
+
+#: includes/class-transferspanel.php:38
+msgid "Transfer progress"
+msgstr ""
+
+#: includes/class-transferspanel.php:39
+msgid "Pause"
+msgstr ""
+
+#. translators: 1: Edition code, 2: imported rows, 3: total rows.
+#: includes/class-transferspanel.php:51
+#, php-format
+msgid "Unfinished import of %1$s (%2$d of %3$d rows). Choose Import translation to resume with the same files or discard this import."
+msgstr ""
+
+#: includes/class-transferspanel.php:56
+msgid "System checks"
+msgstr ""
+
+#: includes/class-transferspanel.php:58
+msgid "Check the InnoDB registry and database permissions."
+msgstr ""
+
+#: includes/class-transferspanel.php:61
+msgid "Use HTTPS for secure transfers."
+msgstr ""
+
+#: includes/class-transferspanel.php:63
+msgid "Transfers are unavailable. Check HTTPS, JavaScript, Web Crypto and access to the WordPress REST API."
+msgstr ""
+
+#: includes/class-transferspanel.php:65
+msgid "Import a translation"
+msgstr ""
+
+#: includes/class-transferspanel.php:66
+msgid "Select one ZIP containing all the books of a translation, or select the individual book files together. Use USFM or USJ. The ZIP limit is 68 MiB."
+msgstr ""
+
+#: includes/class-transferspanel.php:67
+msgid "Translation ZIP or USFM / USJ books"
+msgstr ""
+
+#: includes/class-transferspanel.php:69
+msgid "Annotated USFM"
+msgstr ""
+
+#: includes/class-transferspanel.php:70
+msgid "Create a plain reading copy from these books"
+msgstr ""
+
+#: includes/class-transferspanel.php:71
+msgid "Keep the Scripture text. Omit supported footnotes, word attributes, presentation styles and introductory files. Keep the original ZIP for notes and publisher terms."
+msgstr ""
+
+#: includes/class-transferspanel.php:73
+msgid "Import just these books as a separate partial edition"
+msgstr ""
+
+#: includes/class-transferspanel.php:74
+msgid "For a full restore, select the complete set. For an intentional selection, enter a different edition ID and a descriptive title."
+msgstr ""
+
+#: includes/class-transferspanel.php:78
+msgid "Refresh book names only"
+msgstr ""
+
+#: includes/class-transferspanel.php:79
+msgid "Recover names from an earlier import. Choose the original files and use the same edition details. The verses and your settings stay unchanged."
+msgstr ""
+
+#: includes/class-transferspanel.php:81
+#: assets/transfers.js:345
+msgid "Stage translation"
+msgstr ""
+
+#: includes/class-transferspanel.php:83
+msgid "Discard unfinished import"
+msgstr ""
+
+#: includes/class-transferspanel.php:85
+msgid "Reload library"
+msgstr ""
+
+#: includes/class-transferspanel.php:93
+msgid "Translation title"
+msgstr ""
+
+#: includes/class-transferspanel.php:94
+msgid "Translation ID"
+msgstr ""
+
+#: includes/class-transferspanel.php:97
+msgid "Edition ID"
+msgstr ""
+
+#: includes/class-transferspanel.php:98
+msgid "Numbering profile"
+msgstr ""
+
+#: includes/class-transferspanel.php:101
+msgid "Fill in the missing details. Verify the language, order and final verse of each book. Use lowercase IDs and language tags, and an uppercase citation code."
+msgstr ""
+
+#: includes/class-transferspanel.php:108
+msgid "Partial"
+msgstr ""
+
+#: includes/class-transferspanel.php:109
+msgid "Complete"
+msgstr ""
+
+#: includes/class-transferspanel.php:110
+msgid "Pronunciation marks"
+msgstr ""
+
+#: includes/class-transferspanel.php:111
+msgid "Keep text as written"
+msgstr ""
+
+#: includes/class-transferspanel.php:112
+msgid "Treat middle dots and stress marks as pronunciation"
+msgstr ""
+
+#: includes/class-transferspanel.php:128
+msgid "Export all USFM"
+msgstr ""
+
+#: includes/class-transferspanel.php:128
+msgid "Export USFM"
+msgstr ""
+
+#: includes/class-transferspanel.php:129
+msgid "Export all USJ"
+msgstr ""
+
+#: includes/class-transferspanel.php:129
+msgid "Export USJ"
+msgstr ""
+
+#: includes/Content/class-article.php:85
+#: assets/editor.js:375
+msgid "Close"
+msgstr ""
+
+#: includes/Content/class-article.php:100
+msgid "Read full passage"
+msgstr ""
+
+#: includes/Content/class-article.php:101
+msgid "Show less"
+msgstr ""
+
+#. translators: %d: chapter number in a scripture passage.
+#: includes/Content/class-article.php:112
+#, php-format
+msgid "Chapter %d"
+msgstr ""
+
+#: includes/Content/class-article.php:120
+#: assets/editor.js:39
+msgid "Omitted in this edition."
+msgstr ""
+
+#: includes/Content/class-editor.php:73
+#: assets/editor.js:16
+msgid "Scripture check"
+msgstr ""
+
+#: includes/Content/class-editor.php:74
+msgid "Use an enabled book name in a paragraph or list. Examples include John 4:30, Luke 3:16 (KJV) and, when enabled, Johannes 3,16. With a comma between chapter and verse, repeat the book and chapter for each separate verse. Open the dotted underline or use Scripture check. Keep as plain text affects only one occurrence. Select it again to restore the preview. Only Use site default removes a translation suffix. Unavailable translations and invalid references stay readable and never prevent publishing."
+msgstr ""
+
+#: uninstall.php:158
+msgid "Inline Bible Verses could not finish removing its tables. Check the registry, table ownership and database permissions before retrying. Restore missing ownership information from a trusted backup."
+msgstr ""
+
+#: assets/editor.js:14
+msgid "Keep as plain text"
+msgstr ""
+
+#: assets/editor.js:15
+msgid "Restore scripture preview"
+msgstr ""
+
+#: assets/editor.js:36
+msgid "Includes a verse omitted in this edition."
+msgstr ""
+
+#: assets/editor.js:37
+msgid "Scripture preview"
+msgstr ""
+
+#: assets/editor.js:41
+msgid "Check the chapter number."
+msgstr ""
+
+#: assets/editor.js:43
+msgid "Check the verse number."
+msgstr ""
+
+#: assets/editor.js:45
+msgid "The end of the range comes before its start."
+msgstr ""
+
+#: assets/editor.js:47
+msgid "Shorten this reference."
+msgstr ""
+
+#: assets/editor.js:50
+msgid "This edition does not include the entire reference."
+msgstr ""
+
+#: assets/editor.js:52
+msgid "This name is disabled or could mean more than one book. Use a different book name."
+msgstr ""
+
+#. translators: 1: first separate reference 2: second separate reference.
+#: assets/editor.js:57
+#, js-format
+msgid "To cite two verses, write “%1$s” and “%2$s”."
+msgstr ""
+
+#: assets/editor.js:59
+msgid "Repeat the book and chapter for each verse, or use a colon before a list of verses."
+msgstr ""
+
+#: assets/editor.js:61
+msgid "The translation code is ambiguous."
+msgstr ""
+
+#. translators: %s: translation code typed by the author.
+#: assets/editor.js:65
+#, js-format
+msgid "%s is unavailable. This reference will appear as plain text."
+msgstr ""
+
+#: assets/editor.js:67
+msgid "The site default is unavailable."
+msgstr ""
+
+#: assets/editor.js:358
+msgid "Use site default"
+msgstr ""
+
+#: assets/editor.js:361
+msgid "Choose translation"
+msgstr ""
+
+#. translators: 1: number of references 2: number of issues.
+#: assets/editor.js:400
+#, js-format
+msgid "References: %1$d. Issues: %2$d."
+msgstr ""
+
+#: assets/editor.js:401
+msgid "Some text was skipped. Check complex formatting in Visual mode."
+msgstr ""
+
+#: assets/editor.js:403
+msgid "Dotted lines mark scriptures. Open options with Alt+Shift+V at a reference, or select an entry below."
+msgstr ""
+
+#. translators: 1: occurrence number 2: the reference as written.
+#: assets/editor.js:416
+#, js-format
+msgid "Go to reference %1$d, %2$s"
+msgstr ""
+
+#. translators: 1: matching editions, 2: total editions.
+#: assets/library.js:162
+#, js-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: assets/library.js:190
+msgid "Activate and set as default"
+msgstr ""
+
+#: assets/transfers.js:46
+msgid "Choose a single translation ZIP or all USFM or USJ books in the same format."
+msgstr ""
+
+#: assets/transfers.js:48
+msgid "Choose one ZIP in one format for a single edition. Extract multi-edition backups first and restore one folder at a time."
+msgstr ""
+
+#: assets/transfers.js:50
+msgid "This ZIP is damaged or unsupported. Use a standard, unencrypted Stored or Deflate ZIP with books at the top level or inside one folder."
+msgstr ""
+
+#: assets/transfers.js:52
+msgid "This ZIP includes unsupported files. Choose an edition containing only USFM or USJ books."
+msgstr ""
+
+#: assets/transfers.js:54
+msgid "The ZIP exceeds 68 MiB. Select a smaller ZIP or choose the individual books together."
+msgstr ""
+
+#: assets/transfers.js:56
+msgid "Imports are limited to 256 books. Select fewer books for a partial edition."
+msgstr ""
+
+#: assets/transfers.js:58
+msgid "Each book must be 8 MiB or smaller. Choose a smaller reading copy."
+msgstr ""
+
+#: assets/transfers.js:60
+msgid "The files exceed 64 MiB after opening. Select fewer books for a partial edition."
+msgstr ""
+
+#: assets/transfers.js:62
+msgid "Save each book as UTF-8 text and try again."
+msgstr ""
+
+#: assets/transfers.js:64
+msgid "This browser cannot open Deflate ZIPs. Update the browser or select uncompressed reading books."
+msgstr ""
+
+#: assets/transfers.js:66
+msgid "Review the annotated USFM options above. Choose whether to create a plain reading copy before staging."
+msgstr ""
+
+#: assets/transfers.js:68
+msgid "Check the edition details. Select every file from just one translation, language and revision."
+msgstr ""
+
+#: assets/transfers.js:70
+msgid "Check that each file contains valid UTF-8 text and supported pronunciation marks."
+msgstr ""
+
+#: assets/transfers.js:72
+msgid "This export declares more books. Select all its files together to restore it, or choose a separate partial edition."
+msgstr ""
+
+#: assets/transfers.js:74
+msgid "Choose a different edition ID for this selection."
+msgstr ""
+
+#: assets/transfers.js:76
+msgid "Check the declared coverage, duplicate books and the order of chapters and verses. Gaps are allowed."
+msgstr ""
+
+#: assets/transfers.js:78
+msgid "Unsupported markup. Use the reading-text version of the book and keep your original."
+msgstr ""
+
+#: assets/transfers.js:81
+msgid "The reading data exceeds an import limit. Try a simpler reading copy or a partial edition."
+msgstr ""
+
+#: assets/transfers.js:82
+msgid "Check the file and edition limits. For ZIPs over 128 MiB, download one revision at a time."
+msgstr ""
+
+#: assets/transfers.js:84
+msgid "The original files, edition details or saved book names differ. Check them and retry. No names were changed."
+msgstr ""
+
+#: assets/transfers.js:86
+msgid "This revision has different content. Check the original or assign a new revision."
+msgstr ""
+
+#: assets/transfers.js:90
+msgid "Verification failed. Restore the original edition, labels or catalog and reload the library."
+msgstr ""
+
+#: assets/transfers.js:92
+msgid "Another import is unfinished. Resume with its original files or confirm that it can be discarded."
+msgstr ""
+
+#: assets/transfers.js:95
+msgid "Check permissions and sign in again. Reload the library before retrying."
+msgstr ""
+
+#: assets/transfers.js:97
+msgid "Another operation is in progress. Wait for it to finish and retry."
+msgstr ""
+
+#: assets/transfers.js:99
+msgid "Check database permissions and available space, then retry."
+msgstr ""
+
+#: assets/transfers.js:103
+msgid "Checking book names"
+msgstr ""
+
+#: assets/transfers.js:104
+msgid "Sending the book list"
+msgstr ""
+
+#: assets/transfers.js:105
+msgid "Sending verses"
+msgstr ""
+
+#: assets/transfers.js:106
+msgid "Checking the stored copy"
+msgstr ""
+
+#: assets/transfers.js:107
+msgid "Transfer"
+msgstr ""
+
+#. translators: 1: transfer step, 2: HTTP response status.
+#: assets/transfers.js:110
+#, js-format
+msgid "%1$s failed (HTTP %2$d). Check the site’s REST API and security logs before retrying."
+msgstr ""
+
+#. translators: %s: transfer step.
+#: assets/transfers.js:113
+#, js-format
+msgid "%s stopped before a response arrived. Check the connection and retry."
+msgstr ""
+
+#: assets/transfers.js:115
+msgid "Transfer stopped. Check the connection and REST API, then retry."
+msgstr ""
+
+#. translators: 1: transfer stage, 2: percentage complete.
+#: assets/transfers.js:133
+#, js-format
+msgid "%1$s %2$d%%"
+msgstr ""
+
+#: assets/transfers.js:167
+msgid "Stopped. Retry the transfer to continue."
+msgstr ""
+
+#: assets/transfers.js:170
+msgid "Retry import"
+msgstr ""
+
+#. translators: %d: number of Scripture books found.
+#: assets/transfers.js:255
+#, js-format
+msgid "Scripture books in this ZIP — %d."
+msgstr ""
+
+#. translators: %s: publisher files and introductory book identifiers.
+#: assets/transfers.js:259
+#, js-format
+msgid "Outside the reading copy — %s."
+msgstr ""
+
+#: assets/transfers.js:272
+msgid "Checking ZIP in this browser…"
+msgstr ""
+
+#: assets/transfers.js:301
+msgid "Checking books"
+msgstr ""
+
+#: assets/transfers.js:344
+msgid "Refresh book names"
+msgstr ""
+
+#. translators: %s: selected books and their final chapter and verse.
+#: assets/transfers.js:382
+#, js-format
+msgid "Last positions in reading order — %s"
+msgstr ""
+
+#. translators: %d: number of books checked.
+#: assets/transfers.js:384
+#, js-format
+msgid "Books checked — %d. Review the details before staging."
+msgstr ""
+
+#: assets/transfers.js:402
+msgid "Verifying the edition…"
+msgstr ""
+
+#: assets/transfers.js:436
+msgid "Staging rows"
+msgstr ""
+
+#: assets/transfers.js:451
+msgid "Checking the stored copy…"
+msgstr ""
+
+#: assets/transfers.js:484
+msgid "The saved book names already match these files."
+msgstr ""
+
+#: assets/transfers.js:487
+msgid "Book names restored. Reload the library to review them."
+msgstr ""
+
+#: assets/transfers.js:490
+msgid "Edition details restored. Reload the library to verify your selection."
+msgstr ""
+
+#: assets/transfers.js:493
+msgid "A verified copy already exists. Reload the library to review it."
+msgstr ""
+
+#: assets/transfers.js:494
+msgid "WordPress copy staged. Choose Reload library to review the edition, then activate it when ready."
+msgstr ""
+
+#: assets/transfers.js:498
+msgid "Discarding unfinished import…"
+msgstr ""
+
+#: assets/transfers.js:511
+msgid "Unfinished import discarded. Existing editions remain available."
+msgstr ""
+
+#: assets/transfers.js:531
+msgid "Checking the library…"
+msgstr ""
+
+#: assets/transfers.js:550
+msgid "Downloading rows"
+msgstr ""
+
+#: assets/transfers.js:561
+msgid "Verifying the download…"
+msgstr ""
+
+#: assets/transfers.js:587
+msgid "Download prepared. Check your downloads and keep the files private."
+msgstr ""
+
+#: assets/transfers.js:607
+msgid "Permanently discard the unfinished import on this site? Other administrators may be working on it."
+msgstr ""
+
+#: assets/transfers.js:615
+msgid "Stop download"
+msgstr ""

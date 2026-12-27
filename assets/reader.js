@@ -1,0 +1,224 @@
+/* Native popovers and all verse text remain usable if this enhancement is absent. */
+( () => {
+	'use strict';
+	if ( ! ( 'showPopover' in HTMLElement.prototype ) ) {
+		return;
+	}
+
+	let active;
+	let frame;
+	let restoringFocus;
+
+	// Use only opaque computed sRGB pairs. Never copy site markup or arbitrary CSS.
+	function inheritPalette( cite, card ) {
+		card.style.removeProperty( '--wpbv-text' );
+		card.style.removeProperty( '--wpbv-surface' );
+		if ( getComputedStyle( card ).getPropertyValue( '--wpbv-surface' ) ) {
+			return;
+		}
+		const luminance = ( color ) => {
+			const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec( color );
+			if ( ! rgb ) {
+				return NaN;
+			}
+			return rgb.slice( 1 ).reduce( ( sum, byte, i ) => {
+				const c = Number( byte ) / 255;
+				return sum + [ 0.2126, 0.7152, 0.0722 ][ i ] * ( c <= 0.04045 ? c / 12.92 : ( ( c + 0.055 ) / 1.055 ) ** 2.4 );
+			}, 0 );
+		};
+		const text = getComputedStyle( cite ).color;
+		let surface = 'rgb(255, 255, 255)';
+		for ( let el = cite.parentElement; el; el = el.parentElement ) {
+			const bg = getComputedStyle( el ).backgroundColor;
+			if ( bg !== 'rgba(0, 0, 0, 0)' ) {
+				surface = bg;
+				break;
+			}
+		}
+		const a = luminance( text );
+		const b = luminance( surface );
+		if ( ( Math.max( a, b ) + 0.05 ) / ( Math.min( a, b ) + 0.05 ) >= 4.5 ) {
+			card.style.setProperty( '--wpbv-text', text );
+			card.style.setProperty( '--wpbv-surface', surface );
+		}
+	}
+
+	function position( { cite, card } ) {
+		const anchor = cite.getBoundingClientRect();
+		const edge = 8;
+		const width = document.documentElement.clientWidth;
+		const height = window.innerHeight;
+		const below = height - anchor.bottom - edge;
+		const above = anchor.top - edge;
+		const down = below >= Math.min( height * 0.7, 430 ) || below >= above;
+		const room = Math.max( above, below );
+		// Keep the trigger visible on hover and focus. Once the reader takes
+		// focus, enlarged controls may need more room for the reading.
+		card.style.maxHeight = Math.max( 1, Math.min( room, height * 0.8 ) ) + 'px';
+		if ( card.contains( document.activeElement ) && card.scrollHeight > card.clientHeight + 1 ) {
+			card.style.maxHeight = Math.max( 1, height - 2 * edge ) + 'px';
+		}
+		const left = Math.min( anchor.left, width - card.offsetWidth - edge );
+		const top = down ? anchor.bottom : anchor.top - card.offsetHeight;
+		card.style.left = Math.max( edge, left ) + 'px';
+		card.style.top = Math.max( edge, Math.min( top, height - card.offsetHeight - edge ) ) + 'px';
+	}
+
+	function schedule() {
+		if ( ! active || frame ) {
+			return;
+		}
+		frame = requestAnimationFrame( () => {
+			frame = 0;
+			if ( active ) {
+				position( active );
+			}
+		} );
+	}
+
+	function expansion( card, reading, onChange ) {
+		const expand = card.querySelector( '.wpbv-expand' );
+		const more = reading.querySelector( '.wpbv-more' );
+		if ( expand && more && expand.children.length === 2 ) {
+			const setExpanded = ( open ) => {
+				more.hidden = ! open;
+				expand.firstElementChild.hidden = open;
+				expand.lastElementChild.hidden = ! open;
+				expand.setAttribute( 'aria-expanded', String( open ) );
+			};
+			expand.addEventListener( 'click', () => {
+				setExpanded( more.hidden );
+				card.scrollTop = 0;
+				reading.scrollTop = 0;
+				onChange();
+			} );
+			setExpanded( false );
+			expand.hidden = false;
+		}
+	}
+
+	function enhance( ref ) {
+		const cite = ref.querySelector( '.wpbv-cite' );
+		const card = ref.querySelector( '.wpbv-passage' );
+		const close = card?.querySelector( '.wpbv-close' );
+		const reading = card?.querySelector( '.wpbv-reading' );
+		if ( reading && card.classList.contains( 'wpbv-sample' ) ) {
+			expansion( card, reading, () => {} );
+			return;
+		}
+		if ( ! cite || ! close || ! reading || card.popover !== 'auto' || cite.popoverTargetElement !== card ) {
+			return;
+		}
+		const view = { cite, card };
+		let pinned = false;
+		let timer;
+
+		function show() {
+			clearTimeout( timer );
+			if ( active !== view ) {
+				inheritPalette( cite, card );
+				card.classList.add( 'wpbv-positioned' );
+				card.showPopover( { source: cite } );
+				active = view;
+				cite.setAttribute( 'aria-expanded', 'true' );
+				card.scrollTop = 0;
+				reading.scrollTop = 0;
+			}
+			position( view );
+		}
+
+		function dismiss() {
+			if ( active === view ) {
+				const restore = card.contains( document.activeElement ) || pinned;
+				card.hidePopover();
+				if ( restore ) {
+					cite.focus( { preventScroll: true } );
+				}
+			}
+		}
+
+		card.addEventListener( 'beforetoggle', ( event ) => {
+			if ( event.newState === 'closed' ) {
+				// Native light dismissal can synchronously restore focus to the button.
+				// The browser may return to a different reference when the pointer
+				// opened the current card. Suppress focus activation for this event.
+				clearTimeout( restoringFocus );
+				restoringFocus = setTimeout( () => { restoringFocus = 0; }, 0 );
+				clearTimeout( timer );
+				pinned = false;
+				cite.setAttribute( 'aria-expanded', 'false' );
+				if ( active === view ) {
+					active = null;
+				}
+			}
+		} );
+
+		cite.addEventListener( 'pointerenter', ( event ) => {
+			if ( event.pointerType === 'mouse' && ! active?.card.contains( document.activeElement ) ) {
+				show();
+			}
+		} );
+		card.addEventListener( 'pointerenter', () => clearTimeout( timer ) );
+		ref.addEventListener( 'pointerleave', () => {
+			clearTimeout( timer );
+			timer = setTimeout( () => {
+				if ( ! pinned && ! ref.contains( document.activeElement ) ) {
+					dismiss();
+				}
+			}, 300 );
+		} );
+		cite.addEventListener( 'focus', () => {
+			if ( ! restoringFocus && cite.matches( ':focus-visible' ) ) {
+				show();
+			}
+		} );
+		card.addEventListener( 'focusin', ( event ) => {
+			// A pointer can focus a button before releasing it. Do not move
+			// that button out from under the pointer in the middle of a click.
+			if ( event.target.matches( ':focus-visible' ) ) {
+				position( view );
+			}
+		} );
+		ref.addEventListener( 'focusout', ( event ) => {
+			if ( active === view && event.relatedTarget && ! ref.contains( event.relatedTarget ) ) {
+				card.hidePopover();
+				// This is an intentional move to another control. Synchronous
+				// native focus restoration has finished, so let the next cite open.
+				clearTimeout( restoringFocus );
+				restoringFocus = 0;
+			}
+		} );
+		cite.addEventListener( 'click', ( event ) => {
+			event.preventDefault();
+			if ( pinned ) {
+				dismiss();
+				return;
+			}
+			show();
+			pinned = true;
+			close.focus( { preventScroll: true } );
+			position( view );
+		} );
+		close.addEventListener( 'click', ( event ) => {
+			event.preventDefault();
+			dismiss();
+		} );
+
+		expansion( card, reading, () => {
+			pinned = true;
+			position( view );
+		} );
+		cite.setAttribute( 'aria-expanded', 'false' );
+		view.dismiss = dismiss;
+	}
+
+	document.querySelectorAll( '.wpbv-ref' ).forEach( enhance );
+	document.addEventListener( 'keydown', ( event ) => {
+		if ( active && event.key === 'Escape' && ! event.defaultPrevented ) {
+			event.preventDefault();
+			active.dismiss();
+		}
+	} );
+	window.addEventListener( 'resize', schedule );
+	document.addEventListener( 'scroll', schedule, { capture: true, passive: true } );
+} )();

@@ -1,0 +1,64 @@
+::highlight(wpbv-match) {
+	text-decoration: underline dotted currentColor 2px;
+}
+::highlight(wpbv-warning) {
+	text-decoration: underline wavy currentColor;
+}
+.wpbv-options[hidden] {
+	display: none;
+}
+.wpbv-options {
+	position: fixed;
+	z-index: 100100;
+	box-sizing: border-box;
+	width: min(285px, 100vw - 12px);
+	max-height: calc(100vh - 12px);
+	overflow: auto;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 12px;
+	background: #fff;
+	color: #1e1e1e;
+	border: 1px solid #949494;
+	box-shadow: 0 4px 16px #0002;
+	border-radius: 4px;
+	font-size: 13px;
+	line-height: 1.45;
+}
+.wpbv-options strong,
+.wpbv-options span,
+.wpbv-options select {
+	flex: 1 0 100%;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+.wpbv-classic {
+	margin: 16px 0;
+	padding: 0 14px;
+	background: #fff;
+	color: #1e1e1e;
+	border: 1px solid #c3c4c7;
+}
+.wpbv-check .wpbv-entry {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 8px 0;
+	border-top: 1px solid #ddd;
+}
+.wpbv-check .wpbv-entry button,
+.wpbv-options button {
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+@media (pointer: coarse) {
+	.wpbv-check button,
+	.wpbv-options button,
+	.wpbv-options select {
+		min-height: 44px;
+	}
+}

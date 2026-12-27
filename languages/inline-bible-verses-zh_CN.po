@@ -1,0 +1,1810 @@
+# AI-generated draft. Please have a native speaker review these translations.
+# Copyright (C) 2026 Joseph Beckman
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: zh_CN\n"
+"Last-Translator: Inline Bible Verses AI draft\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-27 17:27+0000\n"
+"POT-Creation-Date: 2026-12-27T17:27:18+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
+"X-Domain: inline-bible-verses\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: inline-bible-verses.php:3
+#: includes/class-admin.php:47
+#: includes/class-admin.php:48
+#: includes/class-admin.php:290
+msgid "Inline Bible Verses"
+msgstr "Inline Bible Verses"
+
+#. Description of the plugin
+#: inline-bible-verses.php:4
+msgid "Preview Bible passages in posts and pages using translations you import. Export your library before deleting the plugin. Deletion removes verified imports and settings."
+msgstr "使用导入的译本在文章和页面中预览经文。删除插件前，请先导出译本库。删除插件会移除已验证的导入内容和设置。"
+
+#. Author of the plugin
+#: inline-bible-verses.php:6
+msgid "Joseph Beckman"
+msgstr "Joseph Beckman"
+
+#: includes/class-admin.php:31
+msgid "Activate the library on one site at a time."
+msgstr "请逐个站点启用译本库。"
+
+#: includes/class-admin.php:38
+msgid "Activate the library on one site at a time. Check table permissions, prefix length and compatibility."
+msgstr "请逐个站点启用译本库。检查数据表权限、前缀长度和兼容性。"
+
+#: includes/class-admin.php:63
+#: includes/class-inspection.php:94
+#: includes/class-inspection.php:183
+msgid "Storage inspection"
+msgstr "存储检查"
+
+#: includes/class-admin.php:64
+msgid "Inspect storage to check the current site for missing, incomplete or unregistered translation tables. The report leaves your translations and reader settings unchanged. Follow the suggested action for each issue. Keep your backup and original files. A table name alone cannot confirm ownership."
+msgstr "选择“检查存储”，查找本站缺失、不完整或未登记的译本数据表。此报告不会更改您的译本或阅读设置。请按照每项问题的建议采取相应操作。请保留备份和原始文件。仅凭表名无法确认数据表的归属。"
+
+#: includes/class-admin.php:70
+msgid "Library"
+msgstr "译本库"
+
+#: includes/class-admin.php:71
+msgid "Get more translations opens the public download guide on GitHub. Download one edition, then choose Import translation. The site keeps the importing account ID until the import finishes or is discarded."
+msgstr "“获取更多译本”会打开 GitHub 上的公开下载指南。下载一个版本，然后选择“导入译本”。站点会保留执行导入的账号 ID，直至导入完成或被放弃。"
+
+#: includes/class-admin.php:72
+msgid "Use HTTPS with JavaScript, Web Crypto and access to the WordPress REST API. Site settings access is required to manage translations. Import also requires upload permission. Downloads require export permission. Select one ZIP of USFM or USJ books or select the loose books together. The limits are 256 UTF-8 books, 8 MiB per book, 64 MiB total after opening and 68 MiB per ZIP. Use one edition in one format. Chapters and verses may start late or skip numbers. For a selection from a larger export, choose a separate partial edition and enter a different edition ID. Stored and Deflate ZIPs open in your browser. Extract multi-edition backups first. For annotated USFM, review the reading copy choices and any exclusions before staging. Verify their order and final verse numbers. Supply missing details for outside files. You are responsible for permission to use translations you add."
+msgstr "请使用 HTTPS，并确保 JavaScript 和 Web Crypto 可用且能访问 WordPress REST API。管理译本需要访问站点设置的权限。导入还需要上传文件的权限，下载需要导出权限。请选择一个含 USFM 或 USJ 书卷的 ZIP 文件，或一次选中所有单独的书卷文件。一次最多可导入 256 卷 UTF-8 编码的书，每卷不超过 8 MiB，打开后总大小不超过 64 MiB，每个 ZIP 文件不超过 68 MiB。每次只能使用一个版本和一种格式。章节编号可以不从 1 开始，也可以跳号。若要从大型导出文件中选取部分内容，请单独创建一个选编版本，并填写不同的版本 ID。浏览器可直接打开未压缩或采用 Deflate 压缩的 ZIP 文件。请先解压包含多个版本的备份。对于带注释的 USFM 文件，请在暂存前检查阅读副本选项和排除的内容。请核对书卷顺序和各卷最后一节的编号，并补全外部文件缺少的信息。请自行确认您有权使用所添加的译本。"
+
+#: includes/class-admin.php:73
+msgid "Choose Stage translation. If a request fails, note the step and any HTTP status for your administrator. After a pause, retry with the same files and details. Discard unfinished import clears partial work after confirmation. A staged copy leaves the current selection unchanged."
+msgstr "选择“暂存译本”。若请求失败，请记下步骤及 HTTP 状态码（如有），以便告知管理员。暂停后，请使用相同文件和信息重试。选择“放弃未完成的导入”并确认后，将清除已导入的部分内容。暂存副本不会改变当前选择。"
+
+#: includes/class-admin.php:74
+msgid "Choose Reload library. Search by title or code, or filter by language. Activate uses the available code shown. Check the default box to use that edition for untagged references too. Change the default and edit codes later in Reader settings. Switch back restores the previous copy."
+msgstr "选择“重新加载译本库”。可按标题或代码搜索，也可按语言筛选。启用时会使用所示的可用代码。勾选默认选项后，无代码的经文引用也会使用此版本。之后可在“阅读设置”中修改默认译本和代码。“切换回上一副本”可恢复上一份副本。"
+
+#: includes/class-admin.php:74
+msgid "In Manage translation, Deactivate stops previews for that edition and clears its code and default assignment. The books stay available for export or reactivation. Delete removes all revisions of that edition and any names unique to them. Built-in names and names you added stay available."
+msgstr "在“管理译本”中选择“停用”后，系统将停止显示该版本的经文预览，清除其引用代码并取消其默认译本设置。你仍可导出书卷或重新启用该版本。选择“删除”会移除该版本的所有修订版及其独有的书卷名称。内置名称和你添加的名称仍可使用。"
+
+#: includes/class-admin.php:80
+msgid "Backups and removal"
+msgstr "备份与移除"
+
+#: includes/class-admin.php:81
+msgid "Choose Export USFM or Export USJ for a revision. Prepare for uninstall offers a ZIP of all retained revisions, including staged and previous copies. Keep it private. Import an individual edition ZIP directly. For a multi-edition backup, extract it and select all books from one edition folder at a time. Back up site settings separately."
+msgstr "为某个修订版选择“导出 USFM”或“导出 USJ”。“准备卸载”可将所有保留的修订版（包括暂存和以前的副本）打包为 ZIP 文件，请妥善保管。单个版本的 ZIP 可直接导入。若备份含多个版本，请先解压，再逐个选取每个版本文件夹中的全部书卷。另行备份站点设置。"
+
+#: includes/class-admin.php:82
+msgid "Select a translation, choose Delete and then Confirm. This removes all its revisions and its registry record, and clears its citation code and default selection. Press Escape to cancel. To delete a whole language, clear the search, filter by that language and choose Delete language. Finish or discard a paused import first. Deactivation preserves imports and settings. WordPress Delete removes verified copies and settings. If ownership cannot be verified, resolve the warning before retrying."
+msgstr "选择一个译本，依次选择“删除”和“确认”。这会移除其全部修订版和登记记录，并清除其引用代码和默认设置。按 Esc 取消。若要删除某种语言下的全部译本，请清空搜索框，按语言筛选后选择“删除语言”。请先完成或放弃暂停的导入。停用插件会保留导入内容和设置。在 WordPress 中删除插件将移除已验证的副本和设置。如果无法验证归属，请先解决警告所示的问题，再重试。"
+
+#: includes/class-admin.php:88
+msgid "References"
+msgstr "经文引用"
+
+#: includes/class-admin.php:89
+msgid "Type a reference such as Luke 3:16 or John 4:3–5:10 (KJV). Choose a default and assign each translation code under Reader settings. Missing, ambiguous or invalid references stay plain. Display labels can preserve the original or use full, abbreviated or short book names. On WordPress 6.7 or later, try an individual published post. To include Pages, enable Show scripture previews on Pages in Reading and save. Hover or focus for a preview, then click, tap or press Enter to read. Use Read full passage for a longer selection. At high zoom, press Enter to give the passage more room. Tab to the text to scroll, then Tab again to continue. Press Escape or choose Close to return. Use Scripture check in the editor to keep a single occurrence as plain text or restore its preview. Automatic detection never resaves posts. Deactivate the plugin to show the saved references and any translation codes as ordinary text. Refresh page caches and check as a signed-out visitor. Settings, imported copies and individual exclusions are retained. The reader follows the site theme by default. Under Appearance choose a light or dark palette, adjust colors and size, or remove the appearance override to restore the theme."
+msgstr "输入 Luke 3:16 或 John 4:3–5:10 (KJV) 等经文引用。在“阅读设置”中选择默认译本并分配各译本代码。缺失、有歧义或无效的引用会保留为纯文本。可保留原始书名，也可使用全称、缩写或简称。在 WordPress 6.7 或更高版本中，可打开已发布的单篇文章进行测试。若要包含页面，请在“阅读”中启用“在页面中显示经文预览”并保存。将鼠标悬停在引用上或将焦点移至引用即可预览，点击、轻触或按回车键即可阅读。选择“阅读完整经文”可展开内容。高倍缩放时，按回车键可为经文留出更多空间。按 Tab 键移至经文后可滚动阅读，再按 Tab 继续。按 Esc 或选择“关闭”即可返回。在编辑器中使用“检查经文引用”可将某一处引用保留为纯文本或恢复预览。自动识别不会重新保存文章。停用插件后，保存的引用和译本代码会显示为普通文本。请刷新页面缓存，并在退出登录后检查效果。设置、导入的副本和单独排除的引用都会保留。阅读界面默认沿用站点主题。在“外观”中可选择浅色或深色配色方案、调整颜色和尺寸，或重置外观以恢复主题样式。"
+
+#: includes/class-admin.php:118
+msgid "The revision uses a different translation code. Clear the existing assignment in Reader settings and save before switching revisions."
+msgstr "此修订版使用其他译本代码。切换前，请在“阅读设置”中清除现有分配并保存。"
+
+#: includes/class-admin.php:120
+msgid "Translation activated without a citation code. Set it as the default or assign a free code in Reader settings to enable previews."
+msgstr "已启用译本，但尚无引用代码。请将其设为默认译本，或在“阅读设置”中分配可用的代码以启用预览。"
+
+#: includes/class-admin.php:122
+msgid "Translation deactivated. You can still export it or activate it again. Check your default and citation codes in Reader settings."
+msgstr "译本已停用。仍可导出或重新启用此译本。请在“阅读设置”中检查默认译本和引用代码。"
+
+#: includes/class-admin.php:124
+msgid "Translation activated. Review its citation code and default status below."
+msgstr "已启用译本。请在下方检查引用代码及其是否为默认译本。"
+
+#: includes/class-admin.php:126
+msgid "Default translation saved. Check an untagged reference in a published post."
+msgstr "已保存默认译本。请在已发布的文章中检查一处无代码引用。"
+
+#: includes/class-admin.php:128
+msgid "The source is active, but reader settings could not be saved. Review the default and codes in Reader settings."
+msgstr "来源已启用，但未能保存阅读设置。请在“阅读设置”中检查默认译本和代码。"
+
+#: includes/class-admin.php:130
+msgid "Source verified and selected. Review the default and codes in Reader settings."
+msgstr "已验证并选中来源。请在“阅读设置”中检查默认译本和代码。"
+
+#: includes/class-admin.php:132
+msgid "The stored copy failed verification. Keep the current source and restore a verified backup."
+msgstr "存储的副本未通过验证。请保留当前来源，并恢复已验证的备份。"
+
+#: includes/class-admin.php:134
+msgid "Translation data deleted."
+msgstr "已删除译本数据。"
+
+#: includes/class-admin.php:136
+msgid "Could not update reader settings. No translations were deleted. Check the saved settings and try again."
+msgstr "无法更新阅读设置。未删除任何译本。请检查已保存的设置后重试。"
+
+#: includes/class-admin.php:138
+msgid "A table no longer matches its ownership record. Check the database backup and table ownership before trying again."
+msgstr "某个数据表与其归属记录不再匹配。请先检查数据库备份和数据表归属，再重试。"
+
+#: includes/class-admin.php:140
+msgid "Removal did not finish. Check table permissions, reload the library and repeat the confirmed removal to finish cleanup."
+msgstr "移除未完成。请检查数据表权限，重新加载译本库，再次确认移除以完成清理。"
+
+#: includes/class-admin.php:142
+msgid "The library is incomplete. Restore the catalog or finish the interrupted removal."
+msgstr "译本库不完整。请恢复目录或完成中断的移除操作。"
+
+#: includes/class-admin.php:144
+msgid "Finish or discard the unfinished import before removing its translation or language."
+msgstr "删除相应的译本或语言前，请先完成或放弃未完成的导入。"
+
+#: includes/class-admin.php:146
+msgid "Another operation is in progress. Refresh the page and retry."
+msgstr "另一项操作正在进行。请刷新页面后重试。"
+
+#: includes/class-admin.php:148
+msgid "Choose a verified copy in the translation library. If none is available, restore a backup or import a new edition."
+msgstr "请在译本库中选择已验证的副本。如无可用副本，请恢复备份或导入新版本。"
+
+#: includes/class-admin.php:150
+msgid "Operation stopped. Reload the library and check the approved source, available space and database permissions."
+msgstr "操作已停止。请重新加载译本库，检查已批准的来源、可用空间和数据库权限。"
+
+#: includes/class-admin.php:265
+msgid "This action is not authorized. Reload the library and try again."
+msgstr "此操作未经授权。请重新加载译本库后重试。"
+
+#: includes/class-admin.php:291
+msgid "Translation library"
+msgstr "译本库"
+
+#: includes/class-admin.php:313
+msgid "The library could not load. Check the registry, ownership labels and catalog against a trusted backup."
+msgstr "无法加载译本库。请对照可信备份检查登记表、归属标记和目录。"
+
+#: includes/class-admin.php:322
+#: includes/class-preferences.php:80
+msgid "Reader settings"
+msgstr "阅读设置"
+
+#: includes/class-booklist.php:37
+msgid "Tobit"
+msgstr "多俾亚传"
+
+#: includes/class-booklist.php:38
+msgid "Judith"
+msgstr "友弟德传"
+
+#: includes/class-booklist.php:39
+msgid "Greek Esther"
+msgstr "以斯帖记（希腊文）"
+
+#: includes/class-booklist.php:40
+msgid "Wisdom of Solomon"
+msgstr "所罗门智训"
+
+#: includes/class-booklist.php:41
+msgid "Sirach"
+msgstr "便西拉智训"
+
+#: includes/class-booklist.php:42
+msgid "Baruch"
+msgstr "巴录书"
+
+#: includes/class-booklist.php:43
+msgid "Letter of Jeremiah"
+msgstr "耶利米书信"
+
+#: includes/class-booklist.php:44
+msgid "Song of the Three Young Men"
+msgstr "三童歌"
+
+#: includes/class-booklist.php:45
+msgid "Susanna"
+msgstr "苏撒拿传"
+
+#: includes/class-booklist.php:46
+msgid "Bel and the Dragon"
+msgstr "彼勒与大龙"
+
+#: includes/class-booklist.php:47
+msgid "1 Maccabees"
+msgstr "马加比一书"
+
+#: includes/class-booklist.php:48
+msgid "2 Maccabees"
+msgstr "马加比二书"
+
+#: includes/class-booklist.php:49
+msgid "3 Maccabees"
+msgstr "马加比三书"
+
+#: includes/class-booklist.php:50
+msgid "4 Maccabees"
+msgstr "马加比四书"
+
+#: includes/class-booklist.php:51
+msgid "1 Esdras"
+msgstr "以斯拉一书（希腊文）"
+
+#: includes/class-booklist.php:52
+msgid "2 Esdras"
+msgstr "以斯拉二书（拉丁文）"
+
+#: includes/class-booklist.php:53
+msgid "Prayer of Manasseh"
+msgstr "玛拿西祷言"
+
+#: includes/class-booklist.php:54
+msgid "Psalm 151"
+msgstr "诗篇第151篇"
+
+#: includes/class-booklist.php:55
+msgid "Odes"
+msgstr "颂歌集"
+
+#: includes/class-booklist.php:56
+msgid "Apocalypse of Ezra"
+msgstr "以斯拉启示录"
+
+#: includes/class-booklist.php:57
+msgid "5 Ezra"
+msgstr "以斯拉五书"
+
+#: includes/class-booklist.php:58
+msgid "6 Ezra"
+msgstr "以斯拉六书"
+
+#: includes/class-booklist.php:59
+msgid "Greek Daniel"
+msgstr "但以理书（希腊文）"
+
+#: includes/class-booklist.php:60
+msgid "Psalms 152–155"
+msgstr "诗篇第152至155篇"
+
+#: includes/class-booklist.php:61
+msgid "2 Baruch"
+msgstr "巴录二书（启示录）"
+
+#: includes/class-booklist.php:62
+msgid "Letter of Baruch"
+msgstr "巴录书信"
+
+#: includes/class-booklist.php:63
+msgid "Jubilees"
+msgstr "禧年书"
+
+#: includes/class-booklist.php:64
+msgid "Enoch"
+msgstr "以诺书"
+
+#: includes/class-booklist.php:65
+msgid "1 Meqabyan"
+msgstr "Meqabyan 一书"
+
+#: includes/class-booklist.php:66
+msgid "2 Meqabyan"
+msgstr "Meqabyan 二书"
+
+#: includes/class-booklist.php:67
+msgid "3 Meqabyan"
+msgstr "Meqabyan 三书"
+
+#: includes/class-booklist.php:68
+msgid "Reproof"
+msgstr "训诫书"
+
+#: includes/class-booklist.php:69
+msgid "4 Baruch"
+msgstr "巴录四书"
+
+#: includes/class-booklist.php:70
+msgid "Letter to the Laodiceans"
+msgstr "老底嘉书"
+
+#: includes/class-booklist.php:105
+msgid "Untitled book"
+msgstr "未命名书卷"
+
+#: includes/class-bookreview.php:165
+msgid "Undo"
+msgstr "撤销"
+
+#: includes/class-bookreview.php:165
+msgid "Disable"
+msgstr "停用"
+
+#. translators: 1: distinct books in active translations, 2: conflicting names.
+#: includes/class-bookreview.php:227
+#, php-format
+msgid "Books in active translations %1$d · Names to review %2$d"
+msgstr "已启用译本中的书卷 %1$d 部 · 待核对的名称 %2$d 个"
+
+#. translators: 1: all supported books, 2: conflicting names.
+#: includes/class-bookreview.php:229
+#, php-format
+msgid "Supported books %1$d · Names to review %2$d"
+msgstr "支持的书卷 %1$d 部 · 待核对的名称 %2$d 个"
+
+#: includes/class-bookreview.php:231
+msgid "Book names"
+msgstr "书卷名称"
+
+#: includes/class-bookreview.php:232
+msgid "Show all supported books"
+msgstr "显示所有支持的书卷"
+
+#: includes/class-bookreview.php:233
+msgid "Apply filter"
+msgstr "应用筛选"
+
+#: includes/class-bookreview.php:236
+msgid "Book names updated. Check the enabled languages in Reader settings."
+msgstr "书卷名称已更新。请在“阅读设置”中检查已启用的语言。"
+
+#: includes/class-bookreview.php:236
+msgid "No change. Reload and check the language, book and name. You can save up to 512 changes."
+msgstr "未做更改。请重新加载页面，检查语言、书卷和名称。最多可保存 512 项更改。"
+
+#: includes/class-bookreview.php:238
+msgid "No active translations. Activate a translation or select Show all supported books to review names."
+msgstr "尚未启用任何译本。请启用一个译本或勾选“显示所有支持的书卷”以核对名称。"
+
+#: includes/class-bookreview.php:242
+msgid "Shared book names and abbreviations"
+msgstr "多部书卷共用的名称和缩写"
+
+#: includes/class-bookreview.php:246
+msgid "References using these names stay plain. Choose Disable below for each unwanted meaning. Previews resume when only one book matches."
+msgstr "使用这些名称的经文引用会显示为纯文本。请在下方为每个不需要的对应关系选择“停用”。当名称只对应一部书卷时，预览就会恢复。"
+
+#: includes/class-bookreview.php:248
+msgid "Select Show all supported books to compare meanings outside your active translations."
+msgstr "选择“显示所有支持的书卷”，以便比较当前启用的译本以外的其他含义。"
+
+#: includes/class-bookreview.php:252
+msgid "Each change applies to the chosen book and language across all editions. Exports keep the original names."
+msgstr "每项更改都会应用于所有版本中选定的书卷和语言。导出时保留原始名称。"
+
+#: includes/class-bookreview.php:255
+msgid "Name"
+msgstr "名称"
+
+#: includes/class-bookreview.php:255
+#: includes/class-bookreview.php:338
+#: includes/class-editionbrowser.php:230
+#: includes/class-inspection.php:150
+msgid "Language"
+msgstr "语言"
+
+#: includes/class-bookreview.php:255
+#: includes/class-bookreview.php:342
+msgid "Book"
+msgstr "书卷"
+
+#: includes/class-bookreview.php:255
+msgid "Source"
+msgstr "来源"
+
+#: includes/class-bookreview.php:255
+msgid "Action"
+msgstr "操作"
+
+#: includes/class-bookreview.php:266
+#: includes/class-bookreview.php:296
+msgid "Added here"
+msgstr "在此添加"
+
+#: includes/class-bookreview.php:266
+msgid "Disabled here"
+msgstr "在此停用"
+
+#: includes/class-bookreview.php:270
+msgid "Add a book name"
+msgstr "添加书卷名称"
+
+#: includes/class-bookreview.php:272
+#: includes/class-transferspanel.php:95
+msgid "Language tag"
+msgstr "语言标签"
+
+#: includes/class-bookreview.php:276
+#: includes/class-referencedemo.php:129
+msgid "Book identifier"
+msgstr "书卷标识符"
+
+#: includes/class-bookreview.php:280
+msgid "Name or abbreviation"
+msgstr "名称或缩写"
+
+#: includes/class-bookreview.php:280
+msgid "Add name"
+msgstr "添加名称"
+
+#: includes/class-bookreview.php:281
+msgid "Use a lowercase tag such as de, an uppercase identifier such as JHN and a literal name such as Johannes. Enable the language under Reader settings. To restore a disabled name, choose Undo."
+msgstr "请输入小写语言标签（如 de）、大写书卷标识符（如 JHN）和实际名称（如 Johannes）。在“阅读设置”中启用该语言。要恢复已停用的名称，请选择“撤销”。"
+
+#: includes/class-bookreview.php:295
+msgid "Built in"
+msgstr "内置"
+
+#: includes/class-bookreview.php:336
+msgid "Review a book"
+msgstr "核对书卷"
+
+#: includes/class-bookreview.php:346
+msgid "Show names"
+msgstr "显示名称"
+
+#: includes/class-bookreview.php:368
+msgid "Alternate name. Confirm its language with Add name to use it."
+msgstr "这是备选名称。要使用此名称，请通过“添加名称”确认其语言。"
+
+#: includes/class-editionbrowser.php:42
+msgid "Import translation"
+msgstr "导入译本"
+
+#: includes/class-editionbrowser.php:53
+msgid "Staged"
+msgstr "已暂存"
+
+#: includes/class-editionbrowser.php:54
+msgid "Active"
+msgstr "已启用"
+
+#: includes/class-editionbrowser.php:55
+msgid "Default"
+msgstr "默认"
+
+#: includes/class-editionbrowser.php:56
+msgid "Unavailable"
+msgstr "不可用"
+
+#: includes/class-editionbrowser.php:65
+msgid "Get more translations"
+msgstr "获取更多译本"
+
+#: includes/class-editionbrowser.php:66
+msgid "About translation downloads"
+msgstr "关于译本下载"
+
+#: includes/class-editionbrowser.php:67
+msgid "Translations are not included, but there are many public domain versions available for free download online."
+msgstr "插件不含译本，但可在线免费下载许多公有领域的版本。"
+
+#. translators: %s: Public GitHub repository URL.
+#: includes/class-editionbrowser.php:69
+#, php-format
+msgid "Visit %s for more translations and languages."
+msgstr "访问 %s 获取更多译本和语言。"
+
+#: includes/class-editionbrowser.php:80
+msgid "Download the English King James Version"
+msgstr "下载英文钦定本（King James Version）"
+
+#: includes/class-editionbrowser.php:85
+msgid "Available with the first public release. You can import your own ZIP now."
+msgstr "首个公开版本发布后可用。现在即可导入您自己的 ZIP 文件。"
+
+#: includes/class-editionbrowser.php:157
+msgid "Some translations are incomplete or unavailable. Check the affected editions and your backup before deleting anything. Tables with uncertain ownership are preserved."
+msgstr "部分译本不完整或不可用。删除任何内容前，请先检查受影响的版本和备份。归属不明的数据表会保留。"
+
+#: includes/class-editionbrowser.php:161
+#: includes/class-preferences.php:289
+msgid "Translations"
+msgstr "译本"
+
+#: includes/class-editionbrowser.php:163
+msgid "Search translations"
+msgstr "搜索译本"
+
+#: includes/class-editionbrowser.php:163
+msgid "Search by title, code or language"
+msgstr "按标题、代码或语言搜索"
+
+#: includes/class-editionbrowser.php:164
+msgid "Filter by language"
+msgstr "按语言筛选"
+
+#: includes/class-editionbrowser.php:164
+msgid "All languages"
+msgstr "所有语言"
+
+#: includes/class-editionbrowser.php:175
+msgid "No matching translations."
+msgstr "没有匹配的译本。"
+
+#: includes/class-editionbrowser.php:175
+msgid "No translations imported yet."
+msgstr "尚未导入译本。"
+
+#: includes/class-editionbrowser.php:182
+msgid "No matches"
+msgstr "无匹配项"
+
+#: includes/class-editionbrowser.php:182
+msgid "Try a different title, code or language."
+msgstr "请试试其他标题、代码或语言。"
+
+#: includes/class-editionbrowser.php:183
+msgid "Clear filters"
+msgstr "清除筛选条件"
+
+#: includes/class-editionbrowser.php:185
+msgid "Import your first translation"
+msgstr "导入首个译本"
+
+#: includes/class-editionbrowser.php:186
+msgid "Select a translation ZIP or all the USFM or USJ books for one edition. Review it before activating it for readers."
+msgstr "选择译本 ZIP 文件或单个版本的全部 USFM 或 USJ 书卷。请先核对，再为读者启用。"
+
+#: includes/class-editionbrowser.php:226
+#: includes/class-transferspanel.php:100
+msgid "Edition details"
+msgstr "版本详情"
+
+#: includes/class-editionbrowser.php:231
+#: includes/class-transferspanel.php:96
+msgid "Citation code"
+msgstr "引用代码"
+
+#: includes/class-editionbrowser.php:231
+msgid "Unassigned"
+msgstr "未分配"
+
+#. translators: %d: number of books in this revision.
+#: includes/class-editionbrowser.php:233
+#, php-format
+msgid "%d book"
+msgid_plural "%d books"
+msgstr[0] "%d 卷"
+
+#: includes/class-editionbrowser.php:234
+#: includes/class-transferspanel.php:107
+msgid "Coverage"
+msgstr "收录范围"
+
+#: includes/class-editionbrowser.php:235
+#: includes/class-inspection.php:151
+#: includes/class-transferspanel.php:106
+msgid "Revision"
+msgstr "修订版"
+
+#: includes/class-editionbrowser.php:237
+msgid "This revision has no verified copy. Restore a backup or import the books as a new edition."
+msgstr "此修订版没有已验证的副本。请恢复备份，或将书卷作为新版本导入。"
+
+#: includes/class-editionbrowser.php:241
+msgid "Restore the original title and book names before exporting."
+msgstr "请先恢复原始标题和书卷名称，再导出。"
+
+#: includes/class-editionbrowser.php:260
+#: includes/class-referencedemo.php:115
+msgid "Default translation"
+msgstr "默认译本"
+
+#: includes/class-editionbrowser.php:260
+msgid "Active translation"
+msgstr "已启用的译本"
+
+#: includes/class-editionbrowser.php:261
+msgid "Ready to activate"
+msgstr "可以启用"
+
+#: includes/class-editionbrowser.php:264
+msgid "This revision uses a different translation code. To switch, clear the current code in Reader settings and save first. References using the old code will stay plain."
+msgstr "此修订版的译本代码不同。切换前，请在“阅读设置”中清除当前代码并保存。使用旧代码的引用将保持为纯文本。"
+
+#. translators: %s: Translation citation code.
+#: includes/class-editionbrowser.php:270
+#, php-format
+msgid "Activate to show previews for references like John 4:3 (%s)."
+msgstr "启用后可预览 John 4:3 (%s) 等经文引用。"
+
+#. translators: %s: Translation citation code.
+#: includes/class-editionbrowser.php:273
+#, php-format
+msgid "Readers see this edition for John 4:3 (%s)."
+msgstr "读者将看到此版本的 John 4:3 (%s)。"
+
+#: includes/class-editionbrowser.php:277
+msgid "No citation code assigned. To enable tagged references, assign an available code to the active edition in Reader settings."
+msgstr "尚未分配引用代码。要启用带代码的引用，请在“阅读设置”中为已启用的版本分配可用代码。"
+
+#: includes/class-editionbrowser.php:281
+msgid "Activation replaces the current revision of this edition and keeps its existing assignments."
+msgstr "启用后将替换此版本的当前修订版，并保留现有分配。"
+
+#: includes/class-editionbrowser.php:286
+msgid "References without a code, like John 4:3, use this translation."
+msgstr "John 4:3 等不带代码的引用会使用此译本。"
+
+#. translators: %s: translation code.
+#: includes/class-editionbrowser.php:317
+#, php-format
+msgid "Use %s for references without a code, like John 4:3"
+msgstr "将 %s 用于 John 4:3 等不带代码的引用"
+
+#. translators: %s: current default citation code.
+#: includes/class-editionbrowser.php:321
+#, php-format
+msgid "This replaces %s as the default."
+msgstr "这将取代 %s 成为默认译本。"
+
+#: includes/class-editionbrowser.php:321
+msgid "This changes the current default."
+msgstr "这会更改当前默认译本。"
+
+#. translators: %s: translation code.
+#: includes/class-editionbrowser.php:327
+#, php-format
+msgid "Activate %s"
+msgstr "启用 %s"
+
+#: includes/class-editionbrowser.php:329
+msgid "Deactivate"
+msgstr "停用"
+
+#. translators: %s: translation code.
+#: includes/class-editionbrowser.php:332
+#, php-format
+msgid "Set %s as default"
+msgstr "将 %s 设为默认译本"
+
+#: includes/class-editionbrowser.php:334
+msgid "Switch back"
+msgstr "切换回上一副本"
+
+#: includes/class-inspection.php:55
+msgid "Inline Bible Verses found a storage issue during maintenance."
+msgstr "Inline Bible Verses 在维护期间发现了存储问题。"
+
+#: includes/class-inspection.php:56
+msgid "Review storage"
+msgstr "查看存储情况"
+
+#: includes/class-inspection.php:95
+msgid "Checks this site’s registry, ownership labels and row counts. This report does not change your data or verify the text."
+msgstr "检查本站的登记表、归属标记和行数。此报告不会更改数据，也不会核对经文内容。"
+
+#: includes/class-inspection.php:98
+msgid "Inspect storage"
+msgstr "检查存储"
+
+#: includes/class-inspection.php:102
+msgid "Recheck and clear notice if resolved"
+msgstr "重新检查，若问题已解决则清除通知"
+
+#: includes/class-inspection.php:106
+msgid "The inspection request expired. Please try again."
+msgstr "检查请求已过期，请重试。"
+
+#: includes/class-inspection.php:111
+msgid "Optional checks run during scheduled WordPress Site Health maintenance. Only a notice is saved if an administrator needs to review a problem."
+msgstr "可选检查会在 WordPress 按计划执行站点健康维护时运行。若有问题需要管理员查看，系统只会保存一条通知。"
+
+#: includes/class-inspection.php:114
+msgid "Disable checks during Site Health maintenance"
+msgstr "在站点健康维护期间停用检查"
+
+#: includes/class-inspection.php:115
+msgid "Enable checks during Site Health maintenance"
+msgstr "在站点健康维护期间启用检查"
+
+#: includes/class-inspection.php:127
+msgid "Storage needs attention. Back up the database before making any changes."
+msgstr "存储存在问题。请在做任何更改前备份数据库。"
+
+#: includes/class-inspection.php:128
+msgid "No storage issues found."
+msgstr "未发现存储问题。"
+
+#: includes/class-inspection.php:130
+msgid "The registry is unavailable. Restore the registry and translation tables from the same backup."
+msgstr "登记表不可用。请从同一份备份恢复登记表和译本数据表。"
+
+#: includes/class-inspection.php:133
+msgid "Some records could not be checked. Ask your host to verify the database and compare it with a trusted backup."
+msgstr "部分记录无法检查。请让主机服务商检查数据库，并与可信备份进行比对。"
+
+#: includes/class-inspection.php:148
+msgid "Physical table"
+msgstr "实际数据表"
+
+#: includes/class-inspection.php:149
+msgid "Edition"
+msgstr "版本"
+
+#: includes/class-inspection.php:152
+msgid "Registration"
+msgstr "登记状态"
+
+#: includes/class-inspection.php:153
+msgid "Ownership"
+msgstr "归属"
+
+#: includes/class-inspection.php:154
+msgid "Rows found / expected"
+msgstr "实际行数 / 预期行数"
+
+#: includes/class-inspection.php:155
+msgid "Recommended action"
+msgstr "建议操作"
+
+#: includes/class-inspection.php:158
+msgid "Registered"
+msgstr "已登记"
+
+#: includes/class-inspection.php:159
+msgid "Pending import"
+msgstr "待完成导入"
+
+#: includes/class-inspection.php:160
+msgid "Registered with pending import"
+msgstr "已登记，导入尚未完成"
+
+#: includes/class-inspection.php:161
+msgid "Unregistered"
+msgstr "未登记"
+
+#: includes/class-inspection.php:162
+msgid "Catalog only"
+msgstr "仅在目录中"
+
+#: includes/class-inspection.php:163
+msgid "Catalog entry missing"
+msgstr "缺少目录条目"
+
+#: includes/class-inspection.php:164
+msgid "Book labels missing or damaged"
+msgstr "书卷标签缺失或损坏"
+
+#: includes/class-inspection.php:165
+msgid "Removal interrupted"
+msgstr "删除中断"
+
+#: includes/class-inspection.php:166
+msgid "Registration incomplete"
+msgstr "登记未完成"
+
+#: includes/class-inspection.php:167
+msgid "Row count mismatch"
+msgstr "行数不符"
+
+#: includes/class-inspection.php:168
+msgid "Matches"
+msgstr "一致"
+
+#: includes/class-inspection.php:169
+msgid "Label missing"
+msgstr "缺少标记"
+
+#: includes/class-inspection.php:170
+msgid "Conflict"
+msgstr "冲突"
+
+#: includes/class-inspection.php:171
+msgid "Table missing"
+msgstr "缺少数据表"
+
+#: includes/class-inspection.php:172
+msgid "Unverified"
+msgstr "尚未核实"
+
+#: includes/class-inspection.php:175
+msgid "No action needed."
+msgstr "无需操作。"
+
+#: includes/class-inspection.php:176
+msgid "Resume with the same files or discard the unfinished import in the library."
+msgstr "请使用相同的文件继续导入，或在译本库中放弃未完成的导入。"
+
+#: includes/class-inspection.php:177
+msgid "Restore a matching backup or reimport a verified edition."
+msgstr "请恢复相应的备份或重新导入已验证的版本。"
+
+#: includes/class-inspection.php:178
+msgid "Preserve this table. Verify its origin against a trusted backup before any change."
+msgstr "请保留此表。在做任何更改前，请对照可信备份核实其来源。"
+
+#: includes/class-inspection.php:179
+msgid "Check the catalog and registry against a backup before retrying removal."
+msgstr "请对照备份核查目录和登记表，然后再尝试删除。"
+
+#: includes/class-inspection.php:180
+msgid "Check the site’s import permissions and catalog against a trusted backup."
+msgstr "请对照可信备份检查本站的导入权限和目录。"
+
+#: includes/class-librarypanel.php:63
+msgid "Cancel"
+msgstr "取消"
+
+#: includes/class-librarypanel.php:78
+msgid "Delete"
+msgstr "删除"
+
+#: includes/class-librarypanel.php:78
+msgid "Delete language"
+msgstr "删除语言"
+
+#: includes/class-librarypanel.php:88
+msgid "Confirm"
+msgstr "确认"
+
+#: includes/class-librarypanel.php:110
+msgid "Manage translation"
+msgstr "管理译本"
+
+#: includes/class-librarypanel.php:112
+msgid "One book file"
+msgstr "单个书卷文件"
+
+#: includes/class-librarypanel.php:112
+msgid "One file per book in a ZIP"
+msgstr "每卷一个文件，打包为 ZIP"
+
+#. translators: %s: Citation code of the current default translation.
+#: includes/class-librarypanel.php:126
+#, php-format
+msgid "%s (default)"
+msgstr "%s（默认）"
+
+#. translators: 1: Number of stored revisions, 2: Translation code.
+#: includes/class-librarypanel.php:131
+#, php-format
+msgid "Delete all %1$d revisions of %2$s?"
+msgstr "删除 %2$s 的全部 %1$d 个修订版？"
+
+#. translators: %s: Translation code.
+#: includes/class-librarypanel.php:134
+#, php-format
+msgid "Delete %s?"
+msgstr "删除 %s？"
+
+#: includes/class-librarypanel.php:149
+msgid "Restore hidden translations before deleting this language."
+msgstr "删除此语言前，请先恢复隐藏的译本。"
+
+#. translators: 1: Number of editions, 2: Exact language tag.
+#: includes/class-librarypanel.php:153
+#, php-format
+msgid "Delete %1$d edition in %2$s?"
+msgid_plural "Delete all %1$d editions in %2$s?"
+msgstr[0] "删除 %2$s 的全部 %1$d 个版本？"
+
+#: includes/class-librarypanel.php:163
+msgid "The catalog is missing an imported revision or a removal was interrupted. Restore the catalog or complete removal before exporting all."
+msgstr "目录缺少已导入的修订版，或上次移除操作中断。全部导出前，请恢复目录或完成移除。"
+
+#: includes/class-librarypanel.php:167
+msgid "No imported copies to download. Keep your original files separately."
+msgstr "没有可下载的导入副本。请另行保存原始文件。"
+
+#: includes/class-librarypanel.php:172
+msgid "Restore the missing titles and book names before exporting all translations."
+msgstr "导出所有译本前，请先恢复缺失的标题和书卷名称。"
+
+#: includes/class-librarypanel.php:177
+msgid "Download all retained revisions as a ZIP up to 128 MiB. For larger libraries, export revisions separately. Keep backups private and restore one edition at a time."
+msgstr "将保留的所有修订版下载为最大 128 MiB 的 ZIP 文件。若译本库较大，请分别导出各修订版。请妥善保管备份，每次恢复一个版本。"
+
+#: includes/class-librarypanel.php:190
+#: includes/class-librarypanel.php:197
+msgid "Prepare for uninstall"
+msgstr "准备卸载"
+
+#: includes/class-librarypanel.php:198
+msgid "Would you like to export your translations first? Back up the whole site for settings and recovery. Deactivation keeps your data. WordPress Delete removes all imported revisions and preferences without another export prompt."
+msgstr "要先导出译本吗？请备份整个站点，以便保留设置和恢复数据。停用插件会保留数据。在 WordPress 中删除插件将移除所有导入的修订版和偏好设置，且不会再次提示导出。"
+
+#: includes/class-librarypanel.php:201
+msgid "Deactivate and return to Plugins"
+msgstr "停用并返回插件列表"
+
+#: includes/class-librarypanel.php:201
+msgid "I saved the translations I need or choose to continue without exporting."
+msgstr "我已保存所需的译本，或选择不导出并继续。"
+
+#: includes/class-preferences.php:81
+msgid "Select an active edition for untagged references. Expand Edit translation codes to assign suffixes. Leave a code blank to keep that suffix plain. Choose a reference language separately from the translation. Enable up to 11 more languages. Commas are optional and colons always work. Review overlapping names under Book names. An ambiguous name stays plain until its meaning is clear. Original labels and plain names are the defaults. Use one reference to test labels, marks and the opening length. Joined verses count as one entry."
+msgstr "为不带代码的引用选择已启用的版本。展开“编辑译本代码”可分配后缀。代码留空时，后缀保留为纯文本。可以独立于译本选择引用语言，最多还可启用 11 种语言。始终支持冒号，也可启用逗号。请在“书卷名称”中检查重复的名称。如果名称有歧义，引用会保留为纯文本，直到能确定对应的书卷。默认使用原始标签和不带发音标记的名称。使用一处引用测试标签、发音标记和初始显示长度。合并的经节计为一条。"
+
+#: includes/class-preferences.php:82
+msgid "The Book names section lists each book in your active translations once. Select Show all supported books to review other titles. This filter only changes the list on this screen."
+msgstr "“书卷名称”会列出已启用译本中的所有书卷，每部书卷只列一次。勾选“显示所有支持的书卷”可查看其他书名。此筛选仅影响当前页面上的列表。"
+
+#: includes/class-preferences.php:83
+msgid "Posts are eligible by default. To include published WordPress Pages, select Show scripture previews on Pages under Reading, then Save changes. This also enables Scripture check in Page editors. Clear the checkbox and save to return to Posts only. Neither choice changes the saved text."
+msgstr "默认包含文章。要包含已发布的 WordPress 页面，请在“阅读”中勾选“在页面中显示经文预览”，然后选择“保存更改”。这也会在页面编辑器中启用“检查经文引用”。取消勾选并保存即可恢复为仅包含文章。两种设置都不会更改已保存的文本。"
+
+#: includes/class-preferences.php:84
+msgid "Preview changes and Reset appearance do not save. The site theme, empty overrides and three opening entries are the defaults. Save changes applies the entire form. If your form expired, reload and check the active editions. Clear external page caches after changes and verify a signed-out post."
+msgstr "“预览更改”和“重置外观”不会保存设置。默认使用站点主题，自定义项留空，初始显示三条。“保存更改”会应用整个表单。如果表单已过期，请重新加载并检查已启用的版本。更改后，请清除外部页面缓存，并在退出登录后检查文章。"
+
+#: includes/class-preferences.php:85
+msgid "Persistent passage caching is off by default. Enable it only for a trusted WordPress object cache. Any selected edition can be cached for five minutes. The reader already shares work within a post. It can group nearby verses in a WordPress copy. An external cache can add time, so compare the same post with this setting off and on. Without a provider the reader uses the active source."
+msgstr "经文持久缓存默认关闭。仅在使用可信的 WordPress 对象缓存时启用。选定版本可缓存五分钟。阅读器已在同一篇文章内复用数据，并可合并读取 WordPress 副本中的相邻经节。外部缓存可能增加耗时，请比较同一篇文章在开启和关闭此设置时的表现。没有缓存服务时，阅读器使用已启用的来源。"
+
+#: includes/class-preferences.php:99
+msgid "Reader settings saved. Check a signed-out post and refresh any external page caches."
+msgstr "已保存阅读设置。请退出登录后检查文章，并刷新外部页面缓存。"
+
+#: includes/class-preferences.php:100
+msgid "Preview only. Save changes to apply these settings."
+msgstr "仅供预览。保存更改后才会应用设置。"
+
+#: includes/class-preferences.php:101
+msgid "Site appearance restored in the preview. Save changes to apply it."
+msgstr "预览中已恢复站点外观。请保存更改以应用。"
+
+#: includes/class-preferences.php:102
+msgid "This form expired or the library changed. Reload and try again."
+msgstr "表单已过期或译本库已更改。请重新加载后重试。"
+
+#: includes/class-preferences.php:103
+msgid "Choose up to 12 reference languages including the default."
+msgstr "包括默认语言在内，最多可选择 12 种引用语言。"
+
+#: includes/class-preferences.php:104
+msgid "Assign up to 32 unique codes. Use the edition code or add a suffix such as -ES. Nothing was saved."
+msgstr "最多分配 32 个唯一代码。使用版本代码或添加 -ES 等后缀。未保存任何更改。"
+
+#: includes/class-preferences.php:105
+msgid "Check the preset, dimensions and six-digit colors. Text and accent need 4.5:1 contrast with the background and border needs 3:1. Nothing was saved."
+msgstr "请检查预设、尺寸和六位颜色代码。文本和强调色与背景的对比度需达到 4.5:1，边框需达到 3:1。未保存任何更改。"
+
+#: includes/class-preferences.php:106
+msgid "Restore the missing editions or confirm removal of their settings. Nothing was saved."
+msgstr "请恢复缺失的版本或确认移除其设置。未保存任何更改。"
+
+#: includes/class-preferences.php:107
+msgid "Check the fields and active editions, then try again. Nothing was saved."
+msgstr "请检查字段和已启用的版本后重试。未保存任何更改。"
+
+#: includes/class-preferences.php:108
+msgid "Check the catalog, database permissions and saved settings before trying again."
+msgstr "请先检查目录、数据库权限和已保存的设置，再重试。"
+
+#: includes/class-preferences.php:147
+msgid "None · keep untagged text plain"
+msgstr "无 · 不带代码的引用保留为纯文本"
+
+#: includes/class-preferences.php:152
+msgid "The default handles untagged references such as Luke 3:16 in published Posts and, if enabled under Reading, Pages. Save changes to apply your choices."
+msgstr "默认译本用于已发布文章中 Luke 3:16 等无代码引用，也可用于在“阅读”中启用的页面。请保存更改以应用设置。"
+
+#: includes/class-preferences.php:156
+msgid "Unavailable editions"
+msgstr "不可用的版本"
+
+#: includes/class-preferences.php:158
+msgid "Remove unavailable selections when I save"
+msgstr "保存时移除不可用的选项"
+
+#: includes/class-preferences.php:164
+msgid "Edit translation codes"
+msgstr "编辑译本代码"
+
+#: includes/class-preferences.php:165
+msgid "Enter KJV to recognize (KJV). Leave blank to keep that suffix plain. For duplicates use distinct codes such as DEMO-EN and DEMO-ES. Up to 32 codes, 2–16 characters each."
+msgstr "输入 KJV 即可识别 (KJV)。留空则后缀保持为纯文本。遇到重复时请使用 DEMO-EN 和 DEMO-ES 等不同代码。最多 32 个代码，每个 2–16 个字符。"
+
+#: includes/class-preferences.php:176
+msgid "Reading"
+msgstr "阅读"
+
+#: includes/class-preferences.php:177
+msgid "Show scripture previews on Pages"
+msgstr "在页面中显示经文预览"
+
+#: includes/class-preferences.php:178
+msgid "Off by default. Include individual published Pages alongside Posts and enable Scripture check in the Page editor. Archives, excerpts and password-protected content stay plain."
+msgstr "默认关闭。启用后，除文章外还将包括单个已发布页面，并在页面编辑器中启用经文引用检查。归档、摘要和密码保护的内容仍显示为纯文本。"
+
+#: includes/class-preferences.php:181
+msgid "Book labels"
+msgstr "书卷标签"
+
+#: includes/class-preferences.php:183
+msgid "As written"
+msgstr "按原文"
+
+#: includes/class-preferences.php:184
+msgid "Full"
+msgstr "全称"
+
+#: includes/class-preferences.php:185
+msgid "Abbreviated"
+msgstr "缩写"
+
+#: includes/class-preferences.php:186
+msgid "Short"
+msgstr "简称"
+
+#: includes/class-preferences.php:189
+msgid "Opening entries (1–10)"
+msgstr "初始显示条数（1–10）"
+
+#: includes/class-preferences.php:190
+msgid "Show three by default. Joined verses count once. Readers can expand the rest."
+msgstr "默认显示三条。合并的经节计为一条。读者可展开其余内容。"
+
+#: includes/class-preferences.php:191
+msgid "Show pronunciation marks"
+msgstr "显示发音标记"
+
+#: includes/class-preferences.php:192
+msgid "Off by default. Use marked names where supplied. Ordinary accents stay visible."
+msgstr "默认关闭。如有提供，将使用带发音标记的名称。普通重音符号仍会显示。"
+
+#: includes/class-preferences.php:197
+msgid "Appearance"
+msgstr "外观"
+
+#: includes/class-preferences.php:200
+msgid "Color preset"
+msgstr "配色预设"
+
+#: includes/class-preferences.php:202
+msgid "Use site theme"
+msgstr "使用站点主题"
+
+#: includes/class-preferences.php:203
+msgid "Light"
+msgstr "浅色"
+
+#: includes/class-preferences.php:204
+msgid "Dark"
+msgstr "深色"
+
+#: includes/class-preferences.php:207
+msgid "Leave overrides blank for defaults. Custom colors use #RRGGBB. With the site theme, any custom color starts from the light palette."
+msgstr "留空可使用默认值。自定义颜色采用 #RRGGBB 格式。使用站点主题时，自定义颜色以浅色配色方案为基础。"
+
+#: includes/class-preferences.php:209
+msgid "Text"
+msgstr "文本"
+
+#: includes/class-preferences.php:210
+msgid "Background"
+msgstr "背景"
+
+#: includes/class-preferences.php:211
+msgid "Accent"
+msgstr "强调色"
+
+#: includes/class-preferences.php:212
+msgid "Border"
+msgstr "边框"
+
+#: includes/class-preferences.php:218
+msgid "Width (280–720 px)"
+msgstr "宽度（280–720 像素）"
+
+#: includes/class-preferences.php:219
+msgid "Side spacing (8–32 px)"
+msgstr "两侧间距（8–32 像素）"
+
+#: includes/class-preferences.php:224
+msgid "Reset appearance"
+msgstr "重置外观"
+
+#: includes/class-preferences.php:241
+msgid "Enter one complete reference in the selected book language."
+msgstr "请按所选书卷名称语言输入一处完整引用。"
+
+#: includes/class-preferences.php:262
+msgid "Choose a default translation or try a reference with an assigned code."
+msgstr "请选择默认译本或尝试带有已分配代码的引用。"
+
+#: includes/class-preferences.php:266
+msgid "Translation unavailable. Check the active source and code. The reference will stay plain."
+msgstr "译本不可用。请检查已启用的来源和代码。此引用将保持为纯文本。"
+
+#: includes/class-preferences.php:270
+msgid "The sample could not load. Check the source in the Library."
+msgstr "无法加载示例。请在译本库中检查来源。"
+
+#: includes/class-preferences.php:276
+msgid "Passage unavailable. Check the chapter, range and edition coverage."
+msgstr "经文不可用。请检查章号、范围及版本的收录范围。"
+
+#: includes/class-preferences.php:288
+#: includes/class-preferences.php:303
+msgid "Preview changes"
+msgstr "预览更改"
+
+#: includes/class-preferences.php:290
+msgid "Manage library"
+msgstr "管理译本库"
+
+#: includes/class-preferences.php:296
+msgid "Performance"
+msgstr "性能"
+
+#: includes/class-preferences.php:297
+msgid "Use persistent passage caching"
+msgstr "使用经文持久缓存"
+
+#: includes/class-preferences.php:298
+msgid "Off by default. An external object cache can reuse passage text for five minutes for all selected editions. Nearby verses can load together even with this off."
+msgstr "默认关闭。外部对象缓存可复用所有选定版本的经文五分钟。即使关闭此选项，也可一起加载相邻经节。"
+
+#: includes/class-preferences.php:299
+msgid "WordPress reports an external object cache."
+msgstr "WordPress 检测到外部对象缓存。"
+
+#: includes/class-preferences.php:299
+msgid "No external cache detected. The reader uses the verified WordPress copy."
+msgstr "未检测到外部缓存。阅读器使用已验证的 WordPress 副本。"
+
+#: includes/class-preferences.php:300
+msgid "Reader preview"
+msgstr "阅读预览"
+
+#: includes/class-preferences.php:301
+msgid "Sample reference"
+msgstr "示例引用"
+
+#: includes/class-preferences.php:302
+msgid "Try a reference in any enabled language. Leave blank for an example. The sample is never saved."
+msgstr "可用任一已启用的语言试填引用。留空可查看示例。试填的内容不会保存。"
+
+#: includes/class-preferences.php:304
+msgid "Save changes"
+msgstr "保存更改"
+
+#: includes/class-preferences.php:311
+msgid "The preview uses the form values and available width. Check the published theme separately. Site filters can override preferences."
+msgstr "预览使用表单值和可用宽度。请另行检查已发布的主题。站点筛选器可能覆盖偏好设置。"
+
+#: includes/class-referencedemo.php:23
+msgid "English"
+msgstr "英语"
+
+#: includes/class-referencedemo.php:24
+msgid "Spanish"
+msgstr "西班牙语"
+
+#: includes/class-referencedemo.php:25
+msgid "German"
+msgstr "德语"
+
+#: includes/class-referencedemo.php:26
+msgid "French"
+msgstr "法语"
+
+#: includes/class-referencedemo.php:27
+msgid "Italian"
+msgstr "意大利语"
+
+#: includes/class-referencedemo.php:28
+msgid "Simplified Chinese"
+msgstr "简体中文"
+
+#: includes/class-referencedemo.php:29
+msgid "Traditional Chinese"
+msgstr "繁体中文"
+
+#: includes/class-referencedemo.php:101
+msgid "Default reference language"
+msgstr "默认引用语言"
+
+#: includes/class-referencedemo.php:105
+msgid "Chapter and verse separator"
+msgstr "章与节的分隔符"
+
+#: includes/class-referencedemo.php:106
+msgid "Colon (3:16)"
+msgstr "冒号（3:16）"
+
+#: includes/class-referencedemo.php:106
+msgid "Comma (3,16)"
+msgstr "逗号（3,16）"
+
+#: includes/class-referencedemo.php:108
+msgid "Also recognize commas when the colon is preferred"
+msgstr "首选冒号时也识别逗号"
+
+#: includes/class-referencedemo.php:109
+msgid "Colons always work. Choosing a comma also enables it for recognition. Original punctuation stays as written."
+msgstr "始终支持冒号。选择逗号后也会识别逗号。原文标点保持不变。"
+
+#: includes/class-referencedemo.php:110
+msgid "Additional reference languages"
+msgstr "其他引用语言"
+
+#: includes/class-referencedemo.php:114
+msgid "Choose up to 11 more. The default is always included. Check overlapping names under Book names."
+msgstr "最多再选 11 种语言。默认语言始终启用。请在“书卷名称”中检查重复的名称。"
+
+#: includes/class-referencedemo.php:121
+#: assets/editor.js:31
+msgid "Plain text"
+msgstr "纯文本"
+
+#: includes/class-referencedemo.php:122
+msgid "Example in a post"
+msgstr "文章中的示例"
+
+#: includes/class-referencedemo.php:123
+msgid "Try a shorter name"
+msgstr "尝试较短的书名"
+
+#: includes/class-referencedemo.php:125
+msgid "Request the King James Version with (KJV)"
+msgstr "使用 (KJV) 指定《英王钦定本》"
+
+#: includes/class-referencedemo.php:130
+msgid "Passage"
+msgstr "经文"
+
+#: includes/class-referencedemo.php:131
+msgid "Translation"
+msgstr "译本"
+
+#: includes/class-referencedemo.php:132
+msgid "Passage language"
+msgstr "经文语言"
+
+#: includes/class-referencedemo.php:133
+msgid "Also recognized"
+msgstr "也可识别"
+
+#: includes/class-referencedemo.php:135
+msgid "Chapter 3, verse 16"
+msgstr "第 3 章第 16 节"
+
+#: includes/class-referencedemo.php:137
+msgid "This example shows your choices. Use Preview changes to check the passage before saving."
+msgstr "此示例反映当前选择。保存前可通过“预览更改”核对经文。"
+
+#: includes/class-transferspanel.php:38
+msgid "Transfer progress"
+msgstr "传输进度"
+
+#: includes/class-transferspanel.php:39
+msgid "Pause"
+msgstr "暂停"
+
+#. translators: 1: Edition code, 2: imported rows, 3: total rows.
+#: includes/class-transferspanel.php:51
+#, php-format
+msgid "Unfinished import of %1$s (%2$d of %3$d rows). Choose Import translation to resume with the same files or discard this import."
+msgstr "%1$s 的导入尚未完成（已导入 %2$d 行，共 %3$d 行）。选择“导入译本”以使用相同文件继续，或放弃此次导入。"
+
+#: includes/class-transferspanel.php:56
+msgid "System checks"
+msgstr "系统检查"
+
+#: includes/class-transferspanel.php:58
+msgid "Check the InnoDB registry and database permissions."
+msgstr "请检查 InnoDB 登记表和数据库权限。"
+
+#: includes/class-transferspanel.php:61
+msgid "Use HTTPS for secure transfers."
+msgstr "请使用 HTTPS 以确保传输安全。"
+
+#: includes/class-transferspanel.php:63
+msgid "Transfers are unavailable. Check HTTPS, JavaScript, Web Crypto and access to the WordPress REST API."
+msgstr "无法传输。请检查 HTTPS、JavaScript、Web Crypto 和 WordPress REST API 的访问权限。"
+
+#: includes/class-transferspanel.php:65
+msgid "Import a translation"
+msgstr "导入一个译本"
+
+#: includes/class-transferspanel.php:66
+msgid "Select one ZIP containing all the books of a translation, or select the individual book files together. Use USFM or USJ. The ZIP limit is 68 MiB."
+msgstr "请选择一个包含某一译本所有书卷的 ZIP 文件，或一次选中各卷文件。请使用 USFM 或 USJ 格式。ZIP 文件不能超过 68 MiB。"
+
+#: includes/class-transferspanel.php:67
+msgid "Translation ZIP or USFM / USJ books"
+msgstr "译本 ZIP 文件或 USFM / USJ 书卷"
+
+#: includes/class-transferspanel.php:69
+msgid "Annotated USFM"
+msgstr "带注释的 USFM"
+
+#: includes/class-transferspanel.php:70
+msgid "Create a plain reading copy from these books"
+msgstr "用这些书卷创建纯文本阅读副本"
+
+#: includes/class-transferspanel.php:71
+msgid "Keep the Scripture text. Omit supported footnotes, word attributes, presentation styles and introductory files. Keep the original ZIP for notes and publisher terms."
+msgstr "保留经文正文，略去支持的脚注、词语属性、排版样式和导言文件。请保留原始 ZIP 文件以查阅注释和出版方条款。"
+
+#: includes/class-transferspanel.php:73
+msgid "Import just these books as a separate partial edition"
+msgstr "仅将这些书卷导入为单独的选编版本"
+
+#: includes/class-transferspanel.php:74
+msgid "For a full restore, select the complete set. For an intentional selection, enter a different edition ID and a descriptive title."
+msgstr "要完整恢复，请选择全部文件。如果只需部分内容，请输入不同的版本 ID 和描述性标题。"
+
+#: includes/class-transferspanel.php:78
+msgid "Refresh book names only"
+msgstr "仅更新书卷名称"
+
+#: includes/class-transferspanel.php:79
+msgid "Recover names from an earlier import. Choose the original files and use the same edition details. The verses and your settings stay unchanged."
+msgstr "从先前的导入中恢复名称。请选择原始文件，并使用相同的版本信息。经文和设置保持不变。"
+
+#: includes/class-transferspanel.php:81
+#: assets/transfers.js:345
+msgid "Stage translation"
+msgstr "暂存译本"
+
+#: includes/class-transferspanel.php:83
+msgid "Discard unfinished import"
+msgstr "放弃未完成的导入"
+
+#: includes/class-transferspanel.php:85
+msgid "Reload library"
+msgstr "重新加载译本库"
+
+#: includes/class-transferspanel.php:93
+msgid "Translation title"
+msgstr "译本标题"
+
+#: includes/class-transferspanel.php:94
+msgid "Translation ID"
+msgstr "译本 ID"
+
+#: includes/class-transferspanel.php:97
+msgid "Edition ID"
+msgstr "版本 ID"
+
+#: includes/class-transferspanel.php:98
+msgid "Numbering profile"
+msgstr "编号规则"
+
+#: includes/class-transferspanel.php:101
+msgid "Fill in the missing details. Verify the language, order and final verse of each book. Use lowercase IDs and language tags, and an uppercase citation code."
+msgstr "补全缺少的信息。请核对语言、书卷顺序和每卷最后一节。ID 和语言标签使用小写字母，引用代码使用大写字母。"
+
+#: includes/class-transferspanel.php:108
+msgid "Partial"
+msgstr "部分"
+
+#: includes/class-transferspanel.php:109
+msgid "Complete"
+msgstr "完整"
+
+#: includes/class-transferspanel.php:110
+msgid "Pronunciation marks"
+msgstr "发音标记"
+
+#: includes/class-transferspanel.php:111
+msgid "Keep text as written"
+msgstr "按原文保留文本"
+
+#: includes/class-transferspanel.php:112
+msgid "Treat middle dots and stress marks as pronunciation"
+msgstr "将间隔号和重音标记视为发音提示"
+
+#: includes/class-transferspanel.php:128
+msgid "Export all USFM"
+msgstr "全部导出为 USFM"
+
+#: includes/class-transferspanel.php:128
+msgid "Export USFM"
+msgstr "导出 USFM"
+
+#: includes/class-transferspanel.php:129
+msgid "Export all USJ"
+msgstr "全部导出为 USJ"
+
+#: includes/class-transferspanel.php:129
+msgid "Export USJ"
+msgstr "导出 USJ"
+
+#: includes/Content/class-article.php:85
+#: assets/editor.js:375
+msgid "Close"
+msgstr "关闭"
+
+#: includes/Content/class-article.php:100
+msgid "Read full passage"
+msgstr "阅读完整经文"
+
+#: includes/Content/class-article.php:101
+msgid "Show less"
+msgstr "收起"
+
+#. translators: %d: chapter number in a scripture passage.
+#: includes/Content/class-article.php:112
+#, php-format
+msgid "Chapter %d"
+msgstr "第 %d 章"
+
+#: includes/Content/class-article.php:120
+#: assets/editor.js:39
+msgid "Omitted in this edition."
+msgstr "此版本省略了本节。"
+
+#: includes/Content/class-editor.php:73
+#: assets/editor.js:16
+msgid "Scripture check"
+msgstr "检查经文引用"
+
+#: includes/Content/class-editor.php:74
+msgid "Use an enabled book name in a paragraph or list. Examples include John 4:30, Luke 3:16 (KJV) and, when enabled, Johannes 3,16. With a comma between chapter and verse, repeat the book and chapter for each separate verse. Open the dotted underline or use Scripture check. Keep as plain text affects only one occurrence. Select it again to restore the preview. Only Use site default removes a translation suffix. Unavailable translations and invalid references stay readable and never prevent publishing."
+msgstr "在段落或列表中使用已启用的书卷名称，例如 John 4:30、Luke 3:16 (KJV)，或在启用相应选项后使用 Johannes 3,16。用逗号分隔章和节时，每次单独引用一节经文都要重复书名和章号。打开带点状下划线的引用，或使用“检查经文引用”。“保留为纯文本”只影响当前这一处。再次选中可恢复预览。仅“使用站点默认译本”会移除译本后缀。不可用的译本和无效的引用仍能正常阅读，不会妨碍发布。"
+
+#: uninstall.php:158
+msgid "Inline Bible Verses could not finish removing its tables. Check the registry, table ownership and database permissions before retrying. Restore missing ownership information from a trusted backup."
+msgstr "Inline Bible Verses 未能完成数据表清理。请先检查登记表、数据表归属和数据库权限，再重试。请从可信备份中恢复缺失的归属信息。"
+
+#: assets/editor.js:14
+msgid "Keep as plain text"
+msgstr "保留为纯文本"
+
+#: assets/editor.js:15
+msgid "Restore scripture preview"
+msgstr "恢复经文预览"
+
+#: assets/editor.js:36
+msgid "Includes a verse omitted in this edition."
+msgstr "包含此版本省略的经节。"
+
+#: assets/editor.js:37
+msgid "Scripture preview"
+msgstr "经文预览"
+
+#: assets/editor.js:41
+msgid "Check the chapter number."
+msgstr "请检查章号。"
+
+#: assets/editor.js:43
+msgid "Check the verse number."
+msgstr "请检查节号。"
+
+#: assets/editor.js:45
+msgid "The end of the range comes before its start."
+msgstr "经文范围的结束位置早于起始位置。"
+
+#: assets/editor.js:47
+msgid "Shorten this reference."
+msgstr "请缩短此处的引用范围。"
+
+#: assets/editor.js:50
+msgid "This edition does not include the entire reference."
+msgstr "此版本未收录所引经文的全部内容。"
+
+#: assets/editor.js:52
+msgid "This name is disabled or could mean more than one book. Use a different book name."
+msgstr "该名称已停用或可能对应多部书卷。请换用其他书卷名称。"
+
+#. translators: 1: first separate reference 2: second separate reference.
+#: assets/editor.js:57
+#, js-format
+msgid "To cite two verses, write “%1$s” and “%2$s”."
+msgstr "要引用两节经文，请写成“%1$s”和“%2$s”。"
+
+#: assets/editor.js:59
+msgid "Repeat the book and chapter for each verse, or use a colon before a list of verses."
+msgstr "请为每一节重复书名和章号，或在多个节号前使用冒号。"
+
+#: assets/editor.js:61
+msgid "The translation code is ambiguous."
+msgstr "此译本代码对应多个译本。"
+
+#. translators: %s: translation code typed by the author.
+#: assets/editor.js:65
+#, js-format
+msgid "%s is unavailable. This reference will appear as plain text."
+msgstr "%s 不可用。此处的引用将显示为纯文本。"
+
+#: assets/editor.js:67
+msgid "The site default is unavailable."
+msgstr "站点的默认译本不可用。"
+
+#: assets/editor.js:358
+msgid "Use site default"
+msgstr "使用站点默认译本"
+
+#: assets/editor.js:361
+msgid "Choose translation"
+msgstr "选择译本"
+
+#. translators: 1: number of references 2: number of issues.
+#: assets/editor.js:400
+#, js-format
+msgid "References: %1$d. Issues: %2$d."
+msgstr "引用：%1$d 处。问题：%2$d 个。"
+
+#: assets/editor.js:401
+msgid "Some text was skipped. Check complex formatting in Visual mode."
+msgstr "已跳过部分文本。请在可视化模式下检查复杂格式。"
+
+#: assets/editor.js:403
+msgid "Dotted lines mark scriptures. Open options with Alt+Shift+V at a reference, or select an entry below."
+msgstr "点线标出经文引用。在引用处按 Alt+Shift+V 打开选项，或选择下方的条目。"
+
+#. translators: 1: occurrence number 2: the reference as written.
+#: assets/editor.js:416
+#, js-format
+msgid "Go to reference %1$d, %2$s"
+msgstr "转到第 %1$d 处引用，%2$s"
+
+#. translators: 1: matching editions, 2: total editions.
+#: assets/library.js:162
+#, js-format
+msgid "%1$d of %2$d"
+msgstr "第 %1$d 项，共 %2$d 项"
+
+#: assets/library.js:190
+msgid "Activate and set as default"
+msgstr "启用并设为默认译本"
+
+#: assets/transfers.js:46
+msgid "Choose a single translation ZIP or all USFM or USJ books in the same format."
+msgstr "请选择一个译本的 ZIP 文件，或选择格式统一的全部 USFM 或 USJ 书卷文件。"
+
+#: assets/transfers.js:48
+msgid "Choose one ZIP in one format for a single edition. Extract multi-edition backups first and restore one folder at a time."
+msgstr "请选择仅含一个版本和一种格式的 ZIP 文件。请先解压含多个版本的备份，再逐个文件夹恢复。"
+
+#: assets/transfers.js:50
+msgid "This ZIP is damaged or unsupported. Use a standard, unencrypted Stored or Deflate ZIP with books at the top level or inside one folder."
+msgstr "此 ZIP 文件已损坏或不受支持。请使用未加密的标准 ZIP 文件，采用不压缩（Stored）或 Deflate 格式，并将书卷放在根目录或同一文件夹中。"
+
+#: assets/transfers.js:52
+msgid "This ZIP includes unsupported files. Choose an edition containing only USFM or USJ books."
+msgstr "此 ZIP 包含不受支持的文件。请选择仅含 USFM 或 USJ 书卷的版本。"
+
+#: assets/transfers.js:54
+msgid "The ZIP exceeds 68 MiB. Select a smaller ZIP or choose the individual books together."
+msgstr "ZIP 文件超过 68 MiB。请选择较小的 ZIP 文件，或一次选中各卷文件。"
+
+#: assets/transfers.js:56
+msgid "Imports are limited to 256 books. Select fewer books for a partial edition."
+msgstr "一次最多可导入 256 卷书。请减少所选书卷，创建选编版本。"
+
+#: assets/transfers.js:58
+msgid "Each book must be 8 MiB or smaller. Choose a smaller reading copy."
+msgstr "每卷书不能超过 8 MiB。请选择较小的阅读副本。"
+
+#: assets/transfers.js:60
+msgid "The files exceed 64 MiB after opening. Select fewer books for a partial edition."
+msgstr "打开后的文件总大小超过 64 MiB。请减少所选书卷，创建选编版本。"
+
+#: assets/transfers.js:62
+msgid "Save each book as UTF-8 text and try again."
+msgstr "请将每卷书保存为 UTF-8 文本，然后重试。"
+
+#: assets/transfers.js:64
+msgid "This browser cannot open Deflate ZIPs. Update the browser or select uncompressed reading books."
+msgstr "此浏览器无法打开使用 Deflate 压缩的 ZIP。请更新浏览器或选择未压缩的阅读版书卷。"
+
+#: assets/transfers.js:66
+msgid "Review the annotated USFM options above. Choose whether to create a plain reading copy before staging."
+msgstr "请查看上方带注释的 USFM 选项，在暂存前选择是否创建无注释的阅读副本。"
+
+#: assets/transfers.js:68
+msgid "Check the edition details. Select every file from just one translation, language and revision."
+msgstr "请检查版本详情。请选择同一译本、同一语言和同一修订版的全部文件。"
+
+#: assets/transfers.js:70
+msgid "Check that each file contains valid UTF-8 text and supported pronunciation marks."
+msgstr "请确保每个文件都包含有效的 UTF-8 文本，且所用注音符号受支持。"
+
+#: assets/transfers.js:72
+msgid "This export declares more books. Select all its files together to restore it, or choose a separate partial edition."
+msgstr "此导出记录的书卷数更多。请一次选中所有文件以恢复，或选择单独的选编版本。"
+
+#: assets/transfers.js:74
+msgid "Choose a different edition ID for this selection."
+msgstr "请为所选内容指定不同的版本 ID。"
+
+#: assets/transfers.js:76
+msgid "Check the declared coverage, duplicate books and the order of chapters and verses. Gaps are allowed."
+msgstr "请检查声明的收录范围、重复书卷以及章和节的顺序。可以跳号。"
+
+#: assets/transfers.js:78
+msgid "Unsupported markup. Use the reading-text version of the book and keep your original."
+msgstr "不支持此标记。请使用该书卷的阅读文本，并保留原件。"
+
+#: assets/transfers.js:81
+msgid "The reading data exceeds an import limit. Try a simpler reading copy or a partial edition."
+msgstr "阅读内容超出导入限制。请尝试更精简的阅读副本或选编版本。"
+
+#: assets/transfers.js:82
+msgid "Check the file and edition limits. For ZIPs over 128 MiB, download one revision at a time."
+msgstr "请检查文件和版本的大小限制。若 ZIP 超过 128 MiB，请逐个下载修订版。"
+
+#: assets/transfers.js:84
+msgid "The original files, edition details or saved book names differ. Check them and retry. No names were changed."
+msgstr "原始文件、版本信息或已保存的书卷名称不一致。请核对后重试。未更改任何名称。"
+
+#: assets/transfers.js:86
+msgid "This revision has different content. Check the original or assign a new revision."
+msgstr "此修订版的内容不同。请检查原件或指定新的修订号。"
+
+#: assets/transfers.js:90
+msgid "Verification failed. Restore the original edition, labels or catalog and reload the library."
+msgstr "验证失败。请恢复原始版本、标签或目录，再重新加载译本库。"
+
+#: assets/transfers.js:92
+msgid "Another import is unfinished. Resume with its original files or confirm that it can be discarded."
+msgstr "另一项导入尚未完成。请使用原文件继续，或确认将其放弃。"
+
+#: assets/transfers.js:95
+msgid "Check permissions and sign in again. Reload the library before retrying."
+msgstr "请检查权限并重新登录。重试前请重新加载译本库。"
+
+#: assets/transfers.js:97
+msgid "Another operation is in progress. Wait for it to finish and retry."
+msgstr "另一项操作正在进行。请等它完成后再重试。"
+
+#: assets/transfers.js:99
+msgid "Check database permissions and available space, then retry."
+msgstr "请检查数据库权限和可用空间，然后重试。"
+
+#: assets/transfers.js:103
+msgid "Checking book names"
+msgstr "正在核对书卷名称"
+
+#: assets/transfers.js:104
+msgid "Sending the book list"
+msgstr "正在发送书卷列表"
+
+#: assets/transfers.js:105
+msgid "Sending verses"
+msgstr "正在发送经节"
+
+#: assets/transfers.js:106
+msgid "Checking the stored copy"
+msgstr "正在检查已保存的副本"
+
+#: assets/transfers.js:107
+msgid "Transfer"
+msgstr "传输"
+
+#. translators: 1: transfer step, 2: HTTP response status.
+#: assets/transfers.js:110
+#, js-format
+msgid "%1$s failed (HTTP %2$d). Check the site’s REST API and security logs before retrying."
+msgstr "“%1$s”失败（HTTP %2$d）。重试前请检查站点的 REST API 和安全日志。"
+
+#. translators: %s: transfer step.
+#: assets/transfers.js:113
+#, js-format
+msgid "%s stopped before a response arrived. Check the connection and retry."
+msgstr "收到响应前“%s”已停止。请检查连接并重试。"
+
+#: assets/transfers.js:115
+msgid "Transfer stopped. Check the connection and REST API, then retry."
+msgstr "传输已停止。请检查连接和 REST API，然后重试。"
+
+#. translators: 1: transfer stage, 2: percentage complete.
+#: assets/transfers.js:133
+#, js-format
+msgid "%1$s %2$d%%"
+msgstr "%1$s %2$d%%"
+
+#: assets/transfers.js:167
+msgid "Stopped. Retry the transfer to continue."
+msgstr "已停止。请重试传输以继续。"
+
+#: assets/transfers.js:170
+msgid "Retry import"
+msgstr "重试导入"
+
+#. translators: %d: number of Scripture books found.
+#: assets/transfers.js:255
+#, js-format
+msgid "Scripture books in this ZIP — %d."
+msgstr "此 ZIP 中的圣经书卷数为 %d。"
+
+#. translators: %s: publisher files and introductory book identifiers.
+#: assets/transfers.js:259
+#, js-format
+msgid "Outside the reading copy — %s."
+msgstr "阅读副本中未包含的内容：%s。"
+
+#: assets/transfers.js:272
+msgid "Checking ZIP in this browser…"
+msgstr "正在此浏览器中检查 ZIP…"
+
+#: assets/transfers.js:301
+msgid "Checking books"
+msgstr "正在检查书卷"
+
+#: assets/transfers.js:344
+msgid "Refresh book names"
+msgstr "更新书卷名称"
+
+#. translators: %s: selected books and their final chapter and verse.
+#: assets/transfers.js:382
+#, js-format
+msgid "Last positions in reading order — %s"
+msgstr "各卷末节（按阅读顺序）：%s"
+
+#. translators: %d: number of books checked.
+#: assets/transfers.js:384
+#, js-format
+msgid "Books checked — %d. Review the details before staging."
+msgstr "已检查 %d 卷书。暂存前请核对详情。"
+
+#: assets/transfers.js:402
+msgid "Verifying the edition…"
+msgstr "正在验证版本…"
+
+#: assets/transfers.js:436
+msgid "Staging rows"
+msgstr "正在暂存数据行"
+
+#: assets/transfers.js:451
+msgid "Checking the stored copy…"
+msgstr "正在检查已保存的副本…"
+
+#: assets/transfers.js:484
+msgid "The saved book names already match these files."
+msgstr "已保存的书卷名称与这些文件一致。"
+
+#: assets/transfers.js:487
+msgid "Book names restored. Reload the library to review them."
+msgstr "已恢复书卷名称。请重新加载译本库以便核对。"
+
+#: assets/transfers.js:490
+msgid "Edition details restored. Reload the library to verify your selection."
+msgstr "已恢复版本详情。请重新加载译本库以核对所选内容。"
+
+#: assets/transfers.js:493
+msgid "A verified copy already exists. Reload the library to review it."
+msgstr "已有通过验证的副本。请重新加载译本库以查看。"
+
+#: assets/transfers.js:494
+msgid "WordPress copy staged. Choose Reload library to review the edition, then activate it when ready."
+msgstr "WordPress 副本已暂存。选择“重新加载译本库”核对版本，确认无误后即可启用。"
+
+#: assets/transfers.js:498
+msgid "Discarding unfinished import…"
+msgstr "正在放弃未完成的导入…"
+
+#: assets/transfers.js:511
+msgid "Unfinished import discarded. Existing editions remain available."
+msgstr "已放弃未完成的导入。现有版本仍可使用。"
+
+#: assets/transfers.js:531
+msgid "Checking the library…"
+msgstr "正在检查译本库…"
+
+#: assets/transfers.js:550
+msgid "Downloading rows"
+msgstr "正在下载数据行"
+
+#: assets/transfers.js:561
+msgid "Verifying the download…"
+msgstr "正在验证下载内容…"
+
+#: assets/transfers.js:587
+msgid "Download prepared. Check your downloads and keep the files private."
+msgstr "下载已准备好。请检查下载列表并妥善保管文件，避免公开。"
+
+#: assets/transfers.js:607
+msgid "Permanently discard the unfinished import on this site? Other administrators may be working on it."
+msgstr "确定要永久放弃此站点上未完成的导入吗？其他管理员可能正在处理它。"
+
+#: assets/transfers.js:615
+msgid "Stop download"
+msgstr "停止下载"
