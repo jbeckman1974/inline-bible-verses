@@ -58,6 +58,12 @@
 	overscroll-behavior: contain;
 }
 
+.wpbv-ref .wpbv-passage[popover]:not(.wpbv-positioned) {
+	/* Keep native centering inside the screen when the theme is wider. */
+	inset-inline-end: max(0px, 100% - 100vw);
+	max-width: calc(100vw - 16px);
+}
+
 .wpbv-ref .wpbv-passage:popover-open {
 	display: flex;
 	flex-direction: column;

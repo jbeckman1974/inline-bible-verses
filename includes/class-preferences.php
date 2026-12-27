@@ -308,7 +308,7 @@ final class Preferences {
 		} finally {
 			Vocabulary::preview( null );
 		}
-		echo '<p class="description">' . esc_html__( 'The preview uses the form values and available width. Check the published theme separately. Site filters can override preferences.', 'inline-bible-verses' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The preview uses the form values and available width. On phones, previews adjust to the visible screen. Check the published theme separately. Site filters can override preferences.', 'inline-bible-verses' ) . '</p>';
 		echo '</section></form>';
 	}
 }

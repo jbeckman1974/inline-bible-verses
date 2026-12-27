@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T17:27:18+00:00\n"
-"Project-Id-Version: Inline Bible Verses 1.0.0\n"
+"POT-Creation-Date: 2026-12-27T22:13:37+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
 "X-Domain: inline-bible-verses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: inline-bible-verses.php:3
 #: includes/class-admin.php:47
 #: includes/class-admin.php:48
-#: includes/class-admin.php:290
+#: includes/class-admin.php:291
 msgid "Inline Bible Verses"
 msgstr ""
 
@@ -94,87 +94,91 @@ msgstr ""
 msgid "Type a reference such as Luke 3:16 or John 4:3–5:10 (KJV). Choose a default and assign each translation code under Reader settings. Missing, ambiguous or invalid references stay plain. Display labels can preserve the original or use full, abbreviated or short book names. On WordPress 6.7 or later, try an individual published post. To include Pages, enable Show scripture previews on Pages in Reading and save. Hover or focus for a preview, then click, tap or press Enter to read. Use Read full passage for a longer selection. At high zoom, press Enter to give the passage more room. Tab to the text to scroll, then Tab again to continue. Press Escape or choose Close to return. Use Scripture check in the editor to keep a single occurrence as plain text or restore its preview. Automatic detection never resaves posts. Deactivate the plugin to show the saved references and any translation codes as ordinary text. Refresh page caches and check as a signed-out visitor. Settings, imported copies and individual exclusions are retained. The reader follows the site theme by default. Under Appearance choose a light or dark palette, adjust colors and size, or remove the appearance override to restore the theme."
 msgstr ""
 
-#: includes/class-admin.php:118
+#: includes/class-admin.php:90
+msgid "Psalms Chapter 19:1 also works. You can put a colon after a reference to introduce a quotation. Simple notes such as [the people] can share the paragraph. Keep shortcodes in separate paragraphs. Readers can also open previews in plain image captions."
+msgstr ""
+
+#: includes/class-admin.php:119
 msgid "The revision uses a different translation code. Clear the existing assignment in Reader settings and save before switching revisions."
 msgstr ""
 
-#: includes/class-admin.php:120
+#: includes/class-admin.php:121
 msgid "Translation activated without a citation code. Set it as the default or assign a free code in Reader settings to enable previews."
 msgstr ""
 
-#: includes/class-admin.php:122
+#: includes/class-admin.php:123
 msgid "Translation deactivated. You can still export it or activate it again. Check your default and citation codes in Reader settings."
 msgstr ""
 
-#: includes/class-admin.php:124
+#: includes/class-admin.php:125
 msgid "Translation activated. Review its citation code and default status below."
 msgstr ""
 
-#: includes/class-admin.php:126
+#: includes/class-admin.php:127
 msgid "Default translation saved. Check an untagged reference in a published post."
 msgstr ""
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:129
 msgid "The source is active, but reader settings could not be saved. Review the default and codes in Reader settings."
 msgstr ""
 
-#: includes/class-admin.php:130
+#: includes/class-admin.php:131
 msgid "Source verified and selected. Review the default and codes in Reader settings."
 msgstr ""
 
-#: includes/class-admin.php:132
+#: includes/class-admin.php:133
 msgid "The stored copy failed verification. Keep the current source and restore a verified backup."
 msgstr ""
 
-#: includes/class-admin.php:134
+#: includes/class-admin.php:135
 msgid "Translation data deleted."
 msgstr ""
 
-#: includes/class-admin.php:136
+#: includes/class-admin.php:137
 msgid "Could not update reader settings. No translations were deleted. Check the saved settings and try again."
 msgstr ""
 
-#: includes/class-admin.php:138
+#: includes/class-admin.php:139
 msgid "A table no longer matches its ownership record. Check the database backup and table ownership before trying again."
 msgstr ""
 
-#: includes/class-admin.php:140
+#: includes/class-admin.php:141
 msgid "Removal did not finish. Check table permissions, reload the library and repeat the confirmed removal to finish cleanup."
 msgstr ""
 
-#: includes/class-admin.php:142
+#: includes/class-admin.php:143
 msgid "The library is incomplete. Restore the catalog or finish the interrupted removal."
 msgstr ""
 
-#: includes/class-admin.php:144
+#: includes/class-admin.php:145
 msgid "Finish or discard the unfinished import before removing its translation or language."
 msgstr ""
 
-#: includes/class-admin.php:146
+#: includes/class-admin.php:147
 msgid "Another operation is in progress. Refresh the page and retry."
 msgstr ""
 
-#: includes/class-admin.php:148
+#: includes/class-admin.php:149
 msgid "Choose a verified copy in the translation library. If none is available, restore a backup or import a new edition."
 msgstr ""
 
-#: includes/class-admin.php:150
+#: includes/class-admin.php:151
 msgid "Operation stopped. Reload the library and check the approved source, available space and database permissions."
 msgstr ""
 
-#: includes/class-admin.php:265
+#: includes/class-admin.php:266
 msgid "This action is not authorized. Reload the library and try again."
 msgstr ""
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:292
 msgid "Translation library"
 msgstr ""
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:314
 msgid "The library could not load. Check the registry, ownership labels and catalog against a trusted backup."
 msgstr ""
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:323
 #: includes/class-preferences.php:80
 msgid "Reader settings"
 msgstr ""
@@ -1172,7 +1176,7 @@ msgid "Save changes"
 msgstr ""
 
 #: includes/class-preferences.php:311
-msgid "The preview uses the form values and available width. Check the published theme separately. Site filters can override preferences."
+msgid "The preview uses the form values and available width. On phones, previews adjust to the visible screen. Check the published theme separately. Site filters can override preferences."
 msgstr ""
 
 #: includes/class-referencedemo.php:23
@@ -1439,12 +1443,12 @@ msgstr ""
 msgid "Omitted in this edition."
 msgstr ""
 
-#: includes/Content/class-editor.php:73
+#: includes/Content/class-editor.php:74
 #: assets/editor.js:16
 msgid "Scripture check"
 msgstr ""
 
-#: includes/Content/class-editor.php:74
+#: includes/Content/class-editor.php:75
 msgid "Use an enabled book name in a paragraph or list. Examples include John 4:30, Luke 3:16 (KJV) and, when enabled, Johannes 3,16. With a comma between chapter and verse, repeat the book and chapter for each separate verse. Open the dotted underline or use Scripture check. Keep as plain text affects only one occurrence. Select it again to restore the preview. Only Use site default removes a translation suffix. Unavailable translations and invalid references stay readable and never prevent publishing."
 msgstr ""
 

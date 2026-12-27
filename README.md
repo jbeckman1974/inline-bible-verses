@@ -2,7 +2,7 @@
 
 Type a Bible reference in a WordPress post and readers can hover, tap or use the keyboard to read the passage. Existing posts work without editing them. You can also enable previews on Pages.
 
-[Download the 1.0.0 plugin ZIP](https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.0/inline-bible-verses-1.0.0.zip) · [Installation](#get-started) · [Support and security](#support-and-security)
+[Download the 1.0.1 plugin ZIP](https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.1/inline-bible-verses-1.0.1.zip) · [Installation](#get-started) · [Support and security](#support-and-security)
 
 ## Translation resources
 
@@ -32,7 +32,7 @@ An invalid reference, missing passage or unavailable translation stays plain. Th
 
 Use WordPress 6.7 or later and PHP 8.0 or later. Imports and exports require HTTPS, a modern browser with JavaScript and access to the WordPress REST API.
 
-1. Download the [plugin ZIP](https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.0/inline-bible-verses-1.0.0.zip). In WordPress, open **Plugins → Add Plugin** (called **Add New Plugin** in some versions). Choose **Upload Plugin**, select `inline-bible-verses-1.0.0.zip`, then choose **Install Now** and **Activate Plugin**.
+1. Download the [plugin ZIP](https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.1/inline-bible-verses-1.0.1.zip). In WordPress, open **Plugins → Add Plugin** (called **Add New Plugin** in some versions). Choose **Upload Plugin**, select `inline-bible-verses-1.0.1.zip`, then choose **Install Now** and **Activate Plugin**.
 2. Open **Settings → Inline Bible Verses → Import translation**. Select a separate Bible ZIP from the [translation guide](TRANSLATIONS.md) or your own book files. Review the edition, language and book list.
 3. Choose **Stage translation**, then **Reload library**. Select the staged revision. Check the box for references without a code and choose **Activate and set as default**.
 4. For additional translations, activate each edition and check its code under **Reader settings**. To include Pages, select **Show scripture previews on Pages** and save.
@@ -64,9 +64,11 @@ Choose a default reference language in **Reader settings** and enable up to 11 o
 
 ## Reading and writing
 
+- Type a reference in a paragraph or list, such as **Psalm 69:4** or **Psalms Chapter 19:1**. A colon can introduce a quotation after a reference. Simple notes such as **[the people]** can share the paragraph. Keep WordPress shortcodes on separate lines.
+- Readers can also open previews in plain image captions. Links, interactive figures and quote credits stay unchanged.
 - Hover or focus for a preview. Click, tap or press Enter to keep it open. Choose **Read full passage** for a longer range. Press Escape to return to the reference.
 - In the block or Classic editor, select a match in **Scripture check** or put the cursor inside a reference and press **Alt+Shift+V**. Choose **Keep as plain text** to exclude that occurrence, or choose a translation.
-- Under **Reader settings**, choose full or abbreviated book names, adjust the colors and spacing or follow your site theme. Existing links and code stay unchanged.
+- Under **Reader settings**, choose full or abbreviated book names, adjust the colors and spacing or follow your site theme. Previews adapt to the visible screen when readers zoom in or turn their phones. Existing links and code stay unchanged.
 
 ## Import, export and removal
 

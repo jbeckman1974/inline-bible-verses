@@ -40,11 +40,46 @@ wp i18n update-po languages/inline-bible-verses.pot languages --no-purge
 
 The [`--no-purge` option](https://developer.wordpress.org/cli/commands/i18n/update-po/) preserves translator comments and obsolete messages. Review new and changed strings, and remove entries that no longer appear in the template.
 
-After review, generate the PHP and JavaScript catalogs.
+### Build the runtime files
+
+Each language has one MO file for PHP and three JSON files for JavaScript. Each JSON filename ends with the name WordPress uses to register the script, called its *handle*. For example, the Italian library uses `inline-bible-verses-it_IT-wpbv-library.json`.
+
+| Script | Filename ending | Interface |
+| --- | --- | --- |
+| `assets/editor.js` | `-wpbv-editor.json` | Scripture check |
+| `assets/library.js` | `-wpbv-library.json` | Translation library |
+| `assets/transfers.js` | `-wpbv-transfers.json` | Imports and exports |
+
+After reviewing the PO files, run this block from the plugin directory in a POSIX shell. WP-CLI generates filenames from script paths. The final step checks each file’s source and renames it to match the registered handle. The contents stay the same.
 
 ```sh
+(
+set -e
 wp i18n make-mo languages
 wp i18n make-json languages
+php <<'PHP'
+<?php
+$renames = [];
+foreach (glob('languages/inline-bible-verses-*.po') as $po) {
+    $base = substr($po, 0, -3);
+    foreach (['editor', 'library', 'transfers'] as $script) {
+        $source = "assets/$script.js";
+        $file = $base . '-' . md5($source) . '.json';
+        if (!is_file($file) || (json_decode(file_get_contents($file), true)['source'] ?? '') !== $source) {
+            throw new RuntimeException("Check the generated catalog for $source in $po.");
+        }
+        $renames[$file] = $base . '-wpbv-' . $script . '.json';
+    }
+}
+foreach ($renames as $from => $to) {
+    if (!rename($from, $to)) {
+        throw new RuntimeException("Could not update $to.");
+    }
+}
+PHP
+)
 ```
+
+Keep the script list in sync with `wp_set_script_translations()`. Check that each locale has one JSON file per script and remove any obsolete generated copies. Test the translated screens with the plugin’s own language files on a clean site and after an upgrade.
 
 Maintainers should commit the generated MO and per-script JSON files alongside the reviewed PO changes. Test the PHP interface, library, transfer messages and editor. Include only runtime catalogs in the plugin installer. The contribution must be compatible with the plugin’s [GPLv3 license](LICENSE.txt).

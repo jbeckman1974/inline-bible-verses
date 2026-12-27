@@ -13,7 +13,7 @@ use WpBibleVerses\References\Parser;
 
 /** Keep inline neighbors as context, but never edit a match that straddles markup. */
 final class TextNodes {
-	private const CONTAINERS = array( 'DIV', 'ARTICLE', 'SECTION', 'BLOCKQUOTE', 'P', 'OL', 'UL', 'LI' );
+	private const CONTAINERS = array( 'DIV', 'ARTICLE', 'SECTION', 'BLOCKQUOTE', 'P', 'OL', 'UL', 'LI', 'FIGURE', 'FIGCAPTION' );
 	private const ALLOWED    = array( 'HTML', 'BODY', 'SPAN', 'EM', 'STRONG', 'I', 'B', 'U', 'SMALL', 'MARK', 'Q', 'CITE', 'S', 'SUB', 'SUP', 'ABBR', 'BDI', 'BDO', '#text' );
 
 	/** Older WordPress releases keep the library without modifying HTML. */
@@ -131,6 +131,7 @@ final class TextNodes {
 		$total   = 0;
 		$open    = array();
 		$skip    = array();
+		$figures = array();
 		while ( $p->next_token() ) {
 			$depth = $p->get_current_depth();
 			if ( ++$index > 12000 || $depth > 64 ) {
@@ -149,7 +150,23 @@ final class TextNodes {
 						return array();
 					}
 				}
+				// Quote credits can precede or follow the quoted block in a figure.
+				if ( 'FIGURE' === $tag ) {
+					if ( ! $p->is_tag_closer() ) {
+						$figures[] = array( 'start' => $index );
+					} else {
+						$figure = array_pop( $figures );
+						if ( ! empty( $figure['quote'] ) && isset( $figure['start'] ) ) {
+							$skip[ $figure['start'] ] = $index;
+						}
+					}
+				} elseif ( $figures && 'BLOCKQUOTE' === $tag ) {
+					$figures[ array_key_last( $figures ) ]['quote'] = true;
+				}
 				if ( ! $blocked && ! $p->is_tag_closer() && ( $p->has_class( 'wpbv-no-preview' ) || $p->has_class( 'wpbv-ref' )
+					|| ( 'FIGURE' === $tag && ( $p->has_class( 'wp-block-pullquote' ) || $p->has_class( 'wp-block-quote' ) ) )
+					|| null !== $p->get_attribute( 'onclick' ) || ( $figures && ( null !== $p->get_attribute( 'tabindex' )
+						|| $p->get_attribute_names_with_prefix( 'on' ) || $p->get_attribute_names_with_prefix( 'data-wp-on--' ) ) )
 					|| null !== $p->get_attribute( 'inert' ) || null !== $p->get_attribute( 'hidden' ) || null !== $p->get_attribute( 'contenteditable' )
 					|| 'true' === $p->get_attribute( 'aria-hidden' ) || null !== $p->get_attribute( 'role' ) ) ) {
 					$blocked = $depth;
@@ -181,7 +198,13 @@ final class TextNodes {
 				}
 			}
 			$path = $p->get_breadcrumbs();
-			if ( ! in_array( 'P', $path, true ) && ! in_array( 'LI', $path, true ) ) {
+			// Only the caption of a static figure is prose. Exclude quote credits.
+			$caption = array_search( 'FIGCAPTION', $path, true );
+			if ( $figures || false !== $caption ) {
+				if ( false === $caption || 'FIGURE' !== ( $path[ $caption - 1 ] ?? '' ) || in_array( 'BLOCKQUOTE', $path, true ) || in_array( 'CITE', $path, true ) ) {
+					continue;
+				}
+			} elseif ( ! in_array( 'P', $path, true ) && ! in_array( 'LI', $path, true ) ) {
 				continue;
 			}
 			if ( ! $blocked && ! array_diff( $path, self::CONTAINERS, self::ALLOWED ) ) {
@@ -207,6 +230,28 @@ final class TextNodes {
 	}
 
 	/**
+	 * Allow simple editorial notes and footnote numbers alongside references.
+	 * Rewriting encodes square brackets, so leave possible shortcodes untouched.
+	 * Validate a copy only. The parser needs the original byte offsets.
+	 *
+	 * @param string $line Decoded text, including inline context.
+	 */
+	private static function safe_brackets( string $line ): bool {
+		if ( false === strpbrk( $line, '[]' ) ) {
+			return true;
+		}
+		$rest = preg_replace_callback(
+			'~\[([0-9]{1,6}|[\p{L}\p{M}]{1,48}(?= ))(?: [\p{L}\p{M}]{1,48}){0,15}\]~u',
+			static function ( $note ) {
+				return shortcode_exists( $note[1] ) ? $note[0] : '';
+			},
+			$line,
+			64
+		);
+		return null !== $rest && false === strpbrk( $rest, '[]' );
+	}
+
+	/**
 	 * Associate only single-node citations with the original HTML tokens.
 	 *
 	 * @param array<int,array{text:string,hits:list<array<string,mixed>>}> $nodes Node edits indexed by token.
@@ -215,7 +260,7 @@ final class TextNodes {
 	 * @param string                                                       $language Input vocabulary.
 	 */
 	private static function collect( array &$nodes, array $spans, string $line, string $language ): int {
-		if ( ! $spans || ! Parser::possible( $line ) || false !== strpbrk( $line, '[]' ) ) {
+		if ( ! $spans || ! Parser::possible( $line ) || ! self::safe_brackets( $line ) ) {
 			return 0;
 		}
 		$cursor = 0;

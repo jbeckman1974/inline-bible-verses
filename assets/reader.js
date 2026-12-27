@@ -46,22 +46,33 @@
 	function position( { cite, card } ) {
 		const anchor = cite.getBoundingClientRect();
 		const edge = 8;
-		const width = document.documentElement.clientWidth;
-		const height = window.innerHeight;
-		const below = height - anchor.bottom - edge;
-		const above = anchor.top - edge;
+		// A wide theme or pinch zoom can leave only part of the page visible.
+		const viewport = window.visualViewport;
+		const width = viewport?.width || document.documentElement.clientWidth;
+		const height = viewport?.height || window.innerHeight;
+		const left = ( viewport?.offsetLeft || 0 ) + edge;
+		const top = ( viewport?.offsetTop || 0 ) + edge;
+		const right = left + width - 2 * edge;
+		const bottom = top + height - 2 * edge;
+		const below = bottom - anchor.bottom;
+		const above = anchor.top - top;
 		const down = below >= Math.min( height * 0.7, 430 ) || below >= above;
 		const room = Math.max( above, below );
+		// Limit width before measuring height so wrapping is accounted for.
+		card.style.maxWidth = Math.max( 1, right - left ) + 'px';
+		// On wider right-to-left pages the fixed origin can be off screen.
+		card.style.left = '0px';
 		// Keep the trigger visible on hover and focus. Once the reader takes
 		// focus, enlarged controls may need more room for the reading.
 		card.style.maxHeight = Math.max( 1, Math.min( room, height * 0.8 ) ) + 'px';
 		if ( card.contains( document.activeElement ) && card.scrollHeight > card.clientHeight + 1 ) {
 			card.style.maxHeight = Math.max( 1, height - 2 * edge ) + 'px';
 		}
-		const left = Math.min( anchor.left, width - card.offsetWidth - edge );
-		const top = down ? anchor.bottom : anchor.top - card.offsetHeight;
-		card.style.left = Math.max( edge, left ) + 'px';
-		card.style.top = Math.max( edge, Math.min( top, height - card.offsetHeight - edge ) ) + 'px';
+		const size = card.getBoundingClientRect();
+		const y = down ? anchor.bottom : anchor.top - size.height;
+		const x = Math.max( left, Math.min( anchor.left, right - size.width ) );
+		card.style.left = ( x - size.left ) + 'px';
+		card.style.top = Math.max( top, Math.min( y, bottom - size.height ) ) + 'px';
 	}
 
 	function schedule() {
@@ -220,5 +231,7 @@
 		}
 	} );
 	window.addEventListener( 'resize', schedule );
+	window.visualViewport?.addEventListener( 'resize', schedule );
+	window.visualViewport?.addEventListener( 'scroll', schedule );
 	document.addEventListener( 'scroll', schedule, { capture: true, passive: true } );
 } )();

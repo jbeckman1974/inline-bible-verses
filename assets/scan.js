@@ -8,6 +8,7 @@
 		return;
 	}
 	const names = new Map();
+	const shortcodes = new Set( ( config.shortcodes || [] ).map( String ) );
 	const literal = new Set();
 	const common = new Set( 'am job mark acts song is de la es le se re mr mal'.split( ' ' ) );
 	const bytes = new TextEncoder();
@@ -44,8 +45,9 @@
 	const comma = /[^\S\r\n]{0,16},[^\S\r\n]{0,16}/uy;
 	const item = /(?:(\d{1,3})[^\S\r\n]{0,4}[:：][^\S\r\n]{0,4})?(\d{1,3})/uy;
 	const suffix = /[^\S\r\n]{0,16}\([^\S\r\n]{0,4}([a-zA-Z][a-zA-Z0-9-]{1,15})[^\S\r\n]{0,4}\)/uy;
-	const prior = /(?:^|[^\p{L}\p{N}:：])(?:[0-9]+(?:st|nd|rd|th)?|[ivx]{1,6}|first|second|third|fourth)\.?\s+$|(?:\d\s*[\p{Pd}−]\s*|[/:：@?&=.#%]\S*|\b(?:call|meet|text|email|meeting with|lunch with|the job)[^\S\r\n]+)$/iu;
-	const unfinished = /(?:[\p{L}\p{M}\p{N}_/@#]|\.\p{N}|\s*(?:[:：/\p{Pd}−]|;\s*\p{N}{1,3}\s*[:：,]|,\s*[\p{N},\p{Pd}−]|(?:[ap]\.?m\.?|utc|gmt)\b))/iuy;
+	const prior = /(?:^|[^\p{L}\p{N}:：])(?:[0-9]+|(?:[1-5]|[0-9]+(?:st|nd|rd|th)|[ivx]{1,6}|first|second|third|fourth)\.?)\s+$|(?:\d\s*[\p{Pd}−]\s*|[/:：@?&=.#%]\S*|\b(?:call|meet|text|email|meeting with|lunch with|the job)[^\S\r\n]+)$/iu;
+	const interrupted = /(?:\s*\[[^[\]]*\])+\s*[(,:：;\p{Pd}−]/uy;
+	const unfinished = /(?:[\p{L}\p{M}\p{N}_/@#]|\.\p{N}|\s*(?:[:：](?!\s*$|\s+\p{L}|\s*[\p{Pi}"'„‚「『])|[/\p{Pd}−]|;\s*\p{N}{1,3}\s*[:：,]|,\s*[\p{N},\p{Pd}−]|(?:[ap]\.?m\.?|utc|gmt)\b))/iuy;
 	const paren = /\s*\(/uy;
 	const prose = /[^\S\r\n]*\((?:see|compare|read|note|véase|ver)[^\S\r\n]{1,8}\p{L}[^()\r\n]{0,96}\)/iuy;
 
@@ -55,9 +57,9 @@
 	}
 
 	// Work backwards from the chapter. Keep offsets in the original UTF-16 string.
-	function before( text, pair ) {
-		const from = Math.max( 0, pair.index - 512 );
-		const priorText = text.slice( from, pair.index );
+	function before( text, pair, end = pair.index ) {
+		const from = Math.max( 0, end - 512 );
+		const priorText = text.slice( from, end );
 		const label = priorText.replace( /[\p{Zs}\t\u180e]{1,16}$/u, '' );
 		if ( ! label || /[\p{Zs}\t\u180e]$/u.test( label ) || ( label === priorText && ! /\p{Script=Han}$/u.test( label ) ) ) {
 			return null;
@@ -130,7 +132,7 @@
 			end = suffix.lastIndex;
 			nextBook = !! at( comma, text, end ) && books.has( comma.lastIndex );
 		}
-		if ( ( ! nextBook && at( unfinished, text, end ) ) ||
+		if ( at( interrupted, text, end ) || ( ! nextBook && at( unfinished, text, end ) ) ||
 			( at( paren, text, end ) && ! at( prose, text, end ) ) ||
 			bytes.encode( text.slice( start, end ) ).length > 512 ) {
 			return null;
@@ -200,9 +202,20 @@
 		return omitted === count ? 'omitted' : 'present';
 	}
 
+	// Mirror TextNodes::safe_brackets without changing the offsets used for edits.
+	function safeBrackets( text ) {
+		if ( ! /[[\]]/.test( text ) ) {
+			return true;
+		}
+		let count = 0;
+		const rest = text.replace( /\[([0-9]{1,6}|[\p{L}\p{M}]{1,48}(?= ))(?: [\p{L}\p{M}]{1,48}){0,15}\]/gu,
+			( note, tag ) => ++count > 64 || shortcodes.has( tag ) ? note : '' );
+		return ! /[[\]]/.test( rest );
+	}
+
 	window.wpbvScan = function ( text ) {
 		if ( typeof text !== 'string' || text.length > 65536 || text.includes( '\0' ) ||
-			bytes.encode( text ).length > 65536 || /[[\]]/.test( text ) || ! /[:：]/u.test( text ) && ! ( config.comma && text.includes( ',' ) ) ) {
+			bytes.encode( text ).length > 65536 || ! safeBrackets( text ) || ! /[:：]/u.test( text ) && ! ( config.comma && text.includes( ',' ) ) ) {
 			return [];
 		}
 		const hits = [];
@@ -213,7 +226,13 @@
 			if ( ++tries > 128 ) {
 				return [];
 			}
-			const match = before( text, pair );
+			let match = before( text, pair );
+			if ( ! match ) {
+				const word = /(?<=[\p{Zs}\t\u180e])chapter[\p{Zs}\t\u180e]{1,16}$/iu.exec( text.slice( Math.max( 0, pair.index - 24 ), pair.index ) );
+				if ( word ) {
+					match = before( text, pair, pair.index - word[ 0 ].length );
+				}
+			}
 			if ( match ) {
 				books.set( match.start, match );
 			}

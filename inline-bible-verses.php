@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Inline Bible Verses
  * Description: Preview Bible passages in posts and pages using translations you import. Export your library before deleting the plugin. Deletion removes verified imports and settings.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Joseph Beckman
  * Requires at least: 6.7
  * Requires PHP: 8.0
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 require_once __DIR__ . '/includes/Storage/class-preflightfailure.php';
 require_once __DIR__ . '/includes/Storage/class-catalog.php';

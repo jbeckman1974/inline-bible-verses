@@ -63,6 +63,10 @@ final class Parser {
 			list( $pair, $at ) = $match[0];
 			$cursor            = $at + strlen( $pair );
 			$found             = BookNames::before( $text, $at, $language );
+			// Prefer an exact configured name, then allow "Psalms Chapter 19:1".
+			if ( null === $found && 1 === preg_match( '~(?<=\h)chapter\h{1,16}\z~iu', substr( $text, 0, $at ), $word ) ) {
+				$found = BookNames::before( $text, $at - strlen( $word[0] ), $language );
+			}
 			if ( null !== $found ) {
 				list( $start, $name, $book ) = $found;
 				$books[ $start ]             = array( $name, $book );
@@ -102,7 +106,8 @@ final class Parser {
 			++$from;
 		}
 		$before = substr( $text, $from, $start - $from );
-		if ( str_ends_with( $before, '-' ) || 0 !== preg_match( '~(?:^|[^\p{L}\p{N}:：])(?:[0-9]+(?:st|nd|rd|th)?|[IVX]{1,6}|first|second|third|fourth)\.?\s+\z~iu', $before )
+		// A sentence may end in a number. Reserve dotted book numbers (1–5).
+		if ( str_ends_with( $before, '-' ) || 0 !== preg_match( '~(?:^|[^\p{L}\p{N}:：])(?:[0-9]+|(?:[1-5]|[0-9]+(?:st|nd|rd|th)|[IVX]{1,6}|first|second|third|fourth)\.?)\s+\z~iu', $before )
 			|| 0 !== preg_match( '~(?:[0-9]\s*[\p{Pd}−]\s*|[/:：@?&=.#%]\S*|\b(?:call|meet|text|email|meeting with|lunch with|the job)\h+)\z~iu', $before ) ) {
 			return false;
 		}
@@ -122,7 +127,7 @@ final class Parser {
 	 */
 	private static function citation( string $text, int $start, string $name, string $book, array $books ): ?array {
 		$pos = $start + strlen( $name );
-		if ( 1 !== preg_match( '~\G\h{0,16}([0-9]{1,3})\h{0,4}([:：,])\h{0,4}([0-9]{1,3})~u', $text, $first, 0, $pos ) ) {
+		if ( 1 !== preg_match( '~\G(?:\h{1,16}chapter\h{1,16}|\h{0,16})([0-9]{1,3})\h{0,4}([:：,])\h{0,4}([0-9]{1,3})~iu', $text, $first, 0, $pos ) ) {
 			return null;
 		}
 		$pos    += strlen( $first[0] );
@@ -198,7 +203,12 @@ final class Parser {
 			$next = $pos + strlen( $comma[0] );
 			return isset( $books[ $next ] );
 		}
-		if ( 0 !== preg_match( '~\G(?:[\p{L}\p{M}\p{N}_/@#]|\.\p{N}|\s*+(?:[:：/\p{Pd}−]|;\s*\p{N}{1,3}\s*[:：,]|,\s*[,\p{Pd}−]|(?:[ap]\.?m\.?|utc|gmt)\b))~iu', $text, $unused, 0, $pos ) ) {
+		// Do not split a translation request or range interrupted by a note.
+		if ( 0 !== preg_match( '~\G(?:\s*+\[[^\[\]]*+\])++\s*+[(,:：;\p{Pd}−]~u', $text, $unused, 0, $pos ) ) {
+			return false;
+		}
+		// A colon can introduce a quotation, but never accept part of a time.
+		if ( 0 !== preg_match( '~\G(?:[\p{L}\p{M}\p{N}_/@#]|\.\p{N}|\s*+(?:[:：](?!\s*+\z|\s++\p{L}|\s*+[\p{Pi}"\'„‚「『])|[/\p{Pd}−]|;\s*\p{N}{1,3}\s*[:：,]|,\s*[,\p{Pd}−]|(?:[ap]\.?m\.?|utc|gmt)\b))~iu', $text, $unused, 0, $pos ) ) {
 			return false;
 		}
 		if ( 0 !== preg_match( '~\G\s*+\(~u', $text, $unused, 0, $pos ) ) {

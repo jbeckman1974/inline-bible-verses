@@ -79,7 +79,7 @@ final class EditionBrowser {
 		echo '<div id="ibv-starter">';
 		$label = __( 'Download the English King James Version', 'inline-bible-verses' );
 		if ( version_compare( $version, '1.0.0', '>=' ) ) {
-			echo '<a class="button ibv-kjv" href="https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.0/kjv-usfm.zip" rel="noreferrer">' . esc_html( $label ) . '</a>';
+			echo '<a class="button ibv-kjv" href="https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.1/kjv-usfm.zip" rel="noreferrer">' . esc_html( $label ) . '</a>';
 		} else {
 			echo '<button type="button" class="button ibv-kjv" disabled>' . esc_html( $label ) . '</button>';
 			echo '<p>' . esc_html__( 'Available with the first public release. You can import your own ZIP now.', 'inline-bible-verses' ) . '</p>';

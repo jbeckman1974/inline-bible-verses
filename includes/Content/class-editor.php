@@ -22,7 +22,7 @@ final class Editor {
 	 * @param string $hook Current admin page.
 	 */
 	public static function enqueue( string $hook ): void {
-		global $post, $wpdb;
+		global $post, $wpdb, $shortcode_tags;
 		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! TextNodes::supported()
 			|| ! $post instanceof \WP_Post || ! Settings::supports_type( $post->post_type ) || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return;
@@ -45,6 +45,7 @@ final class Editor {
 			}
 			$info['labels']      = $labels;
 			$info['blocked']     = $blocked;
+			$info['shortcodes']  = array_keys( (array) $shortcode_tags );
 			$info['comma']       = Vocabulary::options()['comma'];
 			$info['unicodeCase'] = function_exists( 'mb_strtolower' );
 			$info['block']       = $screen->is_block_editor();

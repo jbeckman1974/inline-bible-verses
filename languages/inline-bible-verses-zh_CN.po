@@ -11,8 +11,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-27 17:27+0000\n"
-"POT-Creation-Date: 2026-12-27T17:27:18+00:00\n"
-"Project-Id-Version: Inline Bible Verses 1.0.0\n"
+"POT-Creation-Date: 2026-12-27T22:13:37+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
 "X-Domain: inline-bible-verses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: inline-bible-verses.php:3
 #: includes/class-admin.php:47
 #: includes/class-admin.php:48
-#: includes/class-admin.php:290
+#: includes/class-admin.php:291
 msgid "Inline Bible Verses"
 msgstr "Inline Bible Verses"
 
@@ -97,87 +97,91 @@ msgstr "经文引用"
 msgid "Type a reference such as Luke 3:16 or John 4:3–5:10 (KJV). Choose a default and assign each translation code under Reader settings. Missing, ambiguous or invalid references stay plain. Display labels can preserve the original or use full, abbreviated or short book names. On WordPress 6.7 or later, try an individual published post. To include Pages, enable Show scripture previews on Pages in Reading and save. Hover or focus for a preview, then click, tap or press Enter to read. Use Read full passage for a longer selection. At high zoom, press Enter to give the passage more room. Tab to the text to scroll, then Tab again to continue. Press Escape or choose Close to return. Use Scripture check in the editor to keep a single occurrence as plain text or restore its preview. Automatic detection never resaves posts. Deactivate the plugin to show the saved references and any translation codes as ordinary text. Refresh page caches and check as a signed-out visitor. Settings, imported copies and individual exclusions are retained. The reader follows the site theme by default. Under Appearance choose a light or dark palette, adjust colors and size, or remove the appearance override to restore the theme."
 msgstr "输入 Luke 3:16 或 John 4:3–5:10 (KJV) 等经文引用。在“阅读设置”中选择默认译本并分配各译本代码。缺失、有歧义或无效的引用会保留为纯文本。可保留原始书名，也可使用全称、缩写或简称。在 WordPress 6.7 或更高版本中，可打开已发布的单篇文章进行测试。若要包含页面，请在“阅读”中启用“在页面中显示经文预览”并保存。将鼠标悬停在引用上或将焦点移至引用即可预览，点击、轻触或按回车键即可阅读。选择“阅读完整经文”可展开内容。高倍缩放时，按回车键可为经文留出更多空间。按 Tab 键移至经文后可滚动阅读，再按 Tab 继续。按 Esc 或选择“关闭”即可返回。在编辑器中使用“检查经文引用”可将某一处引用保留为纯文本或恢复预览。自动识别不会重新保存文章。停用插件后，保存的引用和译本代码会显示为普通文本。请刷新页面缓存，并在退出登录后检查效果。设置、导入的副本和单独排除的引用都会保留。阅读界面默认沿用站点主题。在“外观”中可选择浅色或深色配色方案、调整颜色和尺寸，或重置外观以恢复主题样式。"
 
-#: includes/class-admin.php:118
+#: includes/class-admin.php:90
+msgid "Psalms Chapter 19:1 also works. You can put a colon after a reference to introduce a quotation. Simple notes such as [the people] can share the paragraph. Keep shortcodes in separate paragraphs. Readers can also open previews in plain image captions."
+msgstr "也可以使用 Psalms Chapter 19:1 这种格式。经文出处后可以加冒号引出引文。[the people] 这样的简单注释可以和经文出处放在同一段。请将简码单独放在其他段落中。读者也可以在纯文本图片说明中打开预览。"
+
+#: includes/class-admin.php:119
 msgid "The revision uses a different translation code. Clear the existing assignment in Reader settings and save before switching revisions."
 msgstr "此修订版使用其他译本代码。切换前，请在“阅读设置”中清除现有分配并保存。"
 
-#: includes/class-admin.php:120
+#: includes/class-admin.php:121
 msgid "Translation activated without a citation code. Set it as the default or assign a free code in Reader settings to enable previews."
 msgstr "已启用译本，但尚无引用代码。请将其设为默认译本，或在“阅读设置”中分配可用的代码以启用预览。"
 
-#: includes/class-admin.php:122
+#: includes/class-admin.php:123
 msgid "Translation deactivated. You can still export it or activate it again. Check your default and citation codes in Reader settings."
 msgstr "译本已停用。仍可导出或重新启用此译本。请在“阅读设置”中检查默认译本和引用代码。"
 
-#: includes/class-admin.php:124
+#: includes/class-admin.php:125
 msgid "Translation activated. Review its citation code and default status below."
 msgstr "已启用译本。请在下方检查引用代码及其是否为默认译本。"
 
-#: includes/class-admin.php:126
+#: includes/class-admin.php:127
 msgid "Default translation saved. Check an untagged reference in a published post."
 msgstr "已保存默认译本。请在已发布的文章中检查一处无代码引用。"
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:129
 msgid "The source is active, but reader settings could not be saved. Review the default and codes in Reader settings."
 msgstr "来源已启用，但未能保存阅读设置。请在“阅读设置”中检查默认译本和代码。"
 
-#: includes/class-admin.php:130
+#: includes/class-admin.php:131
 msgid "Source verified and selected. Review the default and codes in Reader settings."
 msgstr "已验证并选中来源。请在“阅读设置”中检查默认译本和代码。"
 
-#: includes/class-admin.php:132
+#: includes/class-admin.php:133
 msgid "The stored copy failed verification. Keep the current source and restore a verified backup."
 msgstr "存储的副本未通过验证。请保留当前来源，并恢复已验证的备份。"
 
-#: includes/class-admin.php:134
+#: includes/class-admin.php:135
 msgid "Translation data deleted."
 msgstr "已删除译本数据。"
 
-#: includes/class-admin.php:136
+#: includes/class-admin.php:137
 msgid "Could not update reader settings. No translations were deleted. Check the saved settings and try again."
 msgstr "无法更新阅读设置。未删除任何译本。请检查已保存的设置后重试。"
 
-#: includes/class-admin.php:138
+#: includes/class-admin.php:139
 msgid "A table no longer matches its ownership record. Check the database backup and table ownership before trying again."
 msgstr "某个数据表与其归属记录不再匹配。请先检查数据库备份和数据表归属，再重试。"
 
-#: includes/class-admin.php:140
+#: includes/class-admin.php:141
 msgid "Removal did not finish. Check table permissions, reload the library and repeat the confirmed removal to finish cleanup."
 msgstr "移除未完成。请检查数据表权限，重新加载译本库，再次确认移除以完成清理。"
 
-#: includes/class-admin.php:142
+#: includes/class-admin.php:143
 msgid "The library is incomplete. Restore the catalog or finish the interrupted removal."
 msgstr "译本库不完整。请恢复目录或完成中断的移除操作。"
 
-#: includes/class-admin.php:144
+#: includes/class-admin.php:145
 msgid "Finish or discard the unfinished import before removing its translation or language."
 msgstr "删除相应的译本或语言前，请先完成或放弃未完成的导入。"
 
-#: includes/class-admin.php:146
+#: includes/class-admin.php:147
 msgid "Another operation is in progress. Refresh the page and retry."
 msgstr "另一项操作正在进行。请刷新页面后重试。"
 
-#: includes/class-admin.php:148
+#: includes/class-admin.php:149
 msgid "Choose a verified copy in the translation library. If none is available, restore a backup or import a new edition."
 msgstr "请在译本库中选择已验证的副本。如无可用副本，请恢复备份或导入新版本。"
 
-#: includes/class-admin.php:150
+#: includes/class-admin.php:151
 msgid "Operation stopped. Reload the library and check the approved source, available space and database permissions."
 msgstr "操作已停止。请重新加载译本库，检查已批准的来源、可用空间和数据库权限。"
 
-#: includes/class-admin.php:265
+#: includes/class-admin.php:266
 msgid "This action is not authorized. Reload the library and try again."
 msgstr "此操作未经授权。请重新加载译本库后重试。"
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:292
 msgid "Translation library"
 msgstr "译本库"
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:314
 msgid "The library could not load. Check the registry, ownership labels and catalog against a trusted backup."
 msgstr "无法加载译本库。请对照可信备份检查登记表、归属标记和目录。"
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:323
 #: includes/class-preferences.php:80
 msgid "Reader settings"
 msgstr "阅读设置"
@@ -1173,8 +1177,8 @@ msgid "Save changes"
 msgstr "保存更改"
 
 #: includes/class-preferences.php:311
-msgid "The preview uses the form values and available width. Check the published theme separately. Site filters can override preferences."
-msgstr "预览使用表单值和可用宽度。请另行检查已发布的主题。站点筛选器可能覆盖偏好设置。"
+msgid "The preview uses the form values and available width. On phones, previews adjust to the visible screen. Check the published theme separately. Site filters can override preferences."
+msgstr "预览使用表单值和可用宽度。在手机上，预览会自动适应屏幕的可见区域。请另行检查已发布的主题。站点筛选器可能覆盖偏好设置。"
 
 #: includes/class-referencedemo.php:23
 msgid "English"
@@ -1440,12 +1444,12 @@ msgstr "第 %d 章"
 msgid "Omitted in this edition."
 msgstr "此版本省略了本节。"
 
-#: includes/Content/class-editor.php:73
+#: includes/Content/class-editor.php:74
 #: assets/editor.js:16
 msgid "Scripture check"
 msgstr "检查经文引用"
 
-#: includes/Content/class-editor.php:74
+#: includes/Content/class-editor.php:75
 msgid "Use an enabled book name in a paragraph or list. Examples include John 4:30, Luke 3:16 (KJV) and, when enabled, Johannes 3,16. With a comma between chapter and verse, repeat the book and chapter for each separate verse. Open the dotted underline or use Scripture check. Keep as plain text affects only one occurrence. Select it again to restore the preview. Only Use site default removes a translation suffix. Unavailable translations and invalid references stay readable and never prevent publishing."
 msgstr "在段落或列表中使用已启用的书卷名称，例如 John 4:30、Luke 3:16 (KJV)，或在启用相应选项后使用 Johannes 3,16。用逗号分隔章和节时，每次单独引用一节经文都要重复书名和章号。打开带点状下划线的引用，或使用“检查经文引用”。“保留为纯文本”只影响当前这一处。再次选中可恢复预览。仅“使用站点默认译本”会移除译本后缀。不可用的译本和无效的引用仍能正常阅读，不会妨碍发布。"
 

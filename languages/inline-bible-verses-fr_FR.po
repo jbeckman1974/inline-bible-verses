@@ -11,8 +11,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-27 17:27+0000\n"
-"POT-Creation-Date: 2026-12-27T17:27:18+00:00\n"
-"Project-Id-Version: Inline Bible Verses 1.0.0\n"
+"POT-Creation-Date: 2026-12-27T22:13:37+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
 "X-Domain: inline-bible-verses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: inline-bible-verses.php:3
 #: includes/class-admin.php:47
 #: includes/class-admin.php:48
-#: includes/class-admin.php:290
+#: includes/class-admin.php:291
 msgid "Inline Bible Verses"
 msgstr "Inline Bible Verses"
 
@@ -97,87 +97,91 @@ msgstr "Références"
 msgid "Type a reference such as Luke 3:16 or John 4:3–5:10 (KJV). Choose a default and assign each translation code under Reader settings. Missing, ambiguous or invalid references stay plain. Display labels can preserve the original or use full, abbreviated or short book names. On WordPress 6.7 or later, try an individual published post. To include Pages, enable Show scripture previews on Pages in Reading and save. Hover or focus for a preview, then click, tap or press Enter to read. Use Read full passage for a longer selection. At high zoom, press Enter to give the passage more room. Tab to the text to scroll, then Tab again to continue. Press Escape or choose Close to return. Use Scripture check in the editor to keep a single occurrence as plain text or restore its preview. Automatic detection never resaves posts. Deactivate the plugin to show the saved references and any translation codes as ordinary text. Refresh page caches and check as a signed-out visitor. Settings, imported copies and individual exclusions are retained. The reader follows the site theme by default. Under Appearance choose a light or dark palette, adjust colors and size, or remove the appearance override to restore the theme."
 msgstr "Saisissez une référence comme Luke 3:16 ou John 4:3–5:10 (KJV). Choisissez une traduction par défaut et attribuez les codes dans les réglages de lecture. Les références manquantes, ambiguës ou invalides restent en texte simple. Conservez les noms d’origine ou choisissez des noms complets, abrégés ou courts. À partir de WordPress 6.7, testez un article publié individuellement. Pour inclure les pages, activez « Afficher les aperçus bibliques sur les pages » sous « Lecture » et enregistrez. Survolez la référence ou placez le focus dessus pour un aperçu, puis cliquez, touchez ou appuyez sur Entrée pour lire. Choisissez « Lire tout le passage » pour étendre la sélection. À fort grossissement, appuyez sur Entrée pour donner plus de place au passage. Appuyez sur Tab pour accéder au texte et le faire défiler, puis à nouveau sur Tab pour continuer. Échap ou « Fermer » permet de revenir. Utilisez « Vérifier les références » dans l’éditeur pour garder une occurrence en texte simple ou rétablir son aperçu. La détection automatique ne réenregistre jamais les articles. Désactivez l’extension pour afficher les références et codes enregistrés en texte simple. Videz les caches de pages et vérifiez le résultat hors connexion à votre compte. Les réglages, copies importées et exclusions individuelles sont conservés. La lecture suit par défaut le thème du site. Dans « Apparence », choisissez une palette claire ou sombre, ajustez les couleurs et la taille ou rétablissez le thème."
 
-#: includes/class-admin.php:118
+#: includes/class-admin.php:90
+msgid "Psalms Chapter 19:1 also works. You can put a colon after a reference to introduce a quotation. Simple notes such as [the people] can share the paragraph. Keep shortcodes in separate paragraphs. Readers can also open previews in plain image captions."
+msgstr "La forme Psalms Chapter 19:1 est également reconnue. Vous pouvez faire suivre une référence de deux-points pour introduire une citation. Les notes simples comme [les gens] peuvent figurer dans le même paragraphe. Placez les codes courts dans des paragraphes distincts. Les lecteurs peuvent aussi ouvrir un aperçu dans les légendes d’images en texte simple."
+
+#: includes/class-admin.php:119
 msgid "The revision uses a different translation code. Clear the existing assignment in Reader settings and save before switching revisions."
 msgstr "La révision utilise un autre code de traduction. Effacez l’attribution actuelle dans les réglages de lecture et enregistrez avant de changer de révision."
 
-#: includes/class-admin.php:120
+#: includes/class-admin.php:121
 msgid "Translation activated without a citation code. Set it as the default or assign a free code in Reader settings to enable previews."
 msgstr "Traduction activée sans code de citation. Choisissez-la par défaut ou attribuez-lui un code disponible dans les réglages de lecture pour activer les aperçus."
 
-#: includes/class-admin.php:122
+#: includes/class-admin.php:123
 msgid "Translation deactivated. You can still export it or activate it again. Check your default and citation codes in Reader settings."
 msgstr "Traduction désactivée. Vous pouvez toujours l’exporter ou la réactiver. Vérifiez la traduction par défaut et les codes de citation dans les réglages de lecture."
 
-#: includes/class-admin.php:124
+#: includes/class-admin.php:125
 msgid "Translation activated. Review its citation code and default status below."
 msgstr "Traduction activée. Vérifiez ci-dessous son code de citation et si elle est utilisée par défaut."
 
-#: includes/class-admin.php:126
+#: includes/class-admin.php:127
 msgid "Default translation saved. Check an untagged reference in a published post."
 msgstr "Traduction par défaut enregistrée. Vérifiez une référence sans code dans un article publié."
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:129
 msgid "The source is active, but reader settings could not be saved. Review the default and codes in Reader settings."
 msgstr "La source est active, mais les réglages de lecture n’ont pas pu être enregistrés. Vérifiez-y le choix par défaut et les codes."
 
-#: includes/class-admin.php:130
+#: includes/class-admin.php:131
 msgid "Source verified and selected. Review the default and codes in Reader settings."
 msgstr "Source vérifiée et sélectionnée. Vérifiez le choix par défaut et les codes dans les réglages de lecture."
 
-#: includes/class-admin.php:132
+#: includes/class-admin.php:133
 msgid "The stored copy failed verification. Keep the current source and restore a verified backup."
 msgstr "La vérification de la copie enregistrée a échoué. Conservez la source actuelle et restaurez une sauvegarde vérifiée."
 
-#: includes/class-admin.php:134
+#: includes/class-admin.php:135
 msgid "Translation data deleted."
 msgstr "Données de traduction supprimées."
 
-#: includes/class-admin.php:136
+#: includes/class-admin.php:137
 msgid "Could not update reader settings. No translations were deleted. Check the saved settings and try again."
 msgstr "Impossible de mettre à jour les réglages de lecture. Aucune traduction n’a été supprimée. Vérifiez les réglages enregistrés et réessayez."
 
-#: includes/class-admin.php:138
+#: includes/class-admin.php:139
 msgid "A table no longer matches its ownership record. Check the database backup and table ownership before trying again."
 msgstr "Une table ne correspond plus à son enregistrement de propriété. Vérifiez la sauvegarde de la base de données et le propriétaire de la table avant de réessayer."
 
-#: includes/class-admin.php:140
+#: includes/class-admin.php:141
 msgid "Removal did not finish. Check table permissions, reload the library and repeat the confirmed removal to finish cleanup."
 msgstr "Suppression incomplète. Vérifiez les droits sur les tables, rechargez la bibliothèque et confirmez de nouveau la suppression pour terminer le nettoyage."
 
-#: includes/class-admin.php:142
+#: includes/class-admin.php:143
 msgid "The library is incomplete. Restore the catalog or finish the interrupted removal."
 msgstr "Bibliothèque incomplète. Restaurez le catalogue ou terminez la suppression interrompue."
 
-#: includes/class-admin.php:144
+#: includes/class-admin.php:145
 msgid "Finish or discard the unfinished import before removing its translation or language."
 msgstr "Terminez ou abandonnez l’importation avant de supprimer la traduction ou la langue associée."
 
-#: includes/class-admin.php:146
+#: includes/class-admin.php:147
 msgid "Another operation is in progress. Refresh the page and retry."
 msgstr "Une autre opération est en cours. Actualisez la page et réessayez."
 
-#: includes/class-admin.php:148
+#: includes/class-admin.php:149
 msgid "Choose a verified copy in the translation library. If none is available, restore a backup or import a new edition."
 msgstr "Choisissez une copie vérifiée dans la bibliothèque des traductions. À défaut, restaurez une sauvegarde ou importez une nouvelle édition."
 
-#: includes/class-admin.php:150
+#: includes/class-admin.php:151
 msgid "Operation stopped. Reload the library and check the approved source, available space and database permissions."
 msgstr "Opération arrêtée. Rechargez la bibliothèque et vérifiez la source approuvée, l’espace disponible et les droits sur la base de données."
 
-#: includes/class-admin.php:265
+#: includes/class-admin.php:266
 msgid "This action is not authorized. Reload the library and try again."
 msgstr "Cette action n’est pas autorisée. Rechargez la bibliothèque et réessayez."
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:292
 msgid "Translation library"
 msgstr "Bibliothèque des traductions"
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:314
 msgid "The library could not load. Check the registry, ownership labels and catalog against a trusted backup."
 msgstr "Impossible de charger la bibliothèque. Comparez le registre, les marques de propriété et le catalogue avec une sauvegarde fiable."
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:323
 #: includes/class-preferences.php:80
 msgid "Reader settings"
 msgstr "Réglages de lecture"
@@ -1175,8 +1179,8 @@ msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
 #: includes/class-preferences.php:311
-msgid "The preview uses the form values and available width. Check the published theme separately. Site filters can override preferences."
-msgstr "L’aperçu utilise les valeurs du formulaire et la largeur disponible. Vérifiez séparément le thème publié. Les filtres du site peuvent remplacer les préférences."
+msgid "The preview uses the form values and available width. On phones, previews adjust to the visible screen. Check the published theme separately. Site filters can override preferences."
+msgstr "L’aperçu utilise les valeurs du formulaire et la largeur disponible. Sur téléphone, l’aperçu s’adapte à la partie visible de l’écran. Vérifiez séparément le thème publié. Les filtres du site peuvent remplacer les préférences."
 
 #: includes/class-referencedemo.php:23
 msgid "English"
@@ -1442,12 +1446,12 @@ msgstr "Chapitre %d"
 msgid "Omitted in this edition."
 msgstr "Omis dans cette édition."
 
-#: includes/Content/class-editor.php:73
+#: includes/Content/class-editor.php:74
 #: assets/editor.js:16
 msgid "Scripture check"
 msgstr "Vérifier les références"
 
-#: includes/Content/class-editor.php:74
+#: includes/Content/class-editor.php:75
 msgid "Use an enabled book name in a paragraph or list. Examples include John 4:30, Luke 3:16 (KJV) and, when enabled, Johannes 3,16. With a comma between chapter and verse, repeat the book and chapter for each separate verse. Open the dotted underline or use Scripture check. Keep as plain text affects only one occurrence. Select it again to restore the preview. Only Use site default removes a translation suffix. Unavailable translations and invalid references stay readable and never prevent publishing."
 msgstr "Dans un paragraphe ou une liste, utilisez un nom de livre activé. Par exemple, John 4:30, Luke 3:16 (KJV) ou, si l’option est activée, Johannes 3,16. Avec une virgule entre le chapitre et le verset, répétez le livre et le chapitre pour chaque verset isolé. Ouvrez le soulignement pointillé ou utilisez « Vérifier les références ». « Conserver en texte simple » ne concerne qu’une occurrence. Sélectionnez-la à nouveau pour rétablir l’aperçu. Seule l’option « Utiliser la traduction par défaut du site » retire le suffixe de traduction. Les traductions indisponibles et les références invalides restent lisibles et n’empêchent jamais la publication."
 

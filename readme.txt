@@ -4,7 +4,7 @@ Tags: bible, scripture, verses, tooltips
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,7 +18,7 @@ The block editor recognizes Scripture references as you type. **Romans 7:21** us
 
 Previews work automatically on new and existing posts without changing the saved text. You can also enable them on pages. To keep an individual reference as plain text, use **Scripture check** in the block editor or Classic Editor.
 
-Choose how book names appear. Use your theme’s default styles or customize the colors and text size.
+Choose how book names appear. Use your theme’s default styles or customize the colors, preview width and spacing.
 
 Recognize book names in more than one language. For example, **Johannes 3,16** can show John 3:16 from your English Bible when German names and commas are enabled.
 
@@ -97,6 +97,11 @@ Before deleting the plugin, export any translations you wish to keep. Deleting t
 5. Check a reference in the block editor.
 
 == Changelog ==
+
+= 1.0.1 =
+* Keep previews on screen when readers zoom or rotate their phones.
+* Recognize more references near notes and quotations, in plain image captions and in forms such as Psalms Chapter 19:1.
+* Use readable filenames for JavaScript translations.
 
 = 1.0.0 =
 * Initial public release.

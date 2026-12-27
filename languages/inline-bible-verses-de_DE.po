@@ -11,8 +11,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-27 17:27+0000\n"
-"POT-Creation-Date: 2026-12-27T17:27:18+00:00\n"
-"Project-Id-Version: Inline Bible Verses 1.0.0\n"
+"POT-Creation-Date: 2026-12-27T22:13:37+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
 "X-Domain: inline-bible-verses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: inline-bible-verses.php:3
 #: includes/class-admin.php:47
 #: includes/class-admin.php:48
-#: includes/class-admin.php:290
+#: includes/class-admin.php:291
 msgid "Inline Bible Verses"
 msgstr "Inline Bible Verses"
 
@@ -97,87 +97,91 @@ msgstr "Bibelstellen"
 msgid "Type a reference such as Luke 3:16 or John 4:3–5:10 (KJV). Choose a default and assign each translation code under Reader settings. Missing, ambiguous or invalid references stay plain. Display labels can preserve the original or use full, abbreviated or short book names. On WordPress 6.7 or later, try an individual published post. To include Pages, enable Show scripture previews on Pages in Reading and save. Hover or focus for a preview, then click, tap or press Enter to read. Use Read full passage for a longer selection. At high zoom, press Enter to give the passage more room. Tab to the text to scroll, then Tab again to continue. Press Escape or choose Close to return. Use Scripture check in the editor to keep a single occurrence as plain text or restore its preview. Automatic detection never resaves posts. Deactivate the plugin to show the saved references and any translation codes as ordinary text. Refresh page caches and check as a signed-out visitor. Settings, imported copies and individual exclusions are retained. The reader follows the site theme by default. Under Appearance choose a light or dark palette, adjust colors and size, or remove the appearance override to restore the theme."
 msgstr "Gib eine Stelle wie Luke 3:16 oder John 4:3–5:10 (KJV) ein. Wähle in den Leseeinstellungen den Standard und weise die Kürzel zu. Fehlende, mehrdeutige oder ungültige Stellen bleiben normaler Text. Du kannst die ursprüngliche Schreibweise oder vollständige, abgekürzte oder kurze Buchnamen verwenden. Teste ab WordPress 6.7 einen einzelnen veröffentlichten Beitrag. Für Seiten aktiviere unter „Lesen“ die Option „Bibelvorschau auf Seiten anzeigen“ und speichere. Zeige mit der Maus auf die Stelle oder fokussiere sie. Klicke, tippe oder drücke die Eingabetaste zum Lesen. „Ganzen Abschnitt lesen“ zeigt mehr Text. Bei starker Vergrößerung erhält der Abschnitt mit der Eingabetaste mehr Platz. Springe zum Scrollen mit Tab zum Text und dann mit Tab weiter. Escape oder „Schließen“ führt zurück. Mit der „Bibelstellenprüfung“ im Editor kannst du einzelne Stellen als normalen Text belassen oder ihre Vorschau wiederherstellen. Die automatische Erkennung speichert Beiträge nie erneut. Deaktiviere das Plugin, um gespeicherte Stellen und Kürzel als normalen Text anzuzeigen. Leere die Seitencaches und prüfe die Ansicht abgemeldet. Einstellungen, Importe und einzelne Ausnahmen bleiben erhalten. Die Ansicht folgt standardmäßig dem Website-Theme. Wähle unter „Design“ eine helle oder dunkle Palette, passe Farben und Größe an oder setze das Design auf das Theme zurück."
 
-#: includes/class-admin.php:118
+#: includes/class-admin.php:90
+msgid "Psalms Chapter 19:1 also works. You can put a colon after a reference to introduce a quotation. Simple notes such as [the people] can share the paragraph. Keep shortcodes in separate paragraphs. Readers can also open previews in plain image captions."
+msgstr "Auch Psalms Chapter 19:1 wird erkannt. Ein Doppelpunkt nach der Bibelstelle kann ein Zitat einleiten. Einfache Anmerkungen wie [die Menschen] können im selben Absatz stehen. Verwenden Sie für Shortcodes eigene Absätze. Auch in einfachen Bildunterschriften lässt sich die Vorschau öffnen."
+
+#: includes/class-admin.php:119
 msgid "The revision uses a different translation code. Clear the existing assignment in Reader settings and save before switching revisions."
 msgstr "Diese Fassung verwendet ein anderes Kürzel. Entferne die aktuelle Zuordnung in den Leseeinstellungen und speichere vor dem Wechsel."
 
-#: includes/class-admin.php:120
+#: includes/class-admin.php:121
 msgid "Translation activated without a citation code. Set it as the default or assign a free code in Reader settings to enable previews."
 msgstr "Übersetzung ohne Zitierkürzel aktiviert. Lege sie als Standard fest oder vergib ein freies Kürzel in den Leseeinstellungen, um Vorschauen zu ermöglichen."
 
-#: includes/class-admin.php:122
+#: includes/class-admin.php:123
 msgid "Translation deactivated. You can still export it or activate it again. Check your default and citation codes in Reader settings."
 msgstr "Übersetzung deaktiviert. Du kannst sie weiterhin exportieren oder erneut aktivieren. Prüfe die Standardübersetzung und die Zitierkürzel in den Leseeinstellungen."
 
-#: includes/class-admin.php:124
+#: includes/class-admin.php:125
 msgid "Translation activated. Review its citation code and default status below."
 msgstr "Übersetzung aktiviert. Prüfe unten das Zitierkürzel und die Standardauswahl."
 
-#: includes/class-admin.php:126
+#: includes/class-admin.php:127
 msgid "Default translation saved. Check an untagged reference in a published post."
 msgstr "Standardübersetzung gespeichert. Prüfe eine Stelle ohne Kürzel in einem veröffentlichten Beitrag."
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:129
 msgid "The source is active, but reader settings could not be saved. Review the default and codes in Reader settings."
 msgstr "Quelle aktiv, aber die Leseeinstellungen konnten nicht gespeichert werden. Prüfe Standard und Kürzel in den Leseeinstellungen."
 
-#: includes/class-admin.php:130
+#: includes/class-admin.php:131
 msgid "Source verified and selected. Review the default and codes in Reader settings."
 msgstr "Quelle geprüft und ausgewählt. Prüfe Standard und Kürzel in den Leseeinstellungen."
 
-#: includes/class-admin.php:132
+#: includes/class-admin.php:133
 msgid "The stored copy failed verification. Keep the current source and restore a verified backup."
 msgstr "Gespeicherte Kopie fehlerhaft. Behalte die aktuelle Quelle bei und stelle eine geprüfte Sicherung wieder her."
 
-#: includes/class-admin.php:134
+#: includes/class-admin.php:135
 msgid "Translation data deleted."
 msgstr "Übersetzungsdaten gelöscht."
 
-#: includes/class-admin.php:136
+#: includes/class-admin.php:137
 msgid "Could not update reader settings. No translations were deleted. Check the saved settings and try again."
 msgstr "Leseeinstellungen konnten nicht aktualisiert werden. Es wurden keine Übersetzungen gelöscht. Prüfe die gespeicherten Einstellungen und versuche es erneut."
 
-#: includes/class-admin.php:138
+#: includes/class-admin.php:139
 msgid "A table no longer matches its ownership record. Check the database backup and table ownership before trying again."
 msgstr "Eine Tabelle stimmt nicht mehr mit ihrem Eigentumsnachweis überein. Prüfe die Datenbanksicherung und die Tabellenzuordnung vor einem erneuten Versuch."
 
-#: includes/class-admin.php:140
+#: includes/class-admin.php:141
 msgid "Removal did not finish. Check table permissions, reload the library and repeat the confirmed removal to finish cleanup."
 msgstr "Löschung unvollständig. Prüfe die Tabellenrechte, lade die Bibliothek neu und bestätige die Löschung erneut, um die Bereinigung abzuschließen."
 
-#: includes/class-admin.php:142
+#: includes/class-admin.php:143
 msgid "The library is incomplete. Restore the catalog or finish the interrupted removal."
 msgstr "Bibliothek unvollständig. Stelle den Katalog wieder her oder schließe die unterbrochene Löschung ab."
 
-#: includes/class-admin.php:144
+#: includes/class-admin.php:145
 msgid "Finish or discard the unfinished import before removing its translation or language."
 msgstr "Schließe den unfertigen Import ab oder verwirf ihn, bevor du die Übersetzung oder Sprache löschst."
 
-#: includes/class-admin.php:146
+#: includes/class-admin.php:147
 msgid "Another operation is in progress. Refresh the page and retry."
 msgstr "Ein anderer Vorgang läuft. Lade die Seite neu und versuche es erneut."
 
-#: includes/class-admin.php:148
+#: includes/class-admin.php:149
 msgid "Choose a verified copy in the translation library. If none is available, restore a backup or import a new edition."
 msgstr "Wähle in der Übersetzungsbibliothek eine geprüfte Kopie. Ist keine verfügbar, stelle eine Sicherung wieder her oder importiere eine neue Ausgabe."
 
-#: includes/class-admin.php:150
+#: includes/class-admin.php:151
 msgid "Operation stopped. Reload the library and check the approved source, available space and database permissions."
 msgstr "Vorgang angehalten. Lade die Bibliothek neu und prüfe die freigegebene Quelle, den freien Speicherplatz und die Datenbankrechte."
 
-#: includes/class-admin.php:265
+#: includes/class-admin.php:266
 msgid "This action is not authorized. Reload the library and try again."
 msgstr "Diese Aktion ist nicht zulässig. Lade die Bibliothek neu und versuche es erneut."
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:292
 msgid "Translation library"
 msgstr "Übersetzungsbibliothek"
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:314
 msgid "The library could not load. Check the registry, ownership labels and catalog against a trusted backup."
 msgstr "Bibliothek konnte nicht geladen werden. Vergleiche Register, Eigentumskennzeichnungen und Katalog mit einer vertrauenswürdigen Sicherung."
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:323
 #: includes/class-preferences.php:80
 msgid "Reader settings"
 msgstr "Leseeinstellungen"
@@ -1175,8 +1179,8 @@ msgid "Save changes"
 msgstr "Änderungen speichern"
 
 #: includes/class-preferences.php:311
-msgid "The preview uses the form values and available width. Check the published theme separately. Site filters can override preferences."
-msgstr "Die Vorschau verwendet die Formularwerte und die verfügbare Breite. Prüfe das veröffentlichte Theme separat. Website-Filter können Einstellungen überschreiben."
+msgid "The preview uses the form values and available width. On phones, previews adjust to the visible screen. Check the published theme separately. Site filters can override preferences."
+msgstr "Die Vorschau verwendet die Formularwerte und die verfügbare Breite. Auf Smartphones passt sich die Vorschau dem sichtbaren Bildschirmbereich an. Prüfe das veröffentlichte Theme separat. Website-Filter können Einstellungen überschreiben."
 
 #: includes/class-referencedemo.php:23
 msgid "English"
@@ -1442,12 +1446,12 @@ msgstr "Kapitel %d"
 msgid "Omitted in this edition."
 msgstr "In dieser Ausgabe ausgelassen."
 
-#: includes/Content/class-editor.php:73
+#: includes/Content/class-editor.php:74
 #: assets/editor.js:16
 msgid "Scripture check"
 msgstr "Bibelstellenprüfung"
 
-#: includes/Content/class-editor.php:74
+#: includes/Content/class-editor.php:75
 msgid "Use an enabled book name in a paragraph or list. Examples include John 4:30, Luke 3:16 (KJV) and, when enabled, Johannes 3,16. With a comma between chapter and verse, repeat the book and chapter for each separate verse. Open the dotted underline or use Scripture check. Keep as plain text affects only one occurrence. Select it again to restore the preview. Only Use site default removes a translation suffix. Unavailable translations and invalid references stay readable and never prevent publishing."
 msgstr "Verwende in einem Absatz oder einer Liste einen aktivierten Buchnamen. Beispiele sind John 4:30, Luke 3:16 (KJV) und bei entsprechender Einstellung Johannes 3,16. Bei einem Komma zwischen Kapitel und Vers gib für jeden einzelnen Vers Buch und Kapitel erneut an. Öffne die gepunktete Unterstreichung oder nutze „Bibelstellenprüfung“. „Als normalen Text belassen“ gilt nur für dieses Vorkommen. Wähle die Stelle erneut, um die Vorschau wiederherzustellen. Nur „Website-Standard verwenden“ entfernt das Übersetzungskürzel. Nicht verfügbare Übersetzungen und ungültige Stellen bleiben lesbar und verhindern nie die Veröffentlichung."
 
