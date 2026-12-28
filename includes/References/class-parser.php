@@ -2,14 +2,14 @@
 /**
  * Recognize complete references in an already eligible plain-text node.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\References;
+namespace InlineBibleVerses\References;
 
-use WpBibleVerses\Vocabulary;
+use InlineBibleVerses\Vocabulary;
 
 /** Pure syntax and byte spans. This layer never chooses a translation or reads a passage. */
 final class Parser {

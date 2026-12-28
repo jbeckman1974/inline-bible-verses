@@ -4,11 +4,11 @@
  */
 ( () => {
 	'use strict';
-	const root = document.getElementById( 'wpbv-library' );
-	if ( ! root || ! root.querySelector( '.ibv-box' ) || ! window.wp?.i18n ) {
+	const root = document.getElementById( 'ibverses-library' );
+	if ( ! root || ! root.querySelector( '.ibverses-box' ) || ! window.wp?.i18n ) {
 		return;
 	}
-	const help = root.querySelectorAll( '.ibv-help' );
+	const help = root.querySelectorAll( '.ibverses-help' );
 	for ( const panel of help ) {
 		panel.addEventListener( 'keydown', event => {
 			if ( event.key === 'Escape' && panel.open ) {
@@ -25,15 +25,15 @@
 		}
 	} );
 	const { __, sprintf } = wp.i18n;
-	const search = root.querySelector( '#wpbv-search' );
-	const language = root.querySelector( '#wpbv-language' );
-	const count = root.querySelector( '.ibv-count' );
-	const list = root.querySelector( '.ibv-list' );
-	const empty = root.querySelector( '.ibv-empty' );
-	const noResults = root.querySelector( '.ibv-noresults' );
-	const upload = root.querySelector( '#wpbv-transfers' );
-	const imports = Array.from( root.querySelectorAll( '.ibv-import' ) );
-	const rows = Array.from( list.querySelectorAll( '.ibv-row' ) );
+	const search = root.querySelector( '#ibverses-search' );
+	const language = root.querySelector( '#ibverses-language' );
+	const count = root.querySelector( '.ibverses-count' );
+	const list = root.querySelector( '.ibverses-list' );
+	const empty = root.querySelector( '.ibverses-empty' );
+	const noResults = root.querySelector( '.ibverses-noresults' );
+	const upload = root.querySelector( '#ibverses-transfers' );
+	const imports = Array.from( root.querySelectorAll( '.ibverses-import' ) );
+	const rows = Array.from( list.querySelectorAll( '.ibverses-row' ) );
 	const pane = row => document.getElementById( row.getAttribute( 'aria-controls' ) );
 	const normalize = value => value.normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).toLowerCase();
 	let selected = null;
@@ -45,8 +45,8 @@
 	} catch {
 		names = null;
 	}
-	for ( const label of root.querySelectorAll( '[data-ibv-lang]' ) ) {
-		const tag = label.dataset.ibvLang;
+	for ( const label of root.querySelectorAll( '[data-ibverses-lang]' ) ) {
+		const tag = label.dataset.ibversesLang;
 		try {
 			label.textContent = names?.of( tag ) || tag;
 		} catch {
@@ -55,7 +55,7 @@
 	}
 	const terms = new Map( rows.map( row => [ row, normalize( row.textContent + ' ' + row.dataset.key + ' ' + row.dataset.language ) ] ) );
 
-	const groups = root.querySelectorAll( '.ibv-remove-language' );
+	const groups = root.querySelectorAll( '.ibverses-remove-language' );
 	let reviewing = null;
 
 	function closeReview( focus = false ) {
@@ -83,13 +83,13 @@
 		const aligned = getComputedStyle( button ).direction === 'rtl' ? trigger.left : trigger.right - width;
 		const left = Math.max( bounds.left, Math.min( aligned, bounds.right - width ) );
 		popover.style.left = ( left - trigger.left ) + 'px';
-		popover.style.setProperty( '--ibv-tip', ( center - left ) + 'px' );
+		popover.style.setProperty( '--ibverses-tip', ( center - left ) + 'px' );
 	}
 
-	for ( const button of root.querySelectorAll( '.ibv-delete' ) ) {
+	for ( const button of root.querySelectorAll( '.ibverses-delete' ) ) {
 		const panel = document.getElementById( button.getAttribute( 'aria-controls' ) );
-		const cancel = panel.querySelector( '.ibv-cancel' );
-		const popover = panel.querySelector( '.ibv-popover' );
+		const cancel = panel.querySelector( '.ibverses-cancel' );
+		const popover = panel.querySelector( '.ibverses-popover' );
 		panel.open = false;
 		button.hidden = cancel.hidden = false;
 		button.addEventListener( 'click', () => {
@@ -184,7 +184,7 @@
 	}
 
 	for ( const field of root.querySelectorAll( 'input[name="make_default"]' ) ) {
-		const submit = field.form.querySelector( '.ibv-activate' );
+		const submit = field.form.querySelector( '.ibverses-activate' );
 		const initial = submit.textContent;
 		const update = () => {
 			submit.textContent = field.checked ? __( 'Activate and set as default', 'inline-bible-verses' ) : initial;
@@ -192,11 +192,11 @@
 		field.addEventListener( 'change', update );
 		update();
 	}
-	root.classList.add( 'ibv-enhanced' );
+	root.classList.add( 'ibverses-enhanced' );
 	search.disabled = language.disabled = ! rows.length;
 	search.addEventListener( 'input', filter );
 	language.addEventListener( 'change', filter );
-	root.querySelector( '.ibv-clear' )?.addEventListener( 'click', () => {
+	root.querySelector( '.ibverses-clear' )?.addEventListener( 'click', () => {
 		reset();
 		search.focus();
 	} );
@@ -207,7 +207,7 @@
 			reset();
 		}
 	}
-	selected = rows.find( row => row.querySelector( '.ibv-default' ) ) || rows[ 0 ];
+	selected = rows.find( row => row.querySelector( '.ibverses-default' ) ) || rows[ 0 ];
 	reset();
 	openTarget();
 	window.addEventListener( 'hashchange', openTarget );
@@ -222,25 +222,25 @@
 					trigger.setAttribute( 'aria-expanded', String( ! upload.hidden ) );
 				}
 				if ( ! upload.hidden ) {
-					upload.querySelector( '#wpbv-books' )?.focus();
+					upload.querySelector( '#ibverses-books' )?.focus();
 				}
 			} );
 		}
 	}
 	// A transfer must keep its progress and stop controls within reach.
-	const meters = Array.from( document.querySelectorAll( '#wpbv-library .wpbv-meter, .wpbv-download .wpbv-meter' ) );
+	const meters = Array.from( document.querySelectorAll( '#ibverses-library .ibverses-meter, .ibverses-download .ibverses-meter' ) );
 	const observer = new MutationObserver( () => {
 		const busy = meters.some( meter => ! meter.hidden );
 		if ( busy ) {
 			closeReview();
 		}
 		search.disabled = language.disabled = busy || ! rows.length;
-		for ( const button of root.querySelectorAll( '.ibv-row, .ibv-import, .ibv-form button, .ibv-clear, .ibv-delete' ) ) {
+		for ( const button of root.querySelectorAll( '.ibverses-row, .ibverses-import, .ibverses-form button, .ibverses-clear, .ibverses-delete' ) ) {
 			button.disabled = busy;
 		}
 		if ( ! rows.length && imports.length && ! busy ) {
-			const reload = upload.querySelector( '.wpbv-return' );
-			const box = root.querySelector( '.ibv-box' );
+			const reload = upload.querySelector( '.ibverses-return' );
+			const box = root.querySelector( '.ibverses-box' );
 			if ( ! reload.hidden ) {
 				box.hidden = true;
 			}

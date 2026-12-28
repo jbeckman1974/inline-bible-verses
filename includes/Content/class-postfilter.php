@@ -2,15 +2,15 @@
 /**
  * Two checks bracket the core block renderer and automatic paragraphs.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Content;
+namespace InlineBibleVerses\Content;
 
-use WpBibleVerses\Settings;
-use WpBibleVerses\References\Parser;
+use InlineBibleVerses\Settings;
+use InlineBibleVerses\References\Parser;
 
 /** The same content hook also runs for excerpts, widgets and secondary queries. */
 final class PostFilter {
@@ -60,7 +60,7 @@ final class PostFilter {
 		$id            = self::$post_id;
 		self::$post_id = 0;
 		try {
-			if ( self::eligible() === $id && true === apply_filters( 'wpbv_enable_post', true, $id ) ) {
+			if ( self::eligible() === $id && true === apply_filters( 'ibverses_enable_post', true, $id ) ) {
 				return Article::render( $html );
 			}
 		} catch ( \Throwable $failure ) {

@@ -2,15 +2,15 @@
 /**
  * Render one eligible article using one bounded public resolver.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Content;
+namespace InlineBibleVerses\Content;
 
-use WpBibleVerses\References\Labels;
-use WpBibleVerses\References\Resolver;
+use InlineBibleVerses\References\Labels;
+use InlineBibleVerses\References\Resolver;
 
 /** Request-local passage output for the main post filter. */
 final class Article {
@@ -23,7 +23,7 @@ final class Article {
 		global $wpdb;
 		$previous = $wpdb->suppress_errors();
 		try {
-			$options = apply_filters( 'wpbv_reference_settings', array() );
+			$options = apply_filters( 'ibverses_reference_settings', array() );
 			if ( ! is_array( $options ) || ( empty( $options['default'] ) && empty( $options['bindings'] ) ) ) {
 				return $html;
 			}
@@ -66,22 +66,22 @@ final class Article {
 	 * @param bool                $sample Show a fixed sample in the settings panel.
 	 */
 	public static function preview( string $label, array $result, int $length, bool $sample = false ): string {
-		$id    = esc_attr( wp_unique_id( 'wpbv-passage-' ) );
+		$id    = esc_attr( wp_unique_id( 'ibverses-passage-' ) );
 		$title = '' === $result['code'] ? $label : rtrim( explode( '(', $label, 2 )[0] );
 		$code  = '' === $result['code'] ? $result['edition_code'] : $result['code'];
 		$name  = TextNodes::text( '' === $result['code'] ? $label . ' · ' . $code : $label );
-		$html  = '<span class="wpbv-ref">';
+		$html  = '<span class="ibverses-ref">';
 		if ( $sample ) {
-			$html .= '<span class="wpbv-passage wpbv-sample" role="group" aria-labelledby="' . $id . '-title">';
+			$html .= '<span class="ibverses-passage ibverses-sample" role="group" aria-labelledby="' . $id . '-title">';
 		} else {
-			$html .= '<button type="button" class="wpbv-cite" aria-haspopup="dialog" aria-label="' . $name
+			$html .= '<button type="button" class="ibverses-cite" aria-haspopup="dialog" aria-label="' . $name
 				. '" aria-controls="' . $id . '" popovertarget="' . $id . '">' . TextNodes::text( $label ) . '</button>'
-				. '<span class="wpbv-passage" popover="auto" role="dialog" aria-labelledby="' . $id . '-title" id="' . $id . '">';
+				. '<span class="ibverses-passage" popover="auto" role="dialog" aria-labelledby="' . $id . '-title" id="' . $id . '">';
 		}
-		$html .= '<span class="wpbv-head"><strong id="' . $id . '-title">' . TextNodes::text( $title )
-			. ' <span class="wpbv-version">' . TextNodes::text( $code ) . '</span></strong> ';
+		$html .= '<span class="ibverses-head"><strong id="' . $id . '-title">' . TextNodes::text( $title )
+			. ' <span class="ibverses-version">' . TextNodes::text( $code ) . '</span></strong> ';
 		if ( ! $sample ) {
-			$html .= '<button class="wpbv-close" type="button" popovertarget="' . $id . '" popovertargetaction="hide">'
+			$html .= '<button class="ibverses-close" type="button" popovertarget="' . $id . '" popovertargetaction="hide">'
 				. esc_html__( 'Close', 'inline-bible-verses' ) . '</button>';
 		}
 		$html .= '</span> ';
@@ -96,26 +96,26 @@ final class Article {
 		}
 		$long = count( $rows ) > $length;
 		if ( $long ) {
-			$html .= '<button type="button" class="wpbv-expand" hidden aria-controls="' . $id . '-more" aria-expanded="false">'
+			$html .= '<button type="button" class="ibverses-expand" hidden aria-controls="' . $id . '-more" aria-expanded="false">'
 				. '<span>' . esc_html__( 'Read full passage', 'inline-bible-verses' ) . '</span>'
 				. '<span hidden>' . esc_html__( 'Show less', 'inline-bible-verses' ) . '</span></button> ';
 		}
-		$html   .= '<span class="wpbv-reading" tabindex="0" role="region" aria-labelledby="' . $id . '-title">';
+		$html   .= '<span class="ibverses-reading" tabindex="0" role="region" aria-labelledby="' . $id . '-title">';
 		$chapter = null;
 		foreach ( $rows as $index => $row ) {
 			if ( $long && $length === $index ) {
-				$html .= '<span class="wpbv-more" id="' . $id . '-more">';
+				$html .= '<span class="ibverses-more" id="' . $id . '-more">';
 			}
 			if ( $row['chapter'] !== $chapter ) {
 				$chapter = $row['chapter'];
 				/* translators: %d: chapter number in a scripture passage. */
-				$html .= '<span class="wpbv-chapter">' . esc_html( sprintf( __( 'Chapter %d', 'inline-bible-verses' ), $chapter ) ) . '</span> ';
+				$html .= '<span class="ibverses-chapter">' . esc_html( sprintf( __( 'Chapter %d', 'inline-bible-verses' ), $chapter ) ) . '</span> ';
 			}
 			$number = (string) $row['first'];
 			if ( $row['last'] !== $row['first'] ) {
 				$number .= '–' . $row['last'];
 			}
-			$html .= '<span class="wpbv-verse"><b>' . TextNodes::text( $number ) . '</b> ';
+			$html .= '<span class="ibverses-verse"><b>' . TextNodes::text( $number ) . '</b> ';
 			if ( 'omitted' === $row['status'] ) {
 				$html .= '<em>' . esc_html__( 'Omitted in this edition.', 'inline-bible-verses' ) . '</em>';
 			} else {

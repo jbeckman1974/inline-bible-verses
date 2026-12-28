@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T22:13:37+00:00\n"
-"Project-Id-Version: Inline Bible Verses 1.0.1\n"
+"POT-Creation-Date: 2026-12-28T02:17:16+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
 "X-Domain: inline-bible-verses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -30,6 +30,11 @@ msgstr ""
 #. Author of the plugin
 #: inline-bible-verses.php:6
 msgid "Joseph Beckman"
+msgstr ""
+
+#. Author URI of the plugin
+#: inline-bible-verses.php:7
+msgid "https://github.com/jbeckman1974/inline-bible-verses"
 msgstr ""
 
 #: includes/class-admin.php:31

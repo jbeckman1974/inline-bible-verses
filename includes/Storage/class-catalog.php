@@ -2,12 +2,12 @@
 /**
  * Operator-approved local editions and checked site imports.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Resolve stored identities after site policy has been applied. */
 final class Catalog {
@@ -36,7 +36,7 @@ final class Catalog {
 	 * @throws PreflightFailure If the stored collection is invalid or too large.
 	 */
 	public static function uploads(): array {
-		$files = get_option( 'wpbv_files_v1', array() );
+		$files = get_option( 'ibverses_files_v1', array() );
 		if ( ! is_array( $files ) || count( $files ) > 500 ) {
 			throw new PreflightFailure( 'invalid_approval' );
 		}
@@ -61,7 +61,7 @@ final class Catalog {
 		 *
 		 * @param array $records List of checked edition records.
 		 */
-		return self::index( apply_filters( 'wpbv_approved_editions', array_values( $files ) ) );
+		return self::index( apply_filters( 'ibverses_approved_editions', array_values( $files ) ) );
 	}
 
 	/**

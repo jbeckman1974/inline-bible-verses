@@ -4,17 +4,17 @@
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\Storage\Inventory;
-use WpBibleVerses\Storage\PreflightFailure;
-use WpBibleVerses\Storage\Registry;
-use WpBibleVerses\Storage\Removal;
+use InlineBibleVerses\Storage\Inventory;
+use InlineBibleVerses\Storage\PreflightFailure;
+use InlineBibleVerses\Storage\Registry;
+use InlineBibleVerses\Storage\Removal;
 
 /** Only POSTed, signed forms can remove imports or deactivate the plugin. */
 final class Management {

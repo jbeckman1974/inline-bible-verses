@@ -4,14 +4,14 @@
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\References\BookNames;
+use InlineBibleVerses\References\BookNames;
 
 /** Keep display titles independent of the aliases that trigger previews. */
 final class BookList {

@@ -2,14 +2,14 @@
 /**
  * An interactive example of reference recognition and edition selection.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\References\BookNames;
+use InlineBibleVerses\References\BookNames;
 
 /** Provide display data only. The reader preview performs the actual lookup. */
 final class ReferenceDemo {
@@ -98,33 +98,33 @@ final class ReferenceDemo {
 	 */
 	public static function render( array $options, array $choices, array $active ): void {
 		$languages = self::languages();
-		echo '<div class="wpbv-grid"><label><span>' . esc_html__( 'Default reference language', 'inline-bible-verses' ) . '</span><select name="wpbv[language]">';
+		echo '<div class="ibverses-grid"><label><span>' . esc_html__( 'Default reference language', 'inline-bible-verses' ) . '</span><select name="ibverses[language]">';
 		foreach ( $languages as $lang => $label ) {
 			echo '<option value="' . esc_attr( $lang ) . '"' . selected( $options['language'], $lang, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select></label><label><span>' . esc_html__( 'Chapter and verse separator', 'inline-bible-verses' ) . '</span><select name="wpbv[separator]">';
+		echo '</select></label><label><span>' . esc_html__( 'Chapter and verse separator', 'inline-bible-verses' ) . '</span><select name="ibverses[separator]">';
 		echo '<option value=":">' . esc_html__( 'Colon (3:16)', 'inline-bible-verses' ) . '</option><option value=","' . selected( $options['separator'], ',', false ) . '>' . esc_html__( 'Comma (3,16)', 'inline-bible-verses' ) . '</option></select></label></div>';
-		echo '<input type="hidden" name="wpbv[comma]" value="0"><label class="wpbv-check"><input type="checkbox" name="wpbv[comma]" value="1"' . checked( $options['comma'], true, false ) . '> ' .
+		echo '<input type="hidden" name="ibverses[comma]" value="0"><label class="ibverses-check"><input type="checkbox" name="ibverses[comma]" value="1"' . checked( $options['comma'], true, false ) . '> ' .
 			esc_html__( 'Also recognize commas when the colon is preferred', 'inline-bible-verses' ) . '</label>';
 		echo '<p class="description">' . esc_html__( 'Colons always work. Choosing a comma also enables it for recognition. Original punctuation stays as written.', 'inline-bible-verses' ) . '</p>';
-		echo '<details class="wpbv-more"><summary>' . esc_html__( 'Additional reference languages', 'inline-bible-verses' ) . '</summary><div class="wpbv-grid">';
+		echo '<details class="ibverses-more"><summary>' . esc_html__( 'Additional reference languages', 'inline-bible-verses' ) . '</summary><div class="ibverses-grid">';
 		foreach ( $languages as $lang => $label ) {
-			echo '<label><input type="checkbox" name="wpbv[languages][]" value="' . esc_attr( $lang ) . '"' . checked( in_array( $lang, $options['languages'], true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
+			echo '<label><input type="checkbox" name="ibverses[languages][]" value="' . esc_attr( $lang ) . '"' . checked( in_array( $lang, $options['languages'], true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
 		}
 		echo '</div><p class="description">' . esc_html__( 'Choose up to 11 more. The default is always included. Check overlapping names under Book names.', 'inline-bible-verses' ) . '</p></details>';
-		echo '<label><span>' . esc_html__( 'Default translation', 'inline-bible-verses' ) . '</span><select name="wpbv[default]">';
+		echo '<label><span>' . esc_html__( 'Default translation', 'inline-bible-verses' ) . '</span><select name="ibverses[default]">';
 		foreach ( $choices as $key => $label ) {
 			$tag = explode( '.', $key )[1] ?? '';
 			echo '<option value="' . esc_attr( $key ) . '" data-code="' . esc_attr( $active[ $key ]['code'] ?? '' ) . '" data-language="' . esc_attr( $languages[ $tag ] ?? $tag ) . '"' . selected( $options['default'], $key, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select></label>';
-		echo '<div class="wpbv-demo" hidden data-examples="' . esc_attr( (string) wp_json_encode( self::examples( $languages ) ) ) . '" data-plain="' . esc_attr__( 'Plain text', 'inline-bible-verses' ) . '">';
+		echo '<div class="ibverses-demo" hidden data-examples="' . esc_attr( (string) wp_json_encode( self::examples( $languages ) ) ) . '" data-plain="' . esc_attr__( 'Plain text', 'inline-bible-verses' ) . '">';
 		echo '<strong>' . esc_html__( 'Example in a post', 'inline-bible-verses' ) . '</strong>';
-		echo '<label><input type="checkbox" id="wpbv-short"> ' . esc_html__( 'Try a shorter name', 'inline-bible-verses' ) . '</label>';
+		echo '<label><input type="checkbox" id="ibverses-short"> ' . esc_html__( 'Try a shorter name', 'inline-bible-verses' ) . '</label>';
 		if ( $active ) {
-			echo '<label><input type="checkbox" id="wpbv-explicit"> ' . esc_html__( 'Request the King James Version with (KJV)', 'inline-bible-verses' ) . '</label>';
+			echo '<label><input type="checkbox" id="ibverses-explicit"> ' . esc_html__( 'Request the King James Version with (KJV)', 'inline-bible-verses' ) . '</label>';
 		}
-		echo '<div aria-live="polite" aria-atomic="true"><bdi id="wpbv-citation"></bdi><table><tbody>';
+		echo '<div aria-live="polite" aria-atomic="true"><bdi id="ibverses-citation"></bdi><table><tbody>';
 		foreach ( array(
 			'book'     => __( 'Book identifier', 'inline-bible-verses' ),
 			'passage'  => __( 'Passage', 'inline-bible-verses' ),
@@ -132,7 +132,7 @@ final class ReferenceDemo {
 			'language' => __( 'Passage language', 'inline-bible-verses' ),
 			'other'    => __( 'Also recognized', 'inline-bible-verses' ),
 		) as $field => $title ) {
-			echo '<tr><th scope="row">' . esc_html( $title ) . '</th><td id="wpbv-demo-' . esc_attr( $field ) . '">' . ( 'passage' === $field ? esc_html__( 'Chapter 3, verse 16', 'inline-bible-verses' ) : '' ) . '</td></tr>';
+			echo '<tr><th scope="row">' . esc_html( $title ) . '</th><td id="ibverses-demo-' . esc_attr( $field ) . '">' . ( 'passage' === $field ? esc_html__( 'Chapter 3, verse 16', 'inline-bible-verses' ) : '' ) . '</td></tr>';
 		}
 		echo '</tbody></table></div><p class="description">' . esc_html__( 'This example shows your choices. Use Preview changes to check the passage before saving.', 'inline-bible-verses' ) . '</p></div>';
 	}

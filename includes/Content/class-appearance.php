@@ -2,12 +2,12 @@
 /**
  * Bounded reader presentation options.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Content;
+namespace InlineBibleVerses\Content;
 
 /** Emit only known custom properties and literal, validated values. */
 final class Appearance {
@@ -35,12 +35,12 @@ final class Appearance {
 	 */
 	public static function enqueue( $options ): void {
 		$base = plugins_url( 'assets/', dirname( __DIR__, 2 ) . '/inline-bible-verses.php' );
-		wp_enqueue_style( 'wpbv-reader', $base . 'reader.css', array(), \WpBibleVerses\VERSION );
+		wp_enqueue_style( 'ibverses-reader', $base . 'reader.css', array(), \InlineBibleVerses\VERSION );
 		$css = self::css( $options );
 		if ( '' !== $css ) {
-			wp_add_inline_style( 'wpbv-reader', $css );
+			wp_add_inline_style( 'ibverses-reader', $css );
 		}
-		wp_enqueue_script( 'wpbv-reader', $base . 'reader.js', array(), \WpBibleVerses\VERSION, true );
+		wp_enqueue_script( 'ibverses-reader', $base . 'reader.js', array(), \InlineBibleVerses\VERSION, true );
 	}
 
 	/**
@@ -64,7 +64,7 @@ final class Appearance {
 				if ( ! is_int( $value ) || $value < $bounds[0] || $value > $bounds[1] ) {
 					return '';
 				}
-				$css .= '--wpbv-' . $key . ':' . $value . 'px;';
+				$css .= '--ibverses-' . $key . ':' . $value . 'px;';
 			}
 		}
 		$colors = array_intersect_key( $options, self::LIGHT );
@@ -74,7 +74,7 @@ final class Appearance {
 				if ( ! is_string( $color ) || ! preg_match( '/^#[0-9a-fA-F]{6}$/D', $color ) ) {
 					return '';
 				}
-				$css .= '--wpbv-' . $key . ':' . $color . ';';
+				$css .= '--ibverses-' . $key . ':' . $color . ';';
 			}
 			$base = self::luminance( $colors['surface'] );
 			foreach ( array( 'text', 'accent', 'border' ) as $key ) {
@@ -85,7 +85,7 @@ final class Appearance {
 				}
 			}
 		}
-		return '' === $css ? '' : '.wpbv-ref .wpbv-passage{' . $css . '}';
+		return '' === $css ? '' : '.ibverses-ref .ibverses-passage{' . $css . '}';
 	}
 
 	/**

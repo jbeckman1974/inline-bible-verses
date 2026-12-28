@@ -42,13 +42,13 @@ The [`--no-purge` option](https://developer.wordpress.org/cli/commands/i18n/upda
 
 ### Build the runtime files
 
-Each language has one MO file for PHP and three JSON files for JavaScript. Each JSON filename ends with the name WordPress uses to register the script, called its *handle*. For example, the Italian library uses `inline-bible-verses-it_IT-wpbv-library.json`.
+Each language has one MO file for PHP and three JSON files for JavaScript. Each JSON filename ends with the name WordPress uses to register the script, called its *handle*. For example, the Italian library uses `inline-bible-verses-it_IT-ibverses-library.json`.
 
 | Script | Filename ending | Interface |
 | --- | --- | --- |
-| `assets/editor.js` | `-wpbv-editor.json` | Scripture check |
-| `assets/library.js` | `-wpbv-library.json` | Translation library |
-| `assets/transfers.js` | `-wpbv-transfers.json` | Imports and exports |
+| `assets/editor.js` | `-ibverses-editor.json` | Scripture check |
+| `assets/library.js` | `-ibverses-library.json` | Translation library |
+| `assets/transfers.js` | `-ibverses-transfers.json` | Imports and exports |
 
 After reviewing the PO files, run this block from the plugin directory in a POSIX shell. WP-CLI generates filenames from script paths. The final step checks each file’s source and renames it to match the registered handle. The contents stay the same.
 
@@ -68,7 +68,7 @@ foreach (glob('languages/inline-bible-verses-*.po') as $po) {
         if (!is_file($file) || (json_decode(file_get_contents($file), true)['source'] ?? '') !== $source) {
             throw new RuntimeException("Check the generated catalog for $source in $po.");
         }
-        $renames[$file] = $base . '-wpbv-' . $script . '.json';
+        $renames[$file] = $base . '-ibverses-' . $script . '.json';
     }
 }
 foreach ($renames as $from => $to) {

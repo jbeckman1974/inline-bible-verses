@@ -129,7 +129,7 @@
 
 	const api = Object.freeze( { convert } );
 	if ( typeof window !== 'undefined' ) {
-		window.IBVReadingCopy = api;
+		window.ibVersesReadingCopy = api;
 	}
 	if ( typeof module !== 'undefined' && module.exports ) {
 		module.exports = api;

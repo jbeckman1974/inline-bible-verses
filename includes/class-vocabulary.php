@@ -2,24 +2,24 @@
 /**
  * Reference languages and verified publication labels, separate from verse data.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\References\BookNames;
-use WpBibleVerses\Storage\Catalog;
-use WpBibleVerses\Storage\EditionContent;
-use WpBibleVerses\Storage\PreflightFailure;
-use WpBibleVerses\Storage\Registry;
+use InlineBibleVerses\References\BookNames;
+use InlineBibleVerses\Storage\Catalog;
+use InlineBibleVerses\Storage\EditionContent;
+use InlineBibleVerses\Storage\PreflightFailure;
+use InlineBibleVerses\Storage\Registry;
 
 /** Resolve aliases by book identifier before either scanner sees a name. */
 final class Vocabulary {
-	public const OPTION   = 'wpbv_recognition';
-	public const EDITS    = 'wpbv_aliases';
-	private const INDEX   = 'wpbv_book_names';
+	public const OPTION   = 'ibverses_recognition';
+	public const EDITS    = 'ibverses_aliases';
+	private const INDEX   = 'ibverses_book_names';
 	private const PRIMARY = array( 'toc2', 'toc1', 'toc3', 'h' );
 
 	/**

@@ -5,7 +5,7 @@
 ( function ( codec ) {
 	'use strict';
 
-	const panel = document.getElementById( 'wpbv-transfers' );
+	const panel = document.getElementById( 'ibverses-transfers' );
 	if ( ! panel || ! codec || ! window.wp?.i18n || ! window.isSecureContext || ! window.crypto?.subtle ||
 		! window.TextEncoder || ! window.TextDecoder || ! window.AbortController || ! window.fetch || ! Blob.prototype.arrayBuffer ) {
 		return;
@@ -22,15 +22,15 @@
 	const canonical = ( 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ' +
 		'ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO ' +
 		'GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV' ).split( ' ' );
-	const picker = panel.querySelector( '#wpbv-books' );
-	const options = panel.querySelector( '.wpbv-reading-options' );
-	const reading = panel.querySelector( '#wpbv-reading-copy' );
-	const subset = panel.querySelector( '#wpbv-subset' );
-	const subsetOptions = panel.querySelector( '.wpbv-subset' );
-	const stage = panel.querySelector( '.wpbv-stage' );
-	const refresh = panel.querySelector( '#wpbv-refresh-names' );
-	const details = panel.querySelector( 'fieldset:not(.wpbv-reading-options)' );
-	const buttons = document.querySelectorAll( '.wpbv-download [data-format]' );
+	const picker = panel.querySelector( '#ibverses-books' );
+	const options = panel.querySelector( '.ibverses-reading-options' );
+	const reading = panel.querySelector( '#ibverses-reading-copy' );
+	const subset = panel.querySelector( '#ibverses-subset' );
+	const subsetOptions = panel.querySelector( '.ibverses-subset' );
+	const stage = panel.querySelector( '.ibverses-stage' );
+	const refresh = panel.querySelector( '#ibverses-refresh-names' );
+	const details = panel.querySelector( 'fieldset:not(.ibverses-reading-options)' );
+	const buttons = document.querySelectorAll( '.ibverses-download [data-format]' );
 	let active, selection, token;
 
 	function check( valid, code = 'invalid_format' ) {
@@ -117,8 +117,8 @@
 	}
 
 	function status( host, text, error = false ) {
-		const output = host.querySelector( '.wpbv-status' );
-		output.classList.toggle( 'wpbv-error', error );
+		const output = host.querySelector( '.ibverses-status' );
+		output.classList.toggle( 'ibverses-error', error );
 		if ( output.textContent !== text ) {
 			output.textContent = text;
 		}
@@ -143,9 +143,9 @@
 			return;
 		}
 		const controller = new AbortController();
-		const meter = host.querySelector( '.wpbv-meter' );
-		const stop = host.querySelector( '.wpbv-stop' );
-		const discard = panel.querySelector( '.wpbv-discard' );
+		const meter = host.querySelector( '.ibverses-meter' );
+		const stop = host.querySelector( '.ibverses-stop' );
+		const discard = panel.querySelector( '.ibverses-discard' );
 		const trigger = document.activeElement;
 		active = { host, signal: controller.signal };
 		for ( const button of buttons ) {
@@ -185,7 +185,7 @@
 				refresh.disabled = Boolean( token );
 			}
 			if ( trigger && ( document.activeElement === document.body || document.activeElement === stop ) ) {
-				const next = trigger.disabled && host === panel ? panel.querySelector( '.wpbv-return' ) : trigger;
+				const next = trigger.disabled && host === panel ? panel.querySelector( '.ibverses-return' ) : trigger;
 				next.focus();
 			}
 		}
@@ -258,7 +258,7 @@
 			/* translators: %s: publisher files and introductory book identifiers. */
 			notices.push( sprintf( __( 'Outside the reading copy — %s.', 'inline-bible-verses' ), front.concat( ignored ).join( ', ' ) ) );
 		}
-		options.querySelector( '.wpbv-inventory' ).textContent = notices.join( ' ' );
+		options.querySelector( '.ibverses-inventory' ).textContent = notices.join( ' ' );
 		check( reading.checked, 'zip_reading' );
 		return { codes, front };
 	}
@@ -270,7 +270,7 @@
 		}
 		check( selected.length === 1, 'zip_one' );
 		progress( __( 'Checking ZIP in this browser…', 'inline-bible-verses' ) );
-		const { files, ignored } = await window.IBVArchive.read( selected[ 0 ], active.signal );
+		const { files, ignored } = await window.ibVersesArchive.read( selected[ 0 ], active.signal );
 		return { files, source: publisher( files, ignored ) };
 	}
 
@@ -307,7 +307,7 @@
 					continue;
 				}
 			}
-			const input = publication ? window.IBVReadingCopy.convert( source ) : source;
+			const input = publication ? window.ibVersesReadingCopy.convert( source ) : source;
 			const book = codec.parse( input, format, pronunciation );
 			check( ! /^\d{3}$/.test( book.book ) && ( ! publication || code === book.book ), 'invalid_metadata' );
 			if ( publication ) {
@@ -351,10 +351,10 @@
 			options.hidden = subsetOptions.hidden = true;
 			reading.checked = subset.checked = false;
 		}
-		panel.querySelector( '.wpbv-return' ).hidden = true;
+		panel.querySelector( '.ibverses-return' ).hidden = true;
 		stageLabel();
 		details.hidden = true;
-		const summary = panel.querySelector( '.wpbv-summary' );
+		const summary = panel.querySelector( '.ibverses-summary' );
 		summary.textContent = '';
 		if ( ! picker.files.length ) {
 			return '';
@@ -430,7 +430,7 @@
 		} else if ( result !== 'already_staged' ) {
 			check( hash( start.token ) && Number.isInteger( start.offset ) && start.offset >= 0 && start.offset <= rows.length, 'connection' );
 			token = start.token;
-			panel.querySelector( '.wpbv-discard' ).hidden = false;
+			panel.querySelector( '.ibverses-discard' ).hidden = false;
 			let offset = start.offset;
 			while ( offset < rows.length ) {
 				progress( __( 'Staging rows', 'inline-bible-verses' ), offset, rows.length );
@@ -449,18 +449,18 @@
 				offset = end;
 			}
 			progress( __( 'Checking the stored copy…', 'inline-bible-verses' ) );
-			active.host.querySelector( '.wpbv-stop' ).hidden = true;
+			active.host.querySelector( '.ibverses-stop' ).hidden = true;
 			( { result, id } = await request( { op: 'finish', token, source_names: columns } ) );
 			check( [ 'repaired', 'staged', 'already_staged' ].includes( result ), 'connection' );
 		}
 		token = undefined;
-		panel.querySelector( '.wpbv-discard' ).hidden = true;
-		panel.querySelector( '.wpbv-discard' ).dataset.discard = '';
-		const pending = document.getElementById( 'ibv-pending' );
+		panel.querySelector( '.ibverses-discard' ).hidden = true;
+		panel.querySelector( '.ibverses-discard' ).dataset.discard = '';
+		const pending = document.getElementById( 'ibverses-pending' );
 		if ( pending ) {
 			pending.hidden = true;
 		}
-		const starter = document.getElementById( 'ibv-starter' );
+		const starter = document.getElementById( 'ibverses-starter' );
 		if ( starter ) {
 			starter.hidden = true;
 		}
@@ -468,16 +468,16 @@
 		picker.value = '';
 		options.hidden = subsetOptions.hidden = true;
 		details.hidden = true;
-		panel.querySelector( '.wpbv-summary' ).textContent = meta.title;
-		const empty = document.getElementById( 'wpbv-no-editions' );
+		panel.querySelector( '.ibverses-summary' ).textContent = meta.title;
+		const empty = document.getElementById( 'ibverses-no-editions' );
 		if ( empty ) {
 			empty.hidden = true;
 		}
 		// A fragment alone only scrolls. Make a fresh GET even after a settings POST or a previous import.
-		const reload = panel.querySelector( '.wpbv-return' );
+		const reload = panel.querySelector( '.ibverses-return' );
 		const destination = new URL( reload.href );
-		destination.searchParams.set( 'wpbv_refresh', String( Date.now() ) );
-		destination.hash = hash( id ) ? 'wpbv-edition-' + id : 'wpbv-library';
+		destination.searchParams.set( 'ibverses_refresh', String( Date.now() ) );
+		destination.hash = hash( id ) ? 'ibverses-edition-' + id : 'ibverses-library';
 		reload.href = destination.href;
 		reload.hidden = false;
 		if ( result === 'unchanged' ) {
@@ -496,14 +496,14 @@
 
 	async function discard() {
 		progress( __( 'Discarding unfinished import…', 'inline-bible-verses' ) );
-		const discardNonce = panel.querySelector( '.wpbv-discard' ).dataset.discard;
+		const discardNonce = panel.querySelector( '.ibverses-discard' ).dataset.discard;
 		check( token || discardNonce, 'denied' );
 		const reply = await request( token ? { op: 'cancel', token } : { op: 'cancel', discard: discardNonce } );
 		check( reply.result === 'cancelled', 'connection' );
 		token = undefined;
-		panel.querySelector( '.wpbv-discard' ).hidden = true;
-		panel.querySelector( '.wpbv-discard' ).dataset.discard = '';
-		const pending = document.getElementById( 'ibv-pending' );
+		panel.querySelector( '.ibverses-discard' ).hidden = true;
+		panel.querySelector( '.ibverses-discard' ).dataset.discard = '';
+		const pending = document.getElementById( 'ibverses-pending' );
 		if ( pending ) {
 			pending.hidden = true;
 		}
@@ -582,18 +582,18 @@
 			save( new Blob( [ files[ 0 ].bytes ], { type: 'application/octet-stream' } ), files[ 0 ].name.replace( '/', '.' ) );
 		} else {
 			const prefix = target === 'all' ? 'ibv-library' : files[ 0 ].name.split( '/' )[ 0 ];
-			save( window.IBVArchive.zip( files ), prefix + '-' + format + '.zip' );
+			save( window.ibVersesArchive.zip( files ), prefix + '-' + format + '.zip' );
 		}
 		return __( 'Download prepared. Check your downloads and keep the files private.', 'inline-bible-verses' );
 	}
 
-	const checks = panel.querySelector( '.wpbv-checks' );
-	panel.querySelector( '.wpbv-unavailable' ).hidden = true;
-	if ( checks && ! checks.querySelector( '.wpbv-error' ) ) {
+	const checks = panel.querySelector( '.ibverses-checks' );
+	panel.querySelector( '.ibverses-unavailable' ).hidden = true;
+	if ( checks && ! checks.querySelector( '.ibverses-error' ) ) {
 		checks.hidden = true;
 	}
 	if ( picker ) {
-		panel.querySelector( '.wpbv-chooser' ).hidden = false;
+		panel.querySelector( '.ibverses-chooser' ).hidden = false;
 		refresh?.addEventListener( 'change', stageLabel );
 		picker.addEventListener( 'change', () => run( panel, () => choose( true ), false ) );
 		reading.addEventListener( 'change', () => run( panel, choose, false ) );
@@ -603,16 +603,16 @@
 				return run( panel, upload, ! refresh?.checked );
 			}
 		} );
-		panel.querySelector( '.wpbv-discard' ).addEventListener( 'click', () => {
+		panel.querySelector( '.ibverses-discard' ).addEventListener( 'click', () => {
 			if ( window.confirm( __( 'Permanently discard the unfinished import on this site? Other administrators may be working on it.', 'inline-bible-verses' ) ) ) {
 				return run( panel, discard, false );
 			}
 		} );
 	}
 	for ( const button of buttons ) {
-		const host = button.closest( '.wpbv-download' );
+		const host = button.closest( '.ibverses-download' );
 		host.hidden = false;
-		host.querySelector( '.wpbv-stop' ).textContent = __( 'Stop download', 'inline-bible-verses' );
+		host.querySelector( '.ibverses-stop' ).textContent = __( 'Stop download', 'inline-bible-verses' );
 		button.addEventListener( 'click', () => run( host, () => download( host.dataset.target, button.dataset.format ) ) );
 	}
-}( window.IBVScripture ) );
+}( window.ibVersesScripture ) );

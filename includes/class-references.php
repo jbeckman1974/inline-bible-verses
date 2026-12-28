@@ -2,16 +2,16 @@
 /**
  * Internal plain-text citation service for trusted PHP consumers.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\References\Labels;
-use WpBibleVerses\References\Parser;
-use WpBibleVerses\References\Resolver;
+use InlineBibleVerses\References\Labels;
+use InlineBibleVerses\References\Parser;
+use InlineBibleVerses\References\Resolver;
 
 /** No public endpoint. Callers must check visibility first and escape output. */
 final class References {
@@ -35,7 +35,7 @@ final class References {
 			 *
 			 * @param array $settings Site-specific settings supplied by the operator.
 			 */
-			$options  = apply_filters( 'wpbv_reference_settings', array() );
+			$options  = apply_filters( 'ibverses_reference_settings', array() );
 			$resolver = new Resolver( $options );
 			$results  = array();
 			foreach ( $candidates as $candidate ) {

@@ -4,12 +4,12 @@
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Do not trust book labels, limits or verse order supplied by a browser. */
 final class TransferRows {

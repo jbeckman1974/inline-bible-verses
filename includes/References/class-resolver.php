@@ -2,18 +2,18 @@
 /**
  * Resolve one scan against a site's explicit translation choices.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\References;
+namespace InlineBibleVerses\References;
 
-use WpBibleVerses\Library;
-use WpBibleVerses\Storage\Catalog;
-use WpBibleVerses\Storage\EditionSource;
-use WpBibleVerses\Storage\Registry;
-use WpBibleVerses\Storage\PassageReader;
+use InlineBibleVerses\Library;
+use InlineBibleVerses\Storage\Catalog;
+use InlineBibleVerses\Storage\EditionSource;
+use InlineBibleVerses\Storage\Registry;
+use InlineBibleVerses\Storage\PassageReader;
 
 /** Per-scan state, never retained across requests or changes to site settings. */
 final class Resolver {

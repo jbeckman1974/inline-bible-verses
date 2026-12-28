@@ -10,12 +10,12 @@
 	}
 	const { __, sprintf } = wp.i18n;
 	const name = 'inline-bible-verses/no-preview';
-	const marker = 'wpbv-no-preview';
+	const marker = 'ibverses-no-preview';
 	const keep = __( 'Keep as plain text', 'inline-bible-verses' );
 	const restore = __( 'Restore scripture preview', 'inline-bible-verses' );
 	const title = __( 'Scripture check', 'inline-bible-verses' );
-	const blocked = 'a,code,pre,kbd,samp,button,textarea,script,style,svg,math,template,[hidden],[inert],[aria-hidden="true"],[role="button"],[role="link"],.wpbv-ref';
-	const saveTag = '<span class="wpbv-no-preview">';
+	const blocked = 'a,code,pre,kbd,samp,button,textarea,script,style,svg,math,template,[hidden],[inert],[aria-hidden="true"],[role="button"],[role="link"],.ibverses-ref';
+	const saveTag = '<span class="ibverses-no-preview">';
 	const store = 'core/block-editor';
 	const source = () => document.getElementById( 'content' );
 	const classic = () => window.tinymce?.get( 'content' );
@@ -403,7 +403,7 @@
 		append( panel, 'p', __( 'Dotted lines mark scriptures. Open options with Alt+Shift+V at a reference, or select an entry below.', 'inline-bible-verses' ) );
 		for ( const [ index, hit ] of hits.entries() ) {
 			const row = append( panel, 'div', '' );
-			row.className = 'wpbv-entry';
+			row.className = 'ibverses-entry';
 			const go = button( row, hit.text, () => {
 				if ( ! current( hit ) ) {
 					schedule();
@@ -477,8 +477,8 @@
 		}
 		attached.add( doc );
 		if ( doc !== document ) {
-			const style = append( doc.head, 'style', '::highlight(wpbv-match){text-decoration:underline dotted currentColor 2px}::highlight(wpbv-warning){text-decoration:underline wavy currentColor}' );
-			style.className = 'wpbv-highlights';
+			const style = append( doc.head, 'style', '::highlight(ibverses-match){text-decoration:underline dotted currentColor 2px}::highlight(ibverses-warning){text-decoration:underline wavy currentColor}' );
+			style.className = 'ibverses-highlights';
 		}
 		doc.addEventListener( 'pointermove', pointAt );
 		doc.addEventListener( 'click', pointAt );
@@ -524,7 +524,7 @@
 			for ( const container of doc.querySelectorAll( targets ) ) {
 				const id = config.block && container.dataset.block;
 				const root = ! config.block || container.isContentEditable ? container : container.querySelector( '[data-wp-block-attribute-key="content"]' );
-				if ( ! root?.isContentEditable || root.closest( blocked + ',.wpbv-no-preview' ) || ( config.block && ! id ) ) {
+				if ( ! root?.isContentEditable || root.closest( blocked + ',.ibverses-no-preview' ) || ( config.block && ! id ) ) {
 					continue;
 				}
 				bytes += root.textContent.length;
@@ -538,8 +538,8 @@
 		}
 		const view = doc.defaultView;
 		if ( view?.CSS?.highlights && view.Highlight ) {
-			for ( const type of [ 'wpbv-match', 'wpbv-warning' ] ) {
-				const ranges = hits.filter( hit => hit.range && ! hit.excluded && ( hit.status === 'present' ) === ( type === 'wpbv-match' ) );
+			for ( const type of [ 'ibverses-match', 'ibverses-warning' ] ) {
+				const ranges = hits.filter( hit => hit.range && ! hit.excluded && ( hit.status === 'present' ) === ( type === 'ibverses-match' ) );
 				view.CSS.highlights.set( type, new view.Highlight( ...ranges.map( hit => hit.range ) ) );
 			}
 		}
@@ -566,7 +566,7 @@
 				renderPanel( panel );
 				return () => panels.delete( panel );
 			}, [] );
-			return el( 'div', { className: 'wpbv-check', ref } );
+			return el( 'div', { className: 'ibverses-check', ref } );
 		}
 		wp.plugins.registerPlugin( 'inline-bible-verses', {
 			render: () => el( Panel, { name: 'check', title }, el( List ) ),
@@ -592,7 +592,7 @@
 	}
 
 	wp.domReady( () => {
-		popup.className = 'wpbv-options';
+		popup.className = 'ibverses-options';
 		popup.setAttribute( 'role', 'group' );
 		popup.setAttribute( 'aria-label', title );
 		popup.hidden = true;
@@ -609,11 +609,11 @@
 				return;
 			}
 			const section = document.createElement( 'section' );
-			section.className = 'wpbv-classic';
+			section.className = 'ibverses-classic';
 			wrap.after( section );
 			append( section, 'h3', title );
 			const panel = append( section, 'div', '' );
-			panel.className = 'wpbv-check';
+			panel.className = 'ibverses-check';
 			panels.add( panel );
 			document.getElementById( 'wp-content-wrap' )?.addEventListener( 'click', event => {
 				if ( event.target.closest( '.wp-switch-editor' ) ) {
@@ -630,4 +630,4 @@
 		}
 		schedule();
 	} );
-} )( window.wpbvEditor, window.wpbvScan );
+} )( window.ibVersesEditor, window.ibVersesScan );

@@ -2,12 +2,12 @@
 /**
  * One isolated WordPress passage table for each imported generation.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Manage one revision in an isolated site-local table. */
 final class PassageTable {
@@ -42,7 +42,7 @@ final class PassageTable {
 		if ( ! preg_match( '/^[a-f0-9]{32}$/D', $owner ) ) {
 			throw new PreflightFailure( 'storage_failed' );
 		}
-		$this->marker = 'wpbv-v1-' . $owner;
+		$this->marker = 'ibverses-v1-' . $owner;
 	}
 
 	/**

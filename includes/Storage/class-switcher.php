@@ -2,15 +2,15 @@
 /**
  * Validate a candidate and replace a single active pointer. Retain the previous source.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
-use WpBibleVerses\Settings;
-use WpBibleVerses\Vocabulary;
+use InlineBibleVerses\Settings;
+use InlineBibleVerses\Vocabulary;
 
 /** Select only complete, verified WordPress copies. */
 final class Switcher {
@@ -50,7 +50,7 @@ final class Switcher {
 			}
 		);
 		Vocabulary::rebuild();
-		do_action( 'wpbv_source_changed' );
+		do_action( 'ibverses_source_changed' );
 		return 'inactive';
 	}
 
@@ -119,7 +119,7 @@ final class Switcher {
 		if ( $changed ) {
 			Vocabulary::rebuild();
 			// Notify page caches only after releasing the source lock.
-			do_action( 'wpbv_source_changed' );
+			do_action( 'ibverses_source_changed' );
 		}
 		return $result;
 	}

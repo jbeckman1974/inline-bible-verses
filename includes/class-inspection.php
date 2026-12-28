@@ -4,19 +4,19 @@
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\Storage\InspectionReport;
+use InlineBibleVerses\Storage\InspectionReport;
 
 /** A manual report is read-only. Only explicit maintenance can set a notice. */
 final class Inspection {
-	private const FLAG   = 'wpbv_inspection_attention';
-	private const HEALTH = 'wpbv_inspection_health';
+	private const FLAG   = 'ibverses_inspection_attention';
+	private const HEALTH = 'ibverses_inspection_health';
 
 	/** Reuse WordPress's existing Site Health event only after explicit site opt-in. */
 	public static function site_health(): void {
@@ -36,7 +36,7 @@ final class Inspection {
 
 	/** Send administrators straight to the panel without running a check on login. */
 	private static function url(): string {
-		return admin_url( 'options-general.php?page=inline-bible-verses#wpbv-inspection' );
+		return admin_url( 'options-general.php?page=inline-bible-verses#ibverses-inspection' );
 	}
 
 	/** Request explicit review without exposing site metadata or running a scan. */
@@ -45,13 +45,13 @@ final class Inspection {
 			return;
 		}
 		// The signed recheck presents a fresh status on this same page.
-		if ( isset( $_POST['wpbv_inspect'], $_POST['wpbv_inspect_nonce'] ) &&
-			is_string( $_POST['wpbv_inspect'] ) && is_string( $_POST['wpbv_inspect_nonce'] ) &&
-			'recheck' === sanitize_key( wp_unslash( $_POST['wpbv_inspect'] ) ) &&
-			wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpbv_inspect_nonce'] ) ), 'wpbv_inspect_recheck' ) ) {
+		if ( isset( $_POST['ibverses_inspect'], $_POST['ibverses_inspect_nonce'] ) &&
+			is_string( $_POST['ibverses_inspect'] ) && is_string( $_POST['ibverses_inspect_nonce'] ) &&
+			'recheck' === sanitize_key( wp_unslash( $_POST['ibverses_inspect'] ) ) &&
+			wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ibverses_inspect_nonce'] ) ), 'ibverses_inspect_recheck' ) ) {
 			return;
 		}
-		echo '<div class="notice notice-warning ibv-inspection-notice"><p>';
+		echo '<div class="notice notice-warning ibverses-inspection-notice"><p>';
 		echo esc_html__( 'Inline Bible Verses found a storage issue during maintenance.', 'inline-bible-verses' ) . ' ';
 		echo '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Review storage', 'inline-bible-verses' ) . '</a></p></div>';
 	}
@@ -66,11 +66,11 @@ final class Inspection {
 		$toggle  = $enabled ? 'disable' : 'enable';
 		$report  = null;
 		$invalid = false;
-		if ( isset( $_POST['wpbv_inspect'], $_SERVER['REQUEST_METHOD'] ) && 'post' === sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) {
-			$action = is_string( $_POST['wpbv_inspect'] ) ? sanitize_key( wp_unslash( $_POST['wpbv_inspect'] ) ) : '';
-			if ( ! isset( $_POST['wpbv_names'] ) && ! isset( $_POST['wpbv_action'] ) && ( 'report' === $action || $toggle === $action || ( 'recheck' === $action && $flagged ) ) &&
-				isset( $_POST['wpbv_inspect_nonce'] ) && is_string( $_POST['wpbv_inspect_nonce'] ) &&
-				wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpbv_inspect_nonce'] ) ), 'wpbv_inspect_' . $action ) ) {
+		if ( isset( $_POST['ibverses_inspect'], $_SERVER['REQUEST_METHOD'] ) && 'post' === sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) {
+			$action = is_string( $_POST['ibverses_inspect'] ) ? sanitize_key( wp_unslash( $_POST['ibverses_inspect'] ) ) : '';
+			if ( ! isset( $_POST['ibverses_names'] ) && ! isset( $_POST['ibverses_action'] ) && ( 'report' === $action || $toggle === $action || ( 'recheck' === $action && $flagged ) ) &&
+				isset( $_POST['ibverses_inspect_nonce'] ) && is_string( $_POST['ibverses_inspect_nonce'] ) &&
+				wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ibverses_inspect_nonce'] ) ), 'ibverses_inspect_' . $action ) ) {
 				if ( $toggle === $action ) {
 					if ( $enabled ) {
 						delete_option( self::HEALTH );
@@ -90,16 +90,16 @@ final class Inspection {
 				$invalid = true;
 			}
 		}
-		echo '<section class="ibv-inspection" id="wpbv-inspection" aria-labelledby="wpbv-inspection-title" tabindex="-1">';
-		echo '<h2 id="wpbv-inspection-title">' . esc_html__( 'Storage inspection', 'inline-bible-verses' ) . '</h2>';
+		echo '<section class="ibverses-inspection" id="ibverses-inspection" aria-labelledby="ibverses-inspection-title" tabindex="-1">';
+		echo '<h2 id="ibverses-inspection-title">' . esc_html__( 'Storage inspection', 'inline-bible-verses' ) . '</h2>';
 		echo '<p>' . esc_html__( 'Checks this site’s registry, ownership labels and row counts. This report does not change your data or verify the text.', 'inline-bible-verses' ) . '</p>';
-		echo '<div class="ibv-inspection-actions"><form action="' . esc_url( self::url() ) . '" method="post">';
-		wp_nonce_field( 'wpbv_inspect_report', 'wpbv_inspect_nonce', false );
-		echo '<button type="submit" class="button" name="wpbv_inspect" value="report">' . esc_html__( 'Inspect storage', 'inline-bible-verses' ) . '</button></form>';
+		echo '<div class="ibverses-inspection-actions"><form action="' . esc_url( self::url() ) . '" method="post">';
+		wp_nonce_field( 'ibverses_inspect_report', 'ibverses_inspect_nonce', false );
+		echo '<button type="submit" class="button" name="ibverses_inspect" value="report">' . esc_html__( 'Inspect storage', 'inline-bible-verses' ) . '</button></form>';
 		if ( $flagged ) {
 			echo '<form action="' . esc_url( self::url() ) . '" method="post">';
-			echo '<input type="hidden" name="wpbv_inspect_nonce" value="' . esc_attr( wp_create_nonce( 'wpbv_inspect_recheck' ) ) . '">';
-			echo '<button type="submit" class="button" name="wpbv_inspect" value="recheck">' . esc_html__( 'Recheck and clear notice if resolved', 'inline-bible-verses' ) . '</button></form>';
+			echo '<input type="hidden" name="ibverses_inspect_nonce" value="' . esc_attr( wp_create_nonce( 'ibverses_inspect_recheck' ) ) . '">';
+			echo '<button type="submit" class="button" name="ibverses_inspect" value="recheck">' . esc_html__( 'Recheck and clear notice if resolved', 'inline-bible-verses' ) . '</button></form>';
 		}
 		echo '</div>';
 		if ( $invalid ) {
@@ -107,10 +107,10 @@ final class Inspection {
 		} elseif ( $report ) {
 			self::results( $report );
 		}
-		echo '<form class="ibv-inspection-health" action="' . esc_url( self::url() ) . '" method="post">';
+		echo '<form class="ibverses-inspection-health" action="' . esc_url( self::url() ) . '" method="post">';
 		echo '<p>' . esc_html__( 'Optional checks run during scheduled WordPress Site Health maintenance. Only a notice is saved if an administrator needs to review a problem.', 'inline-bible-verses' ) . '</p>';
-		echo '<input type="hidden" name="wpbv_inspect_nonce" value="' . esc_attr( wp_create_nonce( 'wpbv_inspect_' . $toggle ) ) . '">';
-		echo '<button type="submit" class="button" name="wpbv_inspect" value="' . esc_attr( $toggle ) . '">' . ( $enabled
+		echo '<input type="hidden" name="ibverses_inspect_nonce" value="' . esc_attr( wp_create_nonce( 'ibverses_inspect_' . $toggle ) ) . '">';
+		echo '<button type="submit" class="button" name="ibverses_inspect" value="' . esc_attr( $toggle ) . '">' . ( $enabled
 			? esc_html__( 'Disable checks during Site Health maintenance', 'inline-bible-verses' )
 			: esc_html__( 'Enable checks during Site Health maintenance', 'inline-bible-verses' ) ) . '</button>';
 		echo '</form></section>';
@@ -122,7 +122,7 @@ final class Inspection {
 	 * @param InspectionReport $report Read-only snapshot.
 	 */
 	private static function results( InspectionReport $report ): void {
-		echo '<div class="ibv-inspection-report">';
+		echo '<div class="ibverses-inspection-report">';
 		echo '<p role="status"><strong>' . ( $report->attention()
 			? esc_html__( 'Storage needs attention. Back up the database before making any changes.', 'inline-bible-verses' )
 			: esc_html__( 'No storage issues found.', 'inline-bible-verses' ) ) . '</strong></p>';
@@ -179,7 +179,7 @@ final class Inspection {
 			'retry'    => __( 'Check the catalog and registry against a backup before retrying removal.', 'inline-bible-verses' ),
 			'catalog'  => __( 'Check the site’s import permissions and catalog against a trusted backup.', 'inline-bible-verses' ),
 		);
-		echo '<div class="ibv-inspection-scroll" role="region" aria-labelledby="wpbv-inspection-title" tabindex="0"><table class="widefat striped">';
+		echo '<div class="ibverses-inspection-scroll" role="region" aria-labelledby="ibverses-inspection-title" tabindex="0"><table class="widefat striped">';
 		echo '<caption class="screen-reader-text">' . esc_html__( 'Storage inspection', 'inline-bible-verses' ) . '</caption><thead><tr>';
 		foreach ( $headers as $header ) {
 			echo '<th scope="col">' . esc_html( $header ) . '</th>';

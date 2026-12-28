@@ -1,6 +1,6 @@
 /* References stay in the surrounding sentence. Keep overrides local to this reader. */
-.wpbv-ref button.wpbv-cite,
-.wpbv-ref .wpbv-passage button {
+.ibverses-ref button.ibverses-cite,
+.ibverses-ref .ibverses-passage button {
 	appearance: none;
 	box-sizing: border-box;
 	display: inline;
@@ -25,23 +25,23 @@
 	cursor: pointer;
 }
 
-.wpbv-ref button.wpbv-cite:hover,
-.wpbv-ref button.wpbv-cite[aria-expanded="true"] {
+.ibverses-ref button.ibverses-cite:hover,
+.ibverses-ref button.ibverses-cite[aria-expanded="true"] {
 	text-decoration-style: solid;
 	text-decoration-thickness: .1em;
 }
 
-.wpbv-ref .wpbv-passage {
+.ibverses-ref .ibverses-passage {
 	box-sizing: border-box;
-	width: min(var(--wpbv-width, 28rem), calc(100% - 16px));
+	width: min(var(--ibverses-width, 28rem), calc(100% - 16px));
 	max-height: 80vh;
 	max-height: 80dvh;
 	margin: auto;
 	padding: 0;
-	background: var(--wpbv-surface, Canvas);
-	color: var(--wpbv-text, CanvasText);
-	border: 1px solid var(--wpbv-border, currentColor);
-	border-color: var(--wpbv-border, color-mix(in srgb, currentColor 60%, transparent));
+	background: var(--ibverses-surface, Canvas);
+	color: var(--ibverses-text, CanvasText);
+	border: 1px solid var(--ibverses-border, currentColor);
+	border-color: var(--ibverses-border, color-mix(in srgb, currentColor 60%, transparent));
 	border-radius: .8rem;
 	box-shadow: 0 .3rem 1.8rem #1112, 0 1px 3px #1111;
 	font-family: inherit;
@@ -58,39 +58,39 @@
 	overscroll-behavior: contain;
 }
 
-.wpbv-ref .wpbv-passage[popover]:not(.wpbv-positioned) {
+.ibverses-ref .ibverses-passage[popover]:not(.ibverses-positioned) {
 	/* Keep native centering inside the screen when the theme is wider. */
 	inset-inline-end: max(0px, 100% - 100vw);
 	max-width: calc(100vw - 16px);
 }
 
-.wpbv-ref .wpbv-passage:popover-open {
+.ibverses-ref .ibverses-passage:popover-open {
 	display: flex;
 	flex-direction: column;
 }
 
-.wpbv-ref .wpbv-passage.wpbv-positioned {
+.ibverses-ref .ibverses-passage.ibverses-positioned {
 	inset: auto;
 	margin: 0;
 }
 
-.wpbv-ref .wpbv-passage [hidden] {
+.ibverses-ref .ibverses-passage [hidden] {
 	display: none;
 }
 
-.wpbv-ref .wpbv-head {
+.ibverses-ref .ibverses-head {
 	display: flex;
 	flex: none;
 	align-items: center;
 	justify-content: space-between;
 	gap: .5rem;
-	padding: 0 var(--wpbv-spacing, 1.125rem);
-	border-bottom: 1px solid var(--wpbv-border, currentColor);
-	border-color: color-mix(in srgb, var(--wpbv-border, currentColor) 24%, transparent);
-	background: var(--wpbv-surface, Canvas);
+	padding: 0 var(--ibverses-spacing, 1.125rem);
+	border-bottom: 1px solid var(--ibverses-border, currentColor);
+	border-color: color-mix(in srgb, var(--ibverses-border, currentColor) 24%, transparent);
+	background: var(--ibverses-surface, Canvas);
 }
 
-.wpbv-ref .wpbv-head strong {
+.ibverses-ref .ibverses-head strong {
 	padding-block: .25rem;
 	color: inherit;
 	font: inherit;
@@ -99,15 +99,15 @@
 	line-height: 1.35;
 }
 
-.wpbv-ref .wpbv-version,
-.wpbv-ref .wpbv-chapter {
-	color: var(--wpbv-accent, currentColor);
+.ibverses-ref .ibverses-version,
+.ibverses-ref .ibverses-chapter {
+	color: var(--ibverses-accent, currentColor);
 	font-size: .8125rem;
 	font-weight: 650;
 	letter-spacing: .05em;
 }
 
-.wpbv-ref .wpbv-version {
+.ibverses-ref .ibverses-version {
 	display: inline-block;
 	margin-inline-start: .25em;
 	padding-inline: .4em;
@@ -117,10 +117,10 @@
 	line-height: 1.65;
 }
 
-.wpbv-ref .wpbv-passage button {
+.ibverses-ref .ibverses-passage button {
 	display: block;
 	flex: none;
-	color: var(--wpbv-accent, currentColor) !important;
+	color: var(--ibverses-accent, currentColor) !important;
 	font-size: .9375em;
 	font-weight: 600;
 	min-height: 44px;
@@ -130,19 +130,19 @@
 	text-decoration: none;
 }
 
-.wpbv-ref .wpbv-passage button:hover {
+.ibverses-ref .ibverses-passage button:hover {
 	text-decoration: underline;
 }
 
-.wpbv-ref .wpbv-passage button.wpbv-expand {
+.ibverses-ref .ibverses-passage button.ibverses-expand {
 	min-height: 32px;
 	padding-block: .15em;
 	line-height: 1.4;
-	margin-inline: var(--wpbv-spacing, 1.125rem);
-	border-bottom: 1px solid color-mix(in srgb, var(--wpbv-border, currentColor) 24%, transparent);
+	margin-inline: var(--ibverses-spacing, 1.125rem);
+	border-bottom: 1px solid color-mix(in srgb, var(--ibverses-border, currentColor) 24%, transparent);
 }
 
-.wpbv-ref .wpbv-passage button.wpbv-expand::after {
+.ibverses-ref .ibverses-passage button.ibverses-expand::after {
 	content: "";
 	display: inline-block;
 	margin-inline-start: .7em;
@@ -154,101 +154,101 @@
 	transform: rotate(45deg);
 }
 
-.wpbv-ref .wpbv-passage button.wpbv-expand[aria-expanded="true"]::after {
+.ibverses-ref .ibverses-passage button.ibverses-expand[aria-expanded="true"]::after {
 	vertical-align: 0;
 	transform: rotate(225deg);
 }
 
-.wpbv-ref .wpbv-reading {
+.ibverses-ref .ibverses-reading {
 	display: block;
 	box-sizing: border-box;
 	min-height: min(3em, 25vh);
-	padding: var(--wpbv-spacing, 1.125rem);
-	padding-block-start: calc(var(--wpbv-spacing, 1.125rem) / 2);
+	padding: var(--ibverses-spacing, 1.125rem);
+	padding-block-start: calc(var(--ibverses-spacing, 1.125rem) / 2);
 	overflow: auto;
 	overscroll-behavior: contain;
 }
 
-.wpbv-ref .wpbv-chapter {
+.ibverses-ref .ibverses-chapter {
 	display: block;
 	margin-block-end: .35em;
 }
 
-.wpbv-ref .wpbv-verse {
+.ibverses-ref .ibverses-verse {
 	display: block;
 }
 
-.wpbv-ref .wpbv-verse + .wpbv-verse,
-.wpbv-ref .wpbv-more {
+.ibverses-ref .ibverses-verse + .ibverses-verse,
+.ibverses-ref .ibverses-more {
 	display: block;
 	margin-block-start: .5em;
 }
 
-.wpbv-ref .wpbv-verse + .wpbv-chapter {
+.ibverses-ref .ibverses-verse + .ibverses-chapter {
 	margin-top: 1.25em;
 }
 
-.wpbv-ref .wpbv-verse b {
+.ibverses-ref .ibverses-verse b {
 	font-size: .8125em;
-	color: var(--wpbv-accent, currentColor);
+	color: var(--ibverses-accent, currentColor);
 	font-weight: 700;
 	margin-inline-end: .15em;
 	font-variant-numeric: tabular-nums;
 }
 
-.wpbv-ref button.wpbv-cite:focus-visible,
-.wpbv-ref .wpbv-passage :focus-visible {
+.ibverses-ref button.ibverses-cite:focus-visible,
+.ibverses-ref .ibverses-passage :focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
-.wpbv-ref .wpbv-passage .wpbv-reading:focus-visible {
+.ibverses-ref .ibverses-passage .ibverses-reading:focus-visible {
 	outline-offset: -4px;
 }
 
 @media (max-width: 32rem) {
-	.wpbv-ref .wpbv-passage {
+	.ibverses-ref .ibverses-passage {
 		width: calc(100% - 16px);
 	}
-	.wpbv-ref .wpbv-head {
+	.ibverses-ref .ibverses-head {
 		flex-wrap: wrap;
 		gap: 0 .5rem;
-		padding-inline: min(var(--wpbv-spacing, 1.125rem), 4vw);
+		padding-inline: min(var(--ibverses-spacing, 1.125rem), 4vw);
 	}
-	.wpbv-ref .wpbv-head .wpbv-close {
+	.ibverses-ref .ibverses-head .ibverses-close {
 		margin-inline-start: auto;
 	}
-	.wpbv-ref .wpbv-passage button.wpbv-expand {
-		margin-inline: min(var(--wpbv-spacing, 1.125rem), 4vw);
+	.ibverses-ref .ibverses-passage button.ibverses-expand {
+		margin-inline: min(var(--ibverses-spacing, 1.125rem), 4vw);
 	}
 }
 
 @media (max-height: 30rem) {
-	.wpbv-ref .wpbv-reading {
+	.ibverses-ref .ibverses-reading {
 		padding-block: .125rem .25rem;
 	}
-	.wpbv-ref .wpbv-passage button {
+	.ibverses-ref .ibverses-passage button {
 		padding-block: .1rem;
 	}
 }
 
 @media (forced-colors: active) {
-	.wpbv-ref .wpbv-passage {
+	.ibverses-ref .ibverses-passage {
 		background: Canvas;
 		color: CanvasText;
 		border-color: CanvasText;
 		box-shadow: none;
 	}
-	.wpbv-ref .wpbv-passage button,
-	.wpbv-ref button.wpbv-cite {
+	.ibverses-ref .ibverses-passage button,
+	.ibverses-ref button.ibverses-cite {
 		color: LinkText !important;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.wpbv-ref button.wpbv-cite,
-	.wpbv-ref .wpbv-passage,
-	.wpbv-ref .wpbv-passage * {
+	.ibverses-ref button.ibverses-cite,
+	.ibverses-ref .ibverses-passage,
+	.ibverses-ref .ibverses-passage * {
 		transition: none;
 		animation: none;
 		scroll-behavior: auto;

@@ -2,16 +2,16 @@
 /**
  * Remove verified WordPress copies when WordPress uninstalls this plugin.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Uninstall;
+namespace InlineBibleVerses\Uninstall;
 
-use WpBibleVerses\Storage\PassageTable;
-use WpBibleVerses\Storage\PreflightFailure;
-use WpBibleVerses\Storage\Registry;
+use InlineBibleVerses\Storage\PassageTable;
+use InlineBibleVerses\Storage\PreflightFailure;
+use InlineBibleVerses\Storage\Registry;
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) || ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -63,7 +63,7 @@ function site(): void {
 		throw new PreflightFailure( 'unsupported_site' );
 	}
 	$marker = Registry::marker( $table );
-	if ( 'wpbv-registry-v1' === $marker ) {
+	if ( 'ibverses-registry-v1' === $marker ) {
 		// Hold the site lock across both passes. Every importer also takes it first.
 		( new Registry( '@upload' ) )->exclusive(
 			static function ( array $upload ) use ( $table, $wpdb ): void {
@@ -80,12 +80,12 @@ function site(): void {
 							unset( $untracked[ $slot ] );
 						}
 					}
-					if ( $untracked || Registry::versions() !== $versions || 'wpbv-registry-v1' !== Registry::marker( $table ) ) {
+					if ( $untracked || Registry::versions() !== $versions || 'ibverses-registry-v1' !== Registry::marker( $table ) ) {
 						throw new PreflightFailure( 'storage_failed' );
 					}
 				}
 				// Keep the registry until both the tables and catalog have been removed.
-				if ( ! delete_option( 'wpbv_files_v1' ) && ( $wpdb->last_error || false !== get_option( 'wpbv_files_v1' ) ) ) {
+				if ( ! delete_option( 'ibverses_files_v1' ) && ( $wpdb->last_error || false !== get_option( 'ibverses_files_v1' ) ) ) {
 					throw new PreflightFailure( 'storage_failed' );
 				}
 				if ( Registry::suspected_slots() || false === $wpdb->query( $wpdb->prepare( 'DROP TABLE %i', $table ) ) ) {
@@ -94,15 +94,15 @@ function site(): void {
 				Registry::require_absent( $table );
 			}
 		);
-	} elseif ( null !== $marker || Registry::suspected_slots() || get_option( 'wpbv_files_v1', array() ) ) {
+	} elseif ( null !== $marker || Registry::suspected_slots() || get_option( 'ibverses_files_v1', array() ) ) {
 		// The site may have lost the registry or its ownership label during a restore.
 		throw new PreflightFailure( 'owner_mismatch' );
-	} elseif ( false === get_option( 'wpbv_reader_build' ) && false === get_option( 'wpbv_inspection_attention' ) && false === get_option( 'wpbv_inspection_health' ) ) {
+	} elseif ( false === get_option( 'ibverses_reader_build' ) && false === get_option( 'ibverses_inspection_attention' ) && false === get_option( 'ibverses_inspection_health' ) ) {
 		return;
 	}
 	// Leave saved posts and pages intact.
 	// Leave the build marker until the other options are gone so deletion can resume.
-	foreach ( array( 'wpbv_inspection_health', 'wpbv_inspection_attention', 'wpbv_settings', 'wpbv_aliases', 'wpbv_book_names', 'wpbv_recognition', 'wpbv_pages', 'wpbv_files_v1', 'wpbv_cache_epoch', 'wpbv_reader_build' ) as $name ) {
+	foreach ( array( 'ibverses_inspection_health', 'ibverses_inspection_attention', 'ibverses_settings', 'ibverses_aliases', 'ibverses_book_names', 'ibverses_recognition', 'ibverses_pages', 'ibverses_files_v1', 'ibverses_cache_epoch', 'ibverses_reader_build' ) as $name ) {
 		if ( ! delete_option( $name ) && ( $wpdb->last_error || false !== get_option( $name ) ) ) {
 			throw new PreflightFailure( 'storage_failed' );
 		}

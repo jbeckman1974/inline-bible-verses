@@ -2,14 +2,14 @@
 /**
  * Literal names and fixed built-in vocabularies. No patterns from imports.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\References;
+namespace InlineBibleVerses\References;
 
-use WpBibleVerses\Vocabulary;
+use InlineBibleVerses\Vocabulary;
 
 /** Maps a book label to its USFM identifier, independently of edition codes. */
 final class BookNames {

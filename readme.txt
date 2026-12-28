@@ -4,7 +4,7 @@ Tags: bible, scripture, verses, tooltips
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,6 +29,8 @@ Translations are available separately, including many free public domain edition
 == Installation ==
 
 Use WordPress 6.7 or later and PHP 8.0 or later. Imports and exports need HTTPS, a modern browser with JavaScript enabled, and access to the WordPress REST API.
+
+**Using 1.0.x?** Version 1.1.0 requires a fresh installation. Back up your site and export your translations before removing 1.0.x. You’ll need to reimport them and reapply your settings and any **Keep as plain text** choices.
 
 1. Install and activate **Inline Bible Verses**. Open **Settings → Inline Bible Verses**.
 2. Download a translation from the [translation guide](https://github.com/jbeckman1974/inline-bible-verses/blob/main/TRANSLATIONS.md) or use your own files. The guide includes a public domain edition of the King James Version for readers in the United States.
@@ -97,6 +99,11 @@ Before deleting the plugin, export any translations you wish to keep. Deleting t
 5. Check a reference in the block editor.
 
 == Changelog ==
+
+= 1.1.0 =
+* Standardize script names, translation filenames and settings under the Inline Bible Verses name.
+* Link the author’s name on the Installed Plugins screen to the public GitHub repository.
+* Require a fresh installation for sites running 1.0.x. See Installation before removing the old version.
 
 = 1.0.1 =
 * Keep previews on screen when readers zoom or rotate their phones.

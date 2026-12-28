@@ -2,14 +2,14 @@
 /**
  * Site-local passage generations and rendered-page eviction.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\Storage\Removal;
+use InlineBibleVerses\Storage\Removal;
 
 /** Integrate with WordPress without connecting to a cache server. */
 final class CachePolicy {
@@ -19,12 +19,12 @@ final class CachePolicy {
 	 * @param string $edition Exact edition key.
 	 */
 	public static function persistent( string $edition ): bool {
-		return true === apply_filters( 'wpbv_persistent_cache', Settings::read()['persistent'], $edition );
+		return true === apply_filters( 'ibverses_persistent_cache', Settings::read()['persistent'], $edition );
 	}
 
 	/** Scope signed passages to the current settings generation on this site. */
 	public static function generation(): string {
-		$epoch = get_option( 'wpbv_cache_epoch', '' );
+		$epoch = get_option( 'ibverses_cache_epoch', '' );
 		return VERSION . '/' . ( is_string( $epoch ) && wp_is_uuid( $epoch, 4 ) ? $epoch : '' );
 	}
 
@@ -33,10 +33,10 @@ final class CachePolicy {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$build = get_option( 'wpbv_reader_build' );
+		$build = get_option( 'ibverses_reader_build' );
 		if ( VERSION . '-pending' === $build ) {
 			if ( Removal::upgrade() ) {
-				update_option( 'wpbv_reader_build', VERSION, false );
+				update_option( 'ibverses_reader_build', VERSION, false );
 			}
 		} elseif ( VERSION !== $build ) {
 			self::activated();
@@ -45,7 +45,7 @@ final class CachePolicy {
 
 	/** Also cover reactivation of the same release. */
 	public static function activated(): void {
-		update_option( 'wpbv_reader_build', Removal::upgrade() ? VERSION : VERSION . '-pending', false );
+		update_option( 'ibverses_reader_build', Removal::upgrade() ? VERSION : VERSION . '-pending', false );
 		self::refresh( 'activate' );
 	}
 
@@ -85,7 +85,7 @@ final class CachePolicy {
 	 * @param string $reason Lifecycle event.
 	 */
 	private static function refresh( string $reason ): void {
-		update_option( 'wpbv_cache_epoch', wp_generate_uuid4(), false );
+		update_option( 'ibverses_cache_epoch', wp_generate_uuid4(), false );
 		self::pages( $reason );
 	}
 
@@ -101,10 +101,10 @@ final class CachePolicy {
 				wp_cache_clear_cache();
 			}
 			/** Let a site-aware host refresh cached HTML after the change. */
-			do_action( 'wpbv_refresh_pages', get_current_blog_id(), $reason );
+			do_action( 'ibverses_refresh_pages', get_current_blog_id(), $reason );
 		} catch ( \Throwable $error ) {
 			// A provider failure must not turn a committed change into a failed save.
-			do_action( 'wpbv_page_refresh_failed', get_current_blog_id(), $reason );
+			do_action( 'ibverses_page_refresh_failed', get_current_blog_id(), $reason );
 		}
 	}
 }

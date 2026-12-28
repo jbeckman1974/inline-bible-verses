@@ -2,8 +2,9 @@
 /**
  * Plugin Name: Inline Bible Verses
  * Description: Preview Bible passages in posts and pages using translations you import. Export your library before deleting the plugin. Deletion removes verified imports and settings.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Author: Joseph Beckman
+ * Author URI: https://github.com/jbeckman1974/inline-bible-verses
  * Requires at least: 6.7
  * Requires PHP: 8.0
  * Update URI: https://github.com/jbeckman1974/inline-bible-verses
@@ -13,18 +14,18 @@
  * Text Domain: inline-bible-verses
  * Domain Path: /languages
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 
 require_once __DIR__ . '/includes/Storage/class-preflightfailure.php';
 require_once __DIR__ . '/includes/Storage/class-catalog.php';
@@ -77,17 +78,17 @@ add_action( 'upgrader_process_complete', array( CachePolicy::class, 'upgraded' )
 add_action( 'add_option_' . Settings::OPTION, array( CachePolicy::class, 'settings' ) );
 add_action( 'update_option_' . Settings::OPTION, array( CachePolicy::class, 'settings' ) );
 add_action( 'delete_option_' . Settings::OPTION, array( CachePolicy::class, 'settings' ) );
-add_action( 'wpbv_source_changed', array( CachePolicy::class, 'source' ) );
+add_action( 'ibverses_source_changed', array( CachePolicy::class, 'source' ) );
 
 add_action( 'admin_init', array( Settings::class, 'register' ) );
-add_filter( 'wpbv_reference_settings', array( Settings::class, 'references' ), 1 );
-add_action( 'wpbv_inspect_storage', array( Inspection::class, 'maintenance' ) );
+add_filter( 'ibverses_reference_settings', array( Settings::class, 'references' ), 1 );
+add_action( 'ibverses_inspect_storage', array( Inspection::class, 'maintenance' ) );
 add_action( 'wp_site_health_scheduled_check', array( Inspection::class, 'site_health' ) );
 add_action( 'admin_notices', array( Inspection::class, 'notice' ) );
 add_action( 'admin_menu', array( Admin::class, 'register' ) );
-add_action( 'admin_post_wpbv_library', array( Admin::class, 'submit' ) );
+add_action( 'admin_post_ibverses_library', array( Admin::class, 'submit' ) );
 add_action( 'rest_api_init', array( Storage\Transfer::class, 'register' ) );
-add_action( 'admin_post_wpbv_manage', array( Management::class, 'submit' ) );
+add_action( 'admin_post_ibverses_manage', array( Management::class, 'submit' ) );
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( LibraryPanel::class, 'links' ) );
 
 add_filter( 'the_content', array( Content\PostFilter::class, 'begin' ), 1 );

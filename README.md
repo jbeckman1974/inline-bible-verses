@@ -2,7 +2,7 @@
 
 Type a Bible reference in a WordPress post and readers can hover, tap or use the keyboard to read the passage. Existing posts work without editing them. You can also enable previews on Pages.
 
-[Download the 1.0.1 plugin ZIP](https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.1/inline-bible-verses-1.0.1.zip) · [Installation](#get-started) · [Support and security](#support-and-security)
+[Latest public release](https://github.com/jbeckman1974/inline-bible-verses/releases/latest) · [Installation](#get-started) · [Support and security](#support-and-security)
 
 ## Translation resources
 
@@ -32,13 +32,15 @@ An invalid reference, missing passage or unavailable translation stays plain. Th
 
 Use WordPress 6.7 or later and PHP 8.0 or later. Imports and exports require HTTPS, a modern browser with JavaScript and access to the WordPress REST API.
 
-1. Download the [plugin ZIP](https://github.com/jbeckman1974/inline-bible-verses/releases/download/1.0.1/inline-bible-verses-1.0.1.zip). In WordPress, open **Plugins → Add Plugin** (called **Add New Plugin** in some versions). Choose **Upload Plugin**, select `inline-bible-verses-1.0.1.zip`, then choose **Install Now** and **Activate Plugin**.
+> **Using 1.0.x?** Version 1.1.0 requires a fresh installation. Back up your site and export your translations before removing 1.0.x. You’ll need to reimport them and reapply your settings and any **Keep as plain text** choices.
+
+1. Download the plugin ZIP under **Assets** on the [GitHub release page](https://github.com/jbeckman1974/inline-bible-verses/releases/latest). In WordPress, open **Plugins → Add Plugin** (called **Add New Plugin** in some versions). Choose **Upload Plugin**, select `inline-bible-verses-1.1.0.zip`, then choose **Install Now** and **Activate Plugin**.
 2. Open **Settings → Inline Bible Verses → Import translation**. Select a separate Bible ZIP from the [translation guide](TRANSLATIONS.md) or your own book files. Review the edition, language and book list.
 3. Choose **Stage translation**, then **Reload library**. Select the staged revision. Check the box for references without a code and choose **Activate and set as default**.
 4. For additional translations, activate each edition and check its code under **Reader settings**. To include Pages, select **Show scripture previews on Pages** and save.
 5. Open an individual published post containing a reference. If you see plain text, check the active edition, default and codes, then clear the page cache.
 
-### Update a GitHub installation
+### Update an existing 1.1.x installation
 
 Back up your site and download the new plugin ZIP from [GitHub Releases](https://github.com/jbeckman1974/inline-bible-verses/releases). Upload it through **Plugins → Add Plugin → Upload Plugin**. Choose **Install Now**, check the versions and select **Replace current with uploaded**. Keep the existing plugin installed during the update. Deleting it removes your imported translations and settings.
 
@@ -92,7 +94,7 @@ In **Settings → Inline Bible Verses**, choose **Inspect storage** below the tr
 
 If a table needs attention, back up the database and follow the recommended action for that row. Keep any table whose origin is unclear. For an unfinished import, resume it with the same files or discard it from the library.
 
-**Optional checks are off by default.** Choose **Enable checks during Site Health maintenance** to run the same checks during WordPress’s existing Site Health schedule. Use **Disable checks during Site Health maintenance** to stop them. The plugin adds no scheduled task. A site with its own maintenance routine can also call the WordPress action `wpbv_inspect_storage`.
+**Optional checks are off by default.** Choose **Enable checks during Site Health maintenance** to run the same checks during WordPress’s existing Site Health schedule. Use **Disable checks during Site Health maintenance** to stop them. The plugin adds no scheduled task. A site with its own maintenance routine can also call the WordPress action `ibverses_inspect_storage`.
 
 When a maintenance check finds a problem, the plugin saves a single notice flag without edition, table or user details. Only users with `manage_options` can see the notice or request a report. After correcting the problem, choose **Recheck and clear notice if resolved**. A clean maintenance check also clears the notice.
 

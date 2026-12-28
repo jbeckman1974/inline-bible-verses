@@ -2,15 +2,15 @@
 /**
  * Remove explicitly selected imports while preserving external sources and other editions.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
-use WpBibleVerses\Settings;
-use WpBibleVerses\Vocabulary;
+use InlineBibleVerses\Settings;
+use InlineBibleVerses\Vocabulary;
 
 /** The caller holds the same site lock used for uploads, settings and selection. */
 final class Removal {
@@ -168,14 +168,14 @@ final class Removal {
 				self::retire( $key, $inventory->states[ $key ], $tables[ $key ] );
 			}
 			Vocabulary::prune();
-			if ( $files !== $keep && ! update_option( 'wpbv_files_v1', $keep, false ) ) {
+			if ( $files !== $keep && ! update_option( 'ibverses_files_v1', $keep, false ) ) {
 				throw new PreflightFailure( 'removal_pending' );
 			}
 		} catch ( \Throwable $failure ) {
 			throw new PreflightFailure( 'removal_pending' );
 		} finally {
 			Vocabulary::rebuild();
-			do_action( 'wpbv_source_changed' );
+			do_action( 'ibverses_source_changed' );
 		}
 		return 'removed';
 	}

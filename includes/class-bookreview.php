@@ -2,15 +2,15 @@
 /**
  * Site-local decisions on book aliases. Never modify publication labels.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\References\BookNames;
-use WpBibleVerses\Storage\Registry;
+use InlineBibleVerses\References\BookNames;
+use InlineBibleVerses\Storage\Registry;
 
 /** Each action changes one name and is bound to the displayed library. */
 final class BookReview {
@@ -44,25 +44,25 @@ final class BookReview {
 
 	/** Tie the review to the settings and source revisions that produced it. */
 	private static function action(): string {
-		return 'wpbv_names_' . Settings::action( Settings::active() );
+		return 'ibverses_names_' . Settings::action( Settings::active() );
 	}
 
 	/** Handle only our own form on the settings screen. */
 	public static function submit(): void {
-		if ( ! isset( $_POST['wpbv_names'] ) || ! current_user_can( 'manage_options' ) ) {
+		if ( ! isset( $_POST['ibverses_names'] ) || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		self::$notice = 'invalid';
-		$token        = isset( $_POST['_wpbv_names'] ) && is_string( $_POST['_wpbv_names'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpbv_names'] ) ) : '';
-		if ( isset( $_POST['wpbv_action'] ) || isset( $_POST['wpbv_inspect'] ) || ! wp_verify_nonce( $token, self::action() ) ) {
+		$token        = isset( $_POST['_ibverses_names'] ) && is_string( $_POST['_ibverses_names'] ) ? sanitize_text_field( wp_unslash( $_POST['_ibverses_names'] ) ) : '';
+		if ( isset( $_POST['ibverses_action'] ) || isset( $_POST['ibverses_inspect'] ) || ! wp_verify_nonce( $token, self::action() ) ) {
 			return;
 		}
 		$post = wp_unslash( $_POST );
-		$mode = $post['wpbv_names'];
-		$lang = $post['ibv_lang'] ?? null;
-		$book = $post['ibv_book'] ?? null;
-		$name = $post['ibv_name'] ?? null;
-		if ( ! Vocabulary::tag( $lang ) || ( isset( $post['ibv_all'] ) && '1' !== $post['ibv_all'] ) ) {
+		$mode = $post['ibverses_names'];
+		$lang = $post['ibverses_lang'] ?? null;
+		$book = $post['ibverses_book'] ?? null;
+		$name = $post['ibverses_name'] ?? null;
+		if ( ! Vocabulary::tag( $lang ) || ( isset( $post['ibverses_all'] ) && '1' !== $post['ibverses_all'] ) ) {
 			return;
 		}
 		// Without JavaScript the filter can be submitted with an empty book list.
@@ -72,7 +72,7 @@ final class BookReview {
 		if ( ! is_string( $book ) || ! preg_match( '/^(?![0-9]{3}$)[A-Z0-9]{3}$/D', $book ) ) {
 			return;
 		}
-		self::$all      = isset( $post['ibv_all'] );
+		self::$all      = isset( $post['ibverses_all'] );
 		self::$view     = $lang;
 		self::$selected = $book;
 		if ( 'view' === $mode || 'filter' === $mode ) {
@@ -140,10 +140,10 @@ final class BookReview {
 	 * @param bool   $review Use the visible filter checkbox for the review form.
 	 */
 	private static function start( string $token, bool $review = false ): void {
-		echo '<form' . ( $review ? ' id="ibv-review-form"' : '' ) . ' method="post" action="' . esc_url( admin_url( 'options-general.php?page=inline-bible-verses#wpbv-names' ) ) . '">';
-		echo '<input type="hidden" name="_wpbv_names" value="' . esc_attr( $token ) . '">';
+		echo '<form' . ( $review ? ' id="ibverses-review-form"' : '' ) . ' method="post" action="' . esc_url( admin_url( 'options-general.php?page=inline-bible-verses#ibverses-names' ) ) . '">';
+		echo '<input type="hidden" name="_ibverses_names" value="' . esc_attr( $token ) . '">';
 		if ( ! $review ) {
-			echo '<input type="hidden" name="ibv_all" value="1"' . disabled( ! self::$all, true, false ) . '>';
+			echo '<input type="hidden" name="ibverses_all" value="1"' . disabled( ! self::$all, true, false ) . '>';
 		}
 	}
 
@@ -159,9 +159,9 @@ final class BookReview {
 	private static function button( string $token, string $lang, string $book, string $name, bool $undo ): void {
 		self::start( $token );
 		foreach ( compact( 'lang', 'book', 'name' ) as $key => $value ) {
-			echo '<input type="hidden" name="ibv_' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
+			echo '<input type="hidden" name="ibverses_' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
 		}
-		echo '<button type="submit" class="button button-small" name="wpbv_names" value="' . ( $undo ? 'undo' : 'disable' ) . '">' .
+		echo '<button type="submit" class="button button-small" name="ibverses_names" value="' . ( $undo ? 'undo' : 'disable' ) . '">' .
 			esc_html( $undo ? __( 'Undo', 'inline-bible-verses' ) : __( 'Disable', 'inline-bible-verses' ) ) .
 			'<span class="screen-reader-text"> ' . esc_html( $name . ' · ' . $book . ' · ' . $lang ) . '</span></button></form>';
 	}
@@ -227,32 +227,32 @@ final class BookReview {
 		$current = sprintf( __( 'Books in active translations %1$d · Names to review %2$d', 'inline-bible-verses' ), count( $active ), $issues );
 		/* translators: 1: all supported books, 2: conflicting names. */
 		$total = sprintf( __( 'Supported books %1$d · Names to review %2$d', 'inline-bible-verses' ), count( $titles ), count( $conflicts ) );
-		echo '<section id="wpbv-names" aria-labelledby="wpbv-names-title" data-titles="' . esc_attr( (string) wp_json_encode( $titles ) ) . '" data-active="' . esc_attr( (string) wp_json_encode( array_keys( $active ) ) ) . '">';
-		echo '<div class="ibv-name-heading"><h2 id="wpbv-names-title">' . esc_html__( 'Book names', 'inline-bible-verses' ) . '</h2>';
-		echo '<label><input type="checkbox" form="ibv-review-form" name="ibv_all" value="1" aria-controls="ibv-book-choices wpbv-book-ids"' . checked( self::$all, true, false ) . '> ' . esc_html__( 'Show all supported books', 'inline-bible-verses' ) . '</label>';
-		echo '<noscript><button class="button" form="ibv-review-form" name="wpbv_names" value="filter">' . esc_html__( 'Apply filter', 'inline-bible-verses' ) . '</button></noscript></div>';
-		echo '<p role="status" id="ibv-name-count" data-current="' . esc_attr( $current ) . '" data-total="' . esc_attr( $total ) . '">' . esc_html( self::$all ? $total : $current ) . '</p>';
+		echo '<section id="ibverses-names" aria-labelledby="ibverses-names-title" data-titles="' . esc_attr( (string) wp_json_encode( $titles ) ) . '" data-active="' . esc_attr( (string) wp_json_encode( array_keys( $active ) ) ) . '">';
+		echo '<div class="ibverses-name-heading"><h2 id="ibverses-names-title">' . esc_html__( 'Book names', 'inline-bible-verses' ) . '</h2>';
+		echo '<label><input type="checkbox" form="ibverses-review-form" name="ibverses_all" value="1" aria-controls="ibverses-book-choices ibverses-book-ids"' . checked( self::$all, true, false ) . '> ' . esc_html__( 'Show all supported books', 'inline-bible-verses' ) . '</label>';
+		echo '<noscript><button class="button" form="ibverses-review-form" name="ibverses_names" value="filter">' . esc_html__( 'Apply filter', 'inline-bible-verses' ) . '</button></noscript></div>';
+		echo '<p role="status" id="ibverses-name-count" data-current="' . esc_attr( $current ) . '" data-total="' . esc_attr( $total ) . '">' . esc_html( self::$all ? $total : $current ) . '</p>';
 		if ( '' !== self::$notice ) {
 			echo '<p role="status">' . esc_html( 'saved' === self::$notice ? __( 'Book names updated. Check the enabled languages in Reader settings.', 'inline-bible-verses' ) : __( 'No change. Reload and check the language, book and name. You can save up to 512 changes.', 'inline-bible-verses' ) ) . '</p>';
 		}
-		echo '<p class="ibv-no-books"' . ( $visible ? ' hidden' : '' ) . '>' . esc_html__( 'No active translations. Activate a translation or select Show all supported books to review names.', 'inline-bible-verses' ) . '</p>';
-		echo '<div class="ibv-book-controls"' . ( $visible ? '' : ' hidden' ) . '>';
+		echo '<p class="ibverses-no-books"' . ( $visible ? ' hidden' : '' ) . '>' . esc_html__( 'No active translations. Activate a translation or select Show all supported books to review names.', 'inline-bible-verses' ) . '</p>';
+		echo '<div class="ibverses-book-controls"' . ( $visible ? '' : ' hidden' ) . '>';
 		if ( $conflicts ) {
-			echo '<div class="ibv-name-warning" role="note" aria-labelledby="ibv-shared-names"' . ( self::$all || $issues ? '' : ' hidden' ) . '>';
-			echo '<h3 id="ibv-shared-names">' . esc_html__( 'Shared book names and abbreviations', 'inline-bible-verses' ) . '</h3><ul>';
+			echo '<div class="ibverses-name-warning" role="note" aria-labelledby="ibverses-shared-names"' . ( self::$all || $issues ? '' : ' hidden' ) . '>';
+			echo '<h3 id="ibverses-shared-names">' . esc_html__( 'Shared book names and abbreviations', 'inline-bible-verses' ) . '</h3><ul>';
 			foreach ( $conflicts as $books ) {
 				self::conflict( $books, $titles, $active );
 			}
 			echo '</ul><p>' . esc_html__( 'References using these names stay plain. Choose Disable below for each unwanted meaning. Previews resume when only one book matches.', 'inline-bible-verses' ) . '</p>';
 			if ( $partial ) {
-				echo '<p class="ibv-other-meanings"' . ( self::$all ? ' hidden' : '' ) . '>' . esc_html__( 'Select Show all supported books to compare meanings outside your active translations.', 'inline-bible-verses' ) . '</p>';
+				echo '<p class="ibverses-other-meanings"' . ( self::$all ? ' hidden' : '' ) . '>' . esc_html__( 'Select Show all supported books to compare meanings outside your active translations.', 'inline-bible-verses' ) . '</p>';
 			}
 			echo '</div>';
 		}
 		echo '<p>' . esc_html__( 'Each change applies to the chosen book and language across all editions. Exports keep the original names.', 'inline-bible-verses' ) . '</p>';
 		if ( $conflicts || $edits ) {
 			$show_rows = self::$all || $issues || array_intersect( array_keys( $active ), array_column( $edits, 'book' ) );
-			echo '<div class="wpbv-alias-grid"' . ( $show_rows ? '' : ' hidden' ) . '><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Name', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Language', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Book', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Source', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Action', 'inline-bible-verses' ) . '</th></tr></thead><tbody>';
+			echo '<div class="ibverses-alias-grid"' . ( $show_rows ? '' : ' hidden' ) . '><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Name', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Language', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Book', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Source', 'inline-bible-verses' ) . '</th><th>' . esc_html__( 'Action', 'inline-bible-verses' ) . '</th></tr></thead><tbody>';
 			$rows = array();
 			foreach ( $conflicts as $books ) {
 				foreach ( $books as $id => $meanings ) {
@@ -269,15 +269,15 @@ final class BookReview {
 		}
 		echo '<h3>' . esc_html__( 'Add a book name', 'inline-bible-verses' ) . '</h3>';
 		self::start( $token );
-		echo '<div class="wpbv-alias-fields"><label>' . esc_html__( 'Language tag', 'inline-bible-verses' ) . '<input required name="ibv_lang" list="wpbv-lang-tags" maxlength="12" value="' . esc_attr( $lang ) . '"></label><datalist id="wpbv-lang-tags">';
+		echo '<div class="ibverses-alias-fields"><label>' . esc_html__( 'Language tag', 'inline-bible-verses' ) . '<input required name="ibverses_lang" list="ibverses-lang-tags" maxlength="12" value="' . esc_attr( $lang ) . '"></label><datalist id="ibverses-lang-tags">';
 		foreach ( $languages as $tag => $title ) {
 			echo '<option value="' . esc_attr( $tag ) . '">' . esc_html( $title ) . '</option>';
 		}
-		echo '</datalist><label>' . esc_html__( 'Book identifier', 'inline-bible-verses' ) . '<input required name="ibv_book" list="wpbv-book-ids" maxlength="3" placeholder="JHN"></label><datalist id="wpbv-book-ids">';
+		echo '</datalist><label>' . esc_html__( 'Book identifier', 'inline-bible-verses' ) . '<input required name="ibverses_book" list="ibverses-book-ids" maxlength="3" placeholder="JHN"></label><datalist id="ibverses-book-ids">';
 		foreach ( $visible as $id => $title ) {
 			echo '<option value="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</option>';
 		}
-		echo '</datalist><label>' . esc_html__( 'Name or abbreviation', 'inline-bible-verses' ) . '<input required name="ibv_name" maxlength="80"></label><button class="button" name="wpbv_names" value="add">' . esc_html__( 'Add name', 'inline-bible-verses' ) . '</button></div></form>';
+		echo '</datalist><label>' . esc_html__( 'Name or abbreviation', 'inline-bible-verses' ) . '<input required name="ibverses_name" maxlength="80"></label><button class="button" name="ibverses_names" value="add">' . esc_html__( 'Add name', 'inline-bible-verses' ) . '</button></div></form>';
 		echo '<p>' . esc_html__( 'Use a lowercase tag such as de, an uppercase identifier such as JHN and a literal name such as Johannes. Enable the language under Reader settings. To restore a disabled name, choose Undo.', 'inline-bible-verses' ) . '</p>';
 		self::catalog( $token, $lang, $languages, $visible );
 		echo '</div></section>';
@@ -335,19 +335,19 @@ final class BookReview {
 		}
 		echo '<h3>' . esc_html__( 'Review a book', 'inline-bible-verses' ) . '</h3>';
 		self::start( $token, true );
-		echo '<div class="wpbv-alias-fields"><label>' . esc_html__( 'Language', 'inline-bible-verses' ) . '<select name="ibv_lang">';
+		echo '<div class="ibverses-alias-fields"><label>' . esc_html__( 'Language', 'inline-bible-verses' ) . '<select name="ibverses_lang">';
 		foreach ( $languages as $tag => $title ) {
 			echo '<option value="' . esc_attr( $tag ) . '"' . selected( $lang, $tag, false ) . '>' . esc_html( $title ) . '</option>';
 		}
-		echo '</select></label><label>' . esc_html__( 'Book', 'inline-bible-verses' ) . '<select id="ibv-book-choices" name="ibv_book"' . disabled( ! $visible, true, false ) . '>';
+		echo '</select></label><label>' . esc_html__( 'Book', 'inline-bible-verses' ) . '<select id="ibverses-book-choices" name="ibverses_book"' . disabled( ! $visible, true, false ) . '>';
 		foreach ( $visible as $id => $title ) {
 			echo '<option value="' . esc_attr( $id ) . '"' . selected( $book, $id, false ) . '>' . esc_html( $title . ' · ' . $id ) . '</option>';
 		}
-		echo '</select></label><button class="button" name="wpbv_names" value="view">' . esc_html__( 'Show names', 'inline-bible-verses' ) . '</button></div></form>';
+		echo '</select></label><button class="button" name="ibverses_names" value="view">' . esc_html__( 'Show names', 'inline-bible-verses' ) . '</button></div></form>';
 		if ( '' === $book ) {
 			return;
 		}
-		echo '<div class="ibv-reviewed" data-book="' . esc_attr( $book ) . '" data-language="' . esc_attr( $lang ) . '">';
+		echo '<div class="ibverses-reviewed" data-book="' . esc_attr( $book ) . '" data-language="' . esc_attr( $lang ) . '">';
 		$entries = Vocabulary::entries( $lang );
 		$hidden  = array();
 		foreach ( Vocabulary::edits() as $edit ) {
@@ -357,7 +357,7 @@ final class BookReview {
 		}
 		foreach ( $entries[ $book ] ?? array() as $word => $origin ) {
 			if ( ! isset( $hidden[ BookNames::key( $word ) ] ) ) {
-				echo '<div class="wpbv-alias-line"><bdi>' . esc_html( $word ) . '</bdi><span>' . esc_html( self::origins( $origin ) ) . '</span>';
+				echo '<div class="ibverses-alias-line"><bdi>' . esc_html( $word ) . '</bdi><span>' . esc_html( self::origins( $origin ) ) . '</span>';
 				self::button( $token, $lang, $book, $word, false );
 				echo '</div>';
 			}

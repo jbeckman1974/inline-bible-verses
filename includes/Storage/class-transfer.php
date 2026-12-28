@@ -4,14 +4,14 @@
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
-use WpBibleVerses\Vocabulary;
+use InlineBibleVerses\Vocabulary;
 
 /** Keep one recoverable upload per site and never expose a public text endpoint. */
 final class Transfer {
@@ -179,7 +179,7 @@ final class Transfer {
 		);
 		// Notify readers only after releasing both locks.
 		if ( 'refreshed' === ( $result['result'] ?? null ) || 'repaired' === ( $result['result'] ?? null ) ) {
-			do_action( 'wpbv_source_changed' );
+			do_action( 'ibverses_source_changed' );
 		}
 		return $result;
 	}
@@ -244,7 +244,7 @@ final class Transfer {
 	 * @param array<string,mixed> $job Pending job at the time the form was opened.
 	 */
 	public static function discard_action( array $job ): string {
-		return 'wpbv_discard_' . get_current_blog_id() . '_' . $job['token'] . '_' . $job['offset'];
+		return 'ibverses_discard_' . get_current_blog_id() . '_' . $job['token'] . '_' . $job['offset'];
 	}
 
 	/**
@@ -271,7 +271,7 @@ final class Transfer {
 		}
 		unset( $files[ $key ] );
 		Catalog::with_uploads( $files );
-		if ( ! update_option( 'wpbv_files_v1', $files, false ) ) {
+		if ( ! update_option( 'ibverses_files_v1', $files, false ) ) {
 			throw new PreflightFailure( 'storage_failed' );
 		}
 	}
@@ -366,7 +366,7 @@ final class Transfer {
 		foreach ( Catalog::with_uploads( $files ) as $id => $candidate ) {
 			if ( $candidate['sha256'] === $record['sha256'] && Catalog::key( $candidate ) === Catalog::key( $record ) &&
 				$candidate['revision'] === $record['revision'] ) {
-				if ( ! update_option( 'wpbv_files_v1', $files, false ) ) {
+				if ( ! update_option( 'ibverses_files_v1', $files, false ) ) {
 					throw new PreflightFailure( 'storage_failed' );
 				}
 				return $id;

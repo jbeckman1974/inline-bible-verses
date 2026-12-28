@@ -2,12 +2,12 @@
 /**
  * Read overlapping rows using the selected, verified source.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Read bounded ranges from an owned revision. */
 final class PassageReader {
@@ -32,7 +32,7 @@ final class PassageReader {
 		$copy          = $state['copies'][ $id ];
 		$reader        = new self();
 		$reader->table = Registry::passage_table( $copy['slot'] );
-		if ( Registry::marker( $reader->table ) !== 'wpbv-v1-' . $copy['owner'] ) {
+		if ( Registry::marker( $reader->table ) !== 'ibverses-v1-' . $copy['owner'] ) {
 			throw new PreflightFailure( 'unavailable' );
 		}
 		return $reader;

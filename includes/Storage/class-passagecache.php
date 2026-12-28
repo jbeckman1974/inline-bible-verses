@@ -2,18 +2,18 @@
 /**
  * Bounded request reuse. A site can also opt in to persistent object caching.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
-use WpBibleVerses\CachePolicy;
+use InlineBibleVerses\CachePolicy;
 
 /** Reuse verified readings within a request or in an optional provider. */
 final class PassageCache {
-	private const GROUP = 'wpbv_passages_v1';
+	private const GROUP = 'ibverses_passages_v1';
 	private const TTL   = 300;
 	/**
 	 * Request-local encoded readings.

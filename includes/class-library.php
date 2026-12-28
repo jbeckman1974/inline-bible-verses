@@ -2,20 +2,20 @@
 /**
  * Versioned internal passage service. Consumers check visibility and escape output.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\Storage\Catalog;
-use WpBibleVerses\Storage\EditionContent;
-use WpBibleVerses\Storage\EditionSource;
-use WpBibleVerses\Storage\PassageCache;
-use WpBibleVerses\Storage\PassageReader;
-use WpBibleVerses\Storage\PreflightFailure;
-use WpBibleVerses\Storage\Registry;
+use InlineBibleVerses\Storage\Catalog;
+use InlineBibleVerses\Storage\EditionContent;
+use InlineBibleVerses\Storage\EditionSource;
+use InlineBibleVerses\Storage\PassageCache;
+use InlineBibleVerses\Storage\PassageReader;
+use InlineBibleVerses\Storage\PreflightFailure;
+use InlineBibleVerses\Storage\Registry;
 
 /** Read one article against a consistent edition snapshot. */
 final class Library {

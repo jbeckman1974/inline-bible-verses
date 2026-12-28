@@ -4,12 +4,12 @@
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Build a display-safe snapshot. Never return raw records, tokens, labels or SQL errors. */
 final class InspectionReport {
@@ -272,7 +272,7 @@ final class InspectionReport {
 			} elseif ( '' === $marker ) {
 				$row['ownership'] = 'blank';
 			} elseif ( $duplicate || ! is_string( $owner ) || ! preg_match( '/^[a-f0-9]{32}$/D', $owner ) ||
-				! hash_equals( 'wpbv-v1-' . $owner, $marker ) || 'preserve' === $action ) {
+				! hash_equals( 'ibverses-v1-' . $owner, $marker ) || 'preserve' === $action ) {
 				$row['ownership'] = 'conflict';
 			} else {
 				$row['ownership'] = 'matches';

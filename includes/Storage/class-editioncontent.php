@@ -2,12 +2,12 @@
 /**
  * Validation of site-local edition records.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Validate public labels and the optional marked reading. */
 final class EditionContent {

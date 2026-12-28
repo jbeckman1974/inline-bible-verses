@@ -2,14 +2,14 @@
 /**
  * A snapshot of the current site's managed revisions for an administrator.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
-use WpBibleVerses\Settings;
+use InlineBibleVerses\Settings;
 
 /** Resolve every action through the catalog. Form fields never name a table or a file. */
 final class Inventory {
@@ -129,7 +129,7 @@ final class Inventory {
 	 * @param string $stamp     Snapshot identifier.
 	 */
 	public static function action( string $operation, string $target, string $stamp ): string {
-		return 'wpbv_manage_' . $operation . '_' . $target . '_' . $stamp;
+		return 'ibverses_manage_' . $operation . '_' . $target . '_' . $stamp;
 	}
 
 	/**

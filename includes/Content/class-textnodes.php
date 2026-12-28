@@ -2,14 +2,14 @@
 /**
  * Select complete citations in ordinary WordPress prose without serializing the DOM.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Content;
+namespace InlineBibleVerses\Content;
 
-use WpBibleVerses\References\Parser;
+use InlineBibleVerses\References\Parser;
 
 /** Keep inline neighbors as context, but never edit a match that straddles markup. */
 final class TextNodes {
@@ -50,7 +50,7 @@ final class TextNodes {
 		}
 		// The HTML API accepts only text. Insert unpredictable single-use tokens,
 		// then exchange them for our escaped markup after the HTML pass is complete.
-		$prefix = 'wpbv' . bin2hex( random_bytes( 16 ) ) . '_';
+		$prefix = 'ibverses' . bin2hex( random_bytes( 16 ) ) . '_';
 		$tokens = array();
 		$index  = 0;
 		$extra  = 0;
@@ -163,7 +163,7 @@ final class TextNodes {
 				} elseif ( $figures && 'BLOCKQUOTE' === $tag ) {
 					$figures[ array_key_last( $figures ) ]['quote'] = true;
 				}
-				if ( ! $blocked && ! $p->is_tag_closer() && ( $p->has_class( 'wpbv-no-preview' ) || $p->has_class( 'wpbv-ref' )
+				if ( ! $blocked && ! $p->is_tag_closer() && ( $p->has_class( 'ibverses-no-preview' ) || $p->has_class( 'ibverses-ref' )
 					|| ( 'FIGURE' === $tag && ( $p->has_class( 'wp-block-pullquote' ) || $p->has_class( 'wp-block-quote' ) ) )
 					|| null !== $p->get_attribute( 'onclick' ) || ( $figures && ( null !== $p->get_attribute( 'tabindex' )
 						|| $p->get_attribute_names_with_prefix( 'on' ) || $p->get_attribute_names_with_prefix( 'data-wp-on--' ) ) )

@@ -11,9 +11,9 @@
 
 	// Use only opaque computed sRGB pairs. Never copy site markup or arbitrary CSS.
 	function inheritPalette( cite, card ) {
-		card.style.removeProperty( '--wpbv-text' );
-		card.style.removeProperty( '--wpbv-surface' );
-		if ( getComputedStyle( card ).getPropertyValue( '--wpbv-surface' ) ) {
+		card.style.removeProperty( '--ibverses-text' );
+		card.style.removeProperty( '--ibverses-surface' );
+		if ( getComputedStyle( card ).getPropertyValue( '--ibverses-surface' ) ) {
 			return;
 		}
 		const luminance = ( color ) => {
@@ -38,8 +38,8 @@
 		const a = luminance( text );
 		const b = luminance( surface );
 		if ( ( Math.max( a, b ) + 0.05 ) / ( Math.min( a, b ) + 0.05 ) >= 4.5 ) {
-			card.style.setProperty( '--wpbv-text', text );
-			card.style.setProperty( '--wpbv-surface', surface );
+			card.style.setProperty( '--ibverses-text', text );
+			card.style.setProperty( '--ibverses-surface', surface );
 		}
 	}
 
@@ -88,8 +88,8 @@
 	}
 
 	function expansion( card, reading, onChange ) {
-		const expand = card.querySelector( '.wpbv-expand' );
-		const more = reading.querySelector( '.wpbv-more' );
+		const expand = card.querySelector( '.ibverses-expand' );
+		const more = reading.querySelector( '.ibverses-more' );
 		if ( expand && more && expand.children.length === 2 ) {
 			const setExpanded = ( open ) => {
 				more.hidden = ! open;
@@ -109,11 +109,11 @@
 	}
 
 	function enhance( ref ) {
-		const cite = ref.querySelector( '.wpbv-cite' );
-		const card = ref.querySelector( '.wpbv-passage' );
-		const close = card?.querySelector( '.wpbv-close' );
-		const reading = card?.querySelector( '.wpbv-reading' );
-		if ( reading && card.classList.contains( 'wpbv-sample' ) ) {
+		const cite = ref.querySelector( '.ibverses-cite' );
+		const card = ref.querySelector( '.ibverses-passage' );
+		const close = card?.querySelector( '.ibverses-close' );
+		const reading = card?.querySelector( '.ibverses-reading' );
+		if ( reading && card.classList.contains( 'ibverses-sample' ) ) {
 			expansion( card, reading, () => {} );
 			return;
 		}
@@ -128,7 +128,7 @@
 			clearTimeout( timer );
 			if ( active !== view ) {
 				inheritPalette( cite, card );
-				card.classList.add( 'wpbv-positioned' );
+				card.classList.add( 'ibverses-positioned' );
 				card.showPopover( { source: cite } );
 				active = view;
 				cite.setAttribute( 'aria-expanded', 'true' );
@@ -223,7 +223,7 @@
 		view.dismiss = dismiss;
 	}
 
-	document.querySelectorAll( '.wpbv-ref' ).forEach( enhance );
+	document.querySelectorAll( '.ibverses-ref' ).forEach( enhance );
 	document.addEventListener( 'keydown', ( event ) => {
 		if ( active && event.key === 'Escape' && ! event.defaultPrevented ) {
 			event.preventDefault();

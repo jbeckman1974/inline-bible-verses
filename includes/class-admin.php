@@ -4,17 +4,17 @@
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\Storage\Catalog;
-use WpBibleVerses\Storage\PreflightFailure;
-use WpBibleVerses\Storage\Registry;
-use WpBibleVerses\Storage\Switcher;
+use InlineBibleVerses\Storage\Catalog;
+use InlineBibleVerses\Storage\PreflightFailure;
+use InlineBibleVerses\Storage\Registry;
+use InlineBibleVerses\Storage\Switcher;
 
 /** Register the library page and authorize revision changes. */
 final class Admin {
@@ -59,14 +59,14 @@ final class Admin {
 	public static function help(): void {
 		get_current_screen()?->add_help_tab(
 			array(
-				'id'      => 'wpbv-storage',
+				'id'      => 'ibverses-storage',
 				'title'   => __( 'Storage inspection', 'inline-bible-verses' ),
 				'content' => '<p>' . esc_html__( 'Inspect storage to check the current site for missing, incomplete or unregistered translation tables. The report leaves your translations and reader settings unchanged. Follow the suggested action for each issue. Keep your backup and original files. A table name alone cannot confirm ownership.', 'inline-bible-verses' ) . '</p>',
 			)
 		);
 		get_current_screen()?->add_help_tab(
 			array(
-				'id'      => 'wpbv-library',
+				'id'      => 'ibverses-library',
 				'title'   => __( 'Library', 'inline-bible-verses' ),
 				'content' => '<p>' . esc_html__( 'Get more translations opens the public download guide on GitHub. Download one edition, then choose Import translation. The site keeps the importing account ID until the import finishes or is discarded.', 'inline-bible-verses' ) .
 					'</p><p>' . esc_html__( 'Use HTTPS with JavaScript, Web Crypto and access to the WordPress REST API. Site settings access is required to manage translations. Import also requires upload permission. Downloads require export permission. Select one ZIP of USFM or USJ books or select the loose books together. The limits are 256 UTF-8 books, 8 MiB per book, 64 MiB total after opening and 68 MiB per ZIP. Use one edition in one format. Chapters and verses may start late or skip numbers. For a selection from a larger export, choose a separate partial edition and enter a different edition ID. Stored and Deflate ZIPs open in your browser. Extract multi-edition backups first. For annotated USFM, review the reading copy choices and any exclusions before staging. Verify their order and final verse numbers. Supply missing details for outside files. You are responsible for permission to use translations you add.', 'inline-bible-verses' ) .
@@ -76,7 +76,7 @@ final class Admin {
 		);
 		get_current_screen()?->add_help_tab(
 			array(
-				'id'      => 'wpbv-transfers',
+				'id'      => 'ibverses-transfers',
 				'title'   => __( 'Backups and removal', 'inline-bible-verses' ),
 				'content' => '<p>' . esc_html__( 'Choose Export USFM or Export USJ for a revision. Prepare for uninstall offers a ZIP of all retained revisions, including staged and previous copies. Keep it private. Import an individual edition ZIP directly. For a multi-edition backup, extract it and select all books from one edition folder at a time. Back up site settings separately.', 'inline-bible-verses' ) .
 					'</p><p>' . esc_html__( 'Select a translation, choose Delete and then Confirm. This removes all its revisions and its registry record, and clears its citation code and default selection. Press Escape to cancel. To delete a whole language, clear the search, filter by that language and choose Delete language. Finish or discard a paused import first. Deactivation preserves imports and settings. WordPress Delete removes verified copies and settings. If ownership cannot be verified, resolve the warning before retrying.', 'inline-bible-verses' ) . '</p>',
@@ -84,7 +84,7 @@ final class Admin {
 		);
 		get_current_screen()?->add_help_tab(
 			array(
-				'id'      => 'wpbv-references',
+				'id'      => 'ibverses-references',
 				'title'   => __( 'References', 'inline-bible-verses' ),
 				'content' => '<p>' . esc_html__( 'Type a reference such as Luke 3:16 or John 4:3–5:10 (KJV). Choose a default and assign each translation code under Reader settings. Missing, ambiguous or invalid references stay plain. Display labels can preserve the original or use full, abbreviated or short book names. On WordPress 6.7 or later, try an individual published post. To include Pages, enable Show scripture previews on Pages in Reading and save. Hover or focus for a preview, then click, tap or press Enter to read. Use Read full passage for a longer selection. At high zoom, press Enter to give the passage more room. Tab to the text to scroll, then Tab again to continue. Press Escape or choose Close to return. Use Scripture check in the editor to keep a single occurrence as plain text or restore its preview. Automatic detection never resaves posts. Deactivate the plugin to show the saved references and any translation codes as ordinary text. Refresh page caches and check as a signed-out visitor. Settings, imported copies and individual exclusions are retained. The reader follows the site theme by default. Under Appearance choose a light or dark palette, adjust colors and size, or remove the appearance override to restore the theme.', 'inline-bible-verses' ) .
 					'</p><p>' . esc_html__( 'Psalms Chapter 19:1 also works. You can put a colon after a reference to introduce a quotation. Simple notes such as [the people] can share the paragraph. Keep shortcodes in separate paragraphs. Readers can also open previews in plain image captions.', 'inline-bible-verses' ) . '</p>',
@@ -101,7 +101,7 @@ final class Admin {
 	 * @param array<string,mixed> $saved Reader settings.
 	 */
 	public static function action( string $op, string $id, int $generation, array $saved ): string {
-		$action = 'wpbv_' . $op . '_' . $id . '_' . $generation;
+		$action = 'ibverses_' . $op . '_' . $id . '_' . $generation;
 		if ( in_array( $op, array( 'activate', 'default', 'deactivate' ), true ) ) {
 			$action .= '_' . hash( 'sha256', (string) wp_json_encode( array( $saved['default'], $saved['bindings'] ) ) );
 		}
@@ -268,10 +268,10 @@ final class Admin {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'wpbv_result' => $result,
-					'wpbv_notice' => wp_create_nonce( 'wpbv_result_' . $result ),
+					'ibverses_result' => $result,
+					'ibverses_notice' => wp_create_nonce( 'ibverses_result_' . $result ),
 				),
-				admin_url( 'options-general.php?page=inline-bible-verses' . ( preg_match( '/^[a-f0-9]{64}$/D', $focus ) ? '#wpbv-edition-' . $focus : '#wpbv-library' ) )
+				admin_url( 'options-general.php?page=inline-bible-verses' . ( preg_match( '/^[a-f0-9]{64}$/D', $focus ) ? '#ibverses-edition-' . $focus : '#ibverses-library' ) )
 			)
 		);
 		exit;
@@ -287,15 +287,15 @@ final class Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		echo '<div class="wrap"><div class="ibv-library" id="wpbv-library">';
-		echo '<div class="ibv-mast"><div><div class="ibv-kicker"><span class="dashicons dashicons-book-alt" aria-hidden="true"></span> ' . esc_html__( 'Inline Bible Verses', 'inline-bible-verses' ) . '</div>';
+		echo '<div class="wrap"><div class="ibverses-library" id="ibverses-library">';
+		echo '<div class="ibverses-mast"><div><div class="ibverses-kicker"><span class="dashicons dashicons-book-alt" aria-hidden="true"></span> ' . esc_html__( 'Inline Bible Verses', 'inline-bible-verses' ) . '</div>';
 		echo '<h1>' . esc_html__( 'Translation library', 'inline-bible-verses' ) . '</h1></div>';
 		EditionBrowser::import_button();
 		echo '</div>';
-		if ( isset( $_GET['wpbv_result'], $_GET['wpbv_notice'] ) && is_string( $_GET['wpbv_result'] ) && is_string( $_GET['wpbv_notice'] ) ) {
-			$result = sanitize_key( wp_unslash( $_GET['wpbv_result'] ) );
-			if ( wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['wpbv_notice'] ) ), 'wpbv_result_' . $result ) ) {
-				echo '<p role="status" class="ibv-notice">' . esc_html( self::message( $result ) ) . '</p>';
+		if ( isset( $_GET['ibverses_result'], $_GET['ibverses_notice'] ) && is_string( $_GET['ibverses_result'] ) && is_string( $_GET['ibverses_notice'] ) ) {
+			$result = sanitize_key( wp_unslash( $_GET['ibverses_result'] ) );
+			if ( wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['ibverses_notice'] ) ), 'ibverses_result_' . $result ) ) {
+				echo '<p role="status" class="ibverses-notice">' . esc_html( self::message( $result ) ) . '</p>';
 			}
 		}
 		$panel    = null;
@@ -320,7 +320,7 @@ final class Admin {
 			BookReview::render( $books );
 		}
 		Inspection::render();
-		echo '</div><div id="wpbv-translations"><h2>' . esc_html__( 'Reader settings', 'inline-bible-verses' ) . '</h2>';
+		echo '</div><div id="ibverses-translations"><h2>' . esc_html__( 'Reader settings', 'inline-bible-verses' ) . '</h2>';
 		Preferences::render();
 		echo '</div>';
 		if ( $panel ) {

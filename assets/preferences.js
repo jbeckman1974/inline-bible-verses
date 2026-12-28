@@ -2,22 +2,22 @@
 ( () => {
 	'use strict';
 
-	const form = document.querySelector( '.wpbv-settings' );
-	const demo = form?.querySelector( '.wpbv-demo' );
+	const form = document.querySelector( '.ibverses-settings' );
+	const demo = form?.querySelector( '.ibverses-demo' );
 	if ( ! demo ) {
 		return;
 	}
 	const examples = JSON.parse( demo.dataset.examples );
-	const language = form.elements.namedItem( 'wpbv[language]' );
-	const separator = form.elements.namedItem( 'wpbv[separator]' );
-	const edition = form.elements.namedItem( 'wpbv[default]' );
-	const comma = form.querySelector( 'input[type=checkbox][name="wpbv[comma]"]' );
-	const extra = [ ...form.querySelectorAll( 'input[name="wpbv[languages][]"]' ) ];
-	const short = demo.querySelector( '#wpbv-short' );
-	const explicit = demo.querySelector( '#wpbv-explicit' );
-	const citation = demo.querySelector( '#wpbv-citation' );
+	const language = form.elements.namedItem( 'ibverses[language]' );
+	const separator = form.elements.namedItem( 'ibverses[separator]' );
+	const edition = form.elements.namedItem( 'ibverses[default]' );
+	const comma = form.querySelector( 'input[type=checkbox][name="ibverses[comma]"]' );
+	const extra = [ ...form.querySelectorAll( 'input[name="ibverses[languages][]"]' ) ];
+	const short = demo.querySelector( '#ibverses-short' );
+	const explicit = demo.querySelector( '#ibverses-explicit' );
+	const citation = demo.querySelector( '#ibverses-citation' );
 	const set = ( key, text ) => {
-		demo.querySelector( '#wpbv-demo-' + key ).textContent = text;
+		demo.querySelector( '#ibverses-demo-' + key ).textContent = text;
 	};
 
 	function update() {
@@ -35,14 +35,14 @@
 		const label = names[ short.checked && ! short.disabled ? 1 : 0 ]?.name;
 		const sep = separator.value;
 		const request = explicit?.checked;
-		const input = form.querySelector( '[name="wpbv_example"]' );
+		const input = form.querySelector( '[name="ibverses_example"]' );
 		if ( label ) {
 			input.placeholder = label + '3' + sep + '16';
 		}
 		let selected = edition.selectedOptions[ 0 ];
 		if ( request ) {
-			const assignments = [ ...form.querySelectorAll( '.wpbv-code input' ) ].filter( ( field ) => field.value.toUpperCase() === 'KJV' );
-			selected = assignments.length === 1 ? [ ...edition.options ].find( ( option ) => assignments[ 0 ].name === 'wpbv[codes][' + option.value + ']' && option.dataset.code === 'KJV' ) : null;
+			const assignments = [ ...form.querySelectorAll( '.ibverses-code input' ) ].filter( ( field ) => field.value.toUpperCase() === 'KJV' );
+			selected = assignments.length === 1 ? [ ...edition.options ].find( ( option ) => assignments[ 0 ].name === 'ibverses[codes][' + option.value + ']' && option.dataset.code === 'KJV' ) : null;
 		}
 		citation.lang = lang;
 		citation.textContent = label ? label + '3' + sep + '16' + ( request ? ' (KJV)' : '' ) : demo.dataset.plain;
@@ -63,18 +63,18 @@
 ( () => {
 	'use strict';
 
-	const root = document.getElementById( 'wpbv-names' );
+	const root = document.getElementById( 'ibverses-names' );
 	if ( ! root ) {
 		return;
 	}
-	const toggle = root.querySelector( 'input[type=checkbox][name=ibv_all]' );
-	const review = root.querySelector( '#ibv-review-form' );
-	const language = review.querySelector( 'select[name=ibv_lang]' );
-	const picker = review.querySelector( '#ibv-book-choices' );
-	const suggestions = root.querySelector( '#wpbv-book-ids' );
-	const details = root.querySelector( '.ibv-reviewed' );
-	const status = root.querySelector( '#ibv-name-count' );
-	const grid = root.querySelector( '.wpbv-alias-grid' );
+	const toggle = root.querySelector( 'input[type=checkbox][name=ibverses_all]' );
+	const review = root.querySelector( '#ibverses-review-form' );
+	const language = review.querySelector( 'select[name=ibverses_lang]' );
+	const picker = review.querySelector( '#ibverses-book-choices' );
+	const suggestions = root.querySelector( '#ibverses-book-ids' );
+	const details = root.querySelector( '.ibverses-reviewed' );
+	const status = root.querySelector( '#ibverses-name-count' );
+	const grid = root.querySelector( '.ibverses-alias-grid' );
 	const titles = Object.entries( JSON.parse( root.dataset.titles ) );
 	const active = new Set( JSON.parse( root.dataset.active ) );
 
@@ -106,19 +106,19 @@
 			const fallback = all || active.has( 'JHN' ) ? 'JHN' : books[ 0 ][ 0 ];
 			picker.value = books.some( ( [ id ] ) => id === before ) ? before : fallback;
 		}
-		root.querySelector( '.ibv-book-controls' ).hidden = ! books.length;
-		root.querySelector( '.ibv-no-books' ).hidden = !! books.length;
-		for ( const field of root.querySelectorAll( 'input[type=hidden][name=ibv_all]' ) ) {
+		root.querySelector( '.ibverses-book-controls' ).hidden = ! books.length;
+		root.querySelector( '.ibverses-no-books' ).hidden = !! books.length;
+		for ( const field of root.querySelectorAll( 'input[type=hidden][name=ibverses_all]' ) ) {
 			field.disabled = ! all;
 		}
-		const hint = root.querySelector( '.ibv-other-meanings' );
+		const hint = root.querySelector( '.ibverses-other-meanings' );
 		if ( hint ) {
 			hint.hidden = all;
 		}
 		for ( const item of root.querySelectorAll( '[data-other-book]' ) ) {
 			item.hidden = ! all;
 		}
-		const warning = root.querySelector( '.ibv-name-warning' );
+		const warning = root.querySelector( '.ibverses-name-warning' );
 		if ( warning ) {
 			warning.hidden = ! warning.querySelector( 'li:not([hidden])' );
 		}

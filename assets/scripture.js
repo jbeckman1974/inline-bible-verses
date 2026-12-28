@@ -516,7 +516,7 @@
 
 	const api = Object.freeze( { parse, serialize, gapCount } );
 	if ( typeof window !== 'undefined' ) {
-		window.IBVScripture = api;
+		window.ibVersesScripture = api;
 	}
 	if ( typeof module !== 'undefined' && module.exports ) {
 		module.exports = api;

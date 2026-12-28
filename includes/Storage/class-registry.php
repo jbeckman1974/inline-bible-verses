@@ -2,12 +2,12 @@
 /**
  * Site-local, versioned registry. Only a single row changes during cutover.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Coordinates administrative writes with a site-specific database lock and epoch. */
 final class Registry {
@@ -52,7 +52,7 @@ final class Registry {
 		}
 		$this->table   = self::name( 'registry' );
 		$this->edition = $edition;
-		$this->lock    = 'wpbv_' . substr( hash( 'sha256', DB_NAME . '/' . $wpdb->prefix . '/' . $edition ), 0, 48 );
+		$this->lock    = 'ibverses_' . substr( hash( 'sha256', DB_NAME . '/' . $wpdb->prefix . '/' . $edition ), 0, 48 );
 	}
 
 	/**
@@ -94,10 +94,10 @@ final class Registry {
 		self::passage_table( 1000000000 );
 		$marker = self::marker( $table );
 		if ( null === $marker ) {
-			if ( self::suspected_slots() || get_option( 'wpbv_files_v1', array() ) ) {
+			if ( self::suspected_slots() || get_option( 'ibverses_files_v1', array() ) ) {
 				throw new PreflightFailure( 'owner_mismatch' );
 			}
-		} elseif ( 'wpbv-registry-v1' !== $marker ) {
+		} elseif ( 'ibverses-registry-v1' !== $marker ) {
 			throw new PreflightFailure( 'owner_mismatch' );
 		}
 
@@ -108,7 +108,7 @@ final class Registry {
 				epoch bigint(20) unsigned NOT NULL,
 				state longtext NOT NULL,
 				PRIMARY KEY  (edition)
-			) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin COMMENT='wpbv-registry-v1'",
+			) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin COMMENT='ibverses-registry-v1'",
 			$table
 		);
 		if ( null === $marker && ! maybe_create_table( $table, $schema ) ) {
@@ -117,7 +117,7 @@ final class Registry {
 		// WordPress 6.7 reports a spurious change for a quoted table name. Only the
 		// comparison uses the bare, strictly validated name. Never auto-alter a restore.
 		$comparison = str_replace( "`{$table}`", $table, $schema );
-		if ( 'wpbv-registry-v1' !== self::marker( $table ) || dbDelta( $comparison, false ) ) {
+		if ( 'ibverses-registry-v1' !== self::marker( $table ) || dbDelta( $comparison, false ) ) {
 			throw new PreflightFailure( 'storage_failed' );
 		}
 	}
@@ -125,7 +125,7 @@ final class Registry {
 	/** Check the registry itself before offering an import. */
 	public static function ready(): bool {
 		self::passage_table( 1000000000 );
-		return 'wpbv-registry-v1' === self::marker( self::name( 'registry' ) );
+		return 'ibverses-registry-v1' === self::marker( self::name( 'registry' ) );
 	}
 
 	/**
@@ -181,7 +181,7 @@ final class Registry {
 			if ( ! preg_match( '/^(?:1[0-9]{9}|2000000000)$/D', $suffix ) ) {
 				continue;
 			}
-			if ( '' === $comment || str_starts_with( $comment, 'wpbv-v1-' ) ) {
+			if ( '' === $comment || str_starts_with( $comment, 'ibverses-v1-' ) ) {
 				$slots[ (int) $suffix ] = true;
 			}
 		}
@@ -269,7 +269,7 @@ final class Registry {
 			throw new PreflightFailure( 'busy' );
 		}
 		try {
-			if ( 'wpbv-registry-v1' !== self::marker( $this->table ) ) {
+			if ( 'ibverses-registry-v1' !== self::marker( $this->table ) ) {
 				throw new PreflightFailure( 'storage_failed' );
 			}
 			return $work( $this->read() );

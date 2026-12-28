@@ -2,21 +2,21 @@
 /**
  * Site preferences for the reader and editor.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses;
+namespace InlineBibleVerses;
 
-use WpBibleVerses\Content\Appearance;
-use WpBibleVerses\Storage\Catalog;
-use WpBibleVerses\Storage\Registry;
+use InlineBibleVerses\Content\Appearance;
+use InlineBibleVerses\Storage\Catalog;
+use InlineBibleVerses\Storage\Registry;
 
 /** Only the site settings form can authorize a complete replacement. */
 final class Settings {
-	public const OPTION    = 'wpbv_settings';
-	private const PAGES    = 'wpbv_pages';
+	public const OPTION    = 'ibverses_settings';
+	private const PAGES    = 'ibverses_pages';
 	private const DEFAULTS = array(
 		'default'    => '',
 		'bindings'   => array(),
@@ -45,7 +45,7 @@ final class Settings {
 	/** Register on admin_init. Do not expose a second write path via options.php or REST. */
 	public static function register(): void {
 		register_setting(
-			'wpbv_preferences',
+			'ibverses_preferences',
 			self::OPTION,
 			array(
 				'type'              => 'array',
@@ -179,7 +179,7 @@ final class Settings {
 	 * @param array<string,array<string,mixed>> $active Current sources.
 	 */
 	public static function action( array $active ): string {
-		return 'wpbv_settings_' . hash( 'sha256', (string) wp_json_encode( array( get_current_blog_id(), self::read(), self::pages_enabled(), Vocabulary::edits(), $active ) ) );
+		return 'ibverses_settings_' . hash( 'sha256', (string) wp_json_encode( array( get_current_blog_id(), self::read(), self::pages_enabled(), Vocabulary::edits(), $active ) ) );
 	}
 
 	/**
@@ -277,20 +277,20 @@ final class Settings {
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 		$post   = $post ?? wp_unslash( $_POST );
 		// The inspection form shares this screen but has its own action and nonce.
-		if ( isset( $post['wpbv_inspect'] ) || isset( $post['wpbv_names'] ) ) {
+		if ( isset( $post['ibverses_inspect'] ) || isset( $post['ibverses_names'] ) ) {
 			return array( 'status' => '' );
 		}
 		if ( ! current_user_can( 'manage_options' ) || 'POST' !== $method
-			|| ! is_string( $post['_wpbv_token'] ?? null ) || ! is_array( $post['wpbv'] ?? null )
-			|| ! in_array( $post['wpbv_action'] ?? null, array( 'preview', 'reset', 'save' ), true ) ) {
+			|| ! is_string( $post['_ibverses_token'] ?? null ) || ! is_array( $post['ibverses'] ?? null )
+			|| ! in_array( $post['ibverses_action'] ?? null, array( 'preview', 'reset', 'save' ), true ) ) {
 			return array( 'status' => 'denied' );
 		}
 		$active = self::active();
 		$action = self::action( $active );
-		if ( ! wp_verify_nonce( $post['_wpbv_token'], $action ) ) {
+		if ( ! wp_verify_nonce( $post['_ibverses_token'], $action ) ) {
 			return array( 'status' => 'denied' );
 		}
-		if ( 'save' !== $post['wpbv_action'] ) {
+		if ( 'save' !== $post['ibverses_action'] ) {
 			return self::process( $post, $active );
 		}
 		// A binding must not appear between deletion preflight and retirement.
@@ -334,11 +334,11 @@ final class Settings {
 	 * @return array{status:string,options?:array<string,mixed>,reference?:string,pages?:bool}
 	 */
 	private static function process( array $post, array $active ): array {
-		$mode    = $post['wpbv_action'];
-		$fields  = $post['wpbv'];
+		$mode    = $post['ibverses_action'];
+		$fields  = $post['ibverses'];
 		$current = self::read();
 		$missing = array_diff( array_merge( array( $current['default'] ), array_values( $current['bindings'] ) ), array( '' ), array_keys( $active ) );
-		if ( $missing && 'save' === $mode && '1' !== ( $post['wpbv_clear_missing'] ?? '' ) ) {
+		if ( $missing && 'save' === $mode && '1' !== ( $post['ibverses_clear_missing'] ?? '' ) ) {
 			return array( 'status' => 'missing' );
 		}
 		if ( 'reset' === $mode ) {
@@ -381,7 +381,7 @@ final class Settings {
 				CachePolicy::settings();
 			}
 		}
-		$example = $post['wpbv_example'] ?? '';
+		$example = $post['ibverses_example'] ?? '';
 		return array(
 			'status'    => $mode,
 			'options'   => $options,

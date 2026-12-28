@@ -2,12 +2,12 @@
 /**
  * Presentation-only labels, independent of the edition's verse text.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\References;
+namespace InlineBibleVerses\References;
 
 /** Replace only the book span of a fully resolved citation. */
 final class Labels {

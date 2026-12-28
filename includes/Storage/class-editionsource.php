@@ -2,12 +2,12 @@
 /**
  * Validation of site-local edition records.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 declare(strict_types=1);
 
-namespace WpBibleVerses\Storage;
+namespace InlineBibleVerses\Storage;
 
 /** Support both historic and current technical catalog records. */
 final class EditionSource {

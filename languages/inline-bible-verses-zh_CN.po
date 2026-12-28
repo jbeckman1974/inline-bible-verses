@@ -11,8 +11,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-27 17:27+0000\n"
-"POT-Creation-Date: 2026-12-27T22:13:37+00:00\n"
-"Project-Id-Version: Inline Bible Verses 1.0.1\n"
+"POT-Creation-Date: 2026-12-28T02:17:16+00:00\n"
+"Project-Id-Version: Inline Bible Verses 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-bible-verses\n"
 "X-Domain: inline-bible-verses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -34,6 +34,11 @@ msgstr "使用导入的译本在文章和页面中预览经文。删除插件前
 #: inline-bible-verses.php:6
 msgid "Joseph Beckman"
 msgstr "Joseph Beckman"
+
+#. Author URI of the plugin
+#: inline-bible-verses.php:7
+msgid "https://github.com/jbeckman1974/inline-bible-verses"
+msgstr "https://github.com/jbeckman1974/inline-bible-verses"
 
 #: includes/class-admin.php:31
 msgid "Activate the library on one site at a time."

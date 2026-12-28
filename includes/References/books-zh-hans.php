@@ -2,7 +2,7 @@
 /**
  * Book labels in Simplified Chinese. Full name, abbreviation, short form, then additional input aliases.
  *
- * @package WPBibleVerses
+ * @package InlineBibleVerses
  */
 
 return array(

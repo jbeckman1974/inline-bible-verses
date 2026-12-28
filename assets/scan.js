@@ -213,7 +213,7 @@
 		return ! /[[\]]/.test( rest );
 	}
 
-	window.wpbvScan = function ( text ) {
+	window.ibVersesScan = function ( text ) {
 		if ( typeof text !== 'string' || text.length > 65536 || text.includes( '\0' ) ||
 			bytes.encode( text ).length > 65536 || ! safeBrackets( text ) || ! /[:：]/u.test( text ) && ! ( config.comma && text.includes( ',' ) ) ) {
 			return [];
@@ -259,4 +259,4 @@
 		}
 		return hits;
 	};
-}( window.wpbvEditor ) );
+}( window.ibVersesEditor ) );
