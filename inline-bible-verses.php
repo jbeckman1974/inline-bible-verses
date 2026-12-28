@@ -7,7 +7,6 @@
  * Author URI: https://github.com/jbeckman1974/inline-bible-verses
  * Requires at least: 6.7
  * Requires PHP: 8.0
- * Update URI: https://github.com/jbeckman1974/inline-bible-verses
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * SPDX-License-Identifier: GPL-3.0-only

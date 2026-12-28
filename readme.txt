@@ -32,11 +32,22 @@ Use WordPress 6.7 or later and PHP 8.0 or later. Imports and exports need HTTPS,
 
 **Using 1.0.x?** Version 1.1.0 requires a fresh installation. Back up your site and export your translations before removing 1.0.x. You’ll need to reimport them and reapply your settings and any **Keep as plain text** choices.
 
-1. Install and activate **Inline Bible Verses**. Open **Settings → Inline Bible Verses**.
-2. Download a translation from the [translation guide](https://github.com/jbeckman1974/inline-bible-verses/blob/main/TRANSLATIONS.md) or use your own files. The guide includes a public domain edition of the King James Version for readers in the United States.
-3. Choose **Import translation**. Select one ZIP or all the USFM or USJ book files for one edition. Check the language, translation details and book list. Choose **Stage translation**, then **Reload library**.
-4. Select the staged edition. To use it for references without a code, check the box for those references and choose **Activate and set as default**. Import additional editions one at a time, activate each one and check its code in **Reader settings**.
-5. Open a published post containing a reference. To include pages, enable **Show scripture previews on Pages** in **Reader settings** and save.
+**Install the plugin**
+
+1. In your WordPress dashboard, go to **Plugins → Add New Plugin** (called **Add Plugin** in some versions).
+2. Search for **Inline Bible Verses** by **Joseph Beckman**. Choose **Install Now**, then **Activate**.
+
+If you already have the plugin ZIP, choose **Upload Plugin** on the same screen, select the ZIP, then choose **Install Now** and **Activate Plugin**.
+
+**Import your first translation**
+
+1. Open **Settings → Inline Bible Verses** and choose **Import translation**.
+2. Select a Bible ZIP or all the USFM or USJ book files for one edition. Use your own files or [find a translation](https://github.com/jbeckman1974/inline-bible-verses/blob/main/TRANSLATIONS.md).
+3. Check the language, translation details and book list. Choose **Stage translation**, then **Reload library**.
+4. Select the staged edition. Check the box for references without a code and choose **Activate and set as default**.
+5. Open a published post containing a reference such as **John 3:16**. To include pages, enable **Show scripture previews on Pages** in **Reader settings** and save.
+
+For additional translations, activate each edition and check its code in **Reader settings**.
 
 == Frequently Asked Questions ==
 

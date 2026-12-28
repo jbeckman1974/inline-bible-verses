@@ -34,15 +34,26 @@ Use WordPress 6.7 or later and PHP 8.0 or later. Imports and exports require HTT
 
 > **Using 1.0.x?** Version 1.1.0 requires a fresh installation. Back up your site and export your translations before removing 1.0.x. You’ll need to reimport them and reapply your settings and any **Keep as plain text** choices.
 
-1. Download the plugin ZIP under **Assets** on the [GitHub release page](https://github.com/jbeckman1974/inline-bible-verses/releases/latest). In WordPress, open **Plugins → Add Plugin** (called **Add New Plugin** in some versions). Choose **Upload Plugin**, select `inline-bible-verses-1.1.0.zip`, then choose **Install Now** and **Activate Plugin**.
-2. Open **Settings → Inline Bible Verses → Import translation**. Select a separate Bible ZIP from the [translation guide](TRANSLATIONS.md) or your own book files. Review the edition, language and book list.
-3. Choose **Stage translation**, then **Reload library**. Select the staged revision. Check the box for references without a code and choose **Activate and set as default**.
-4. For additional translations, activate each edition and check its code under **Reader settings**. To include Pages, select **Show scripture previews on Pages** and save.
-5. Open an individual published post containing a reference. If you see plain text, check the active edition, default and codes, then clear the page cache.
+### Install the plugin
+
+In your WordPress dashboard, go to **Plugins → Add New Plugin** (called **Add Plugin** in some versions).
+
+- **WordPress.org** — Search for **Inline Bible Verses** by **Joseph Beckman**. Choose **Install Now**, then **Activate**.
+- **GitHub ZIP** — If the plugin isn’t listed yet, open the [latest GitHub release](https://github.com/jbeckman1974/inline-bible-verses/releases/latest). Under **Assets**, download the plugin ZIP (for example, `inline-bible-verses-1.1.0.zip`). In WordPress, choose **Upload Plugin**, select the ZIP, then choose **Install Now** and **Activate Plugin**.
+
+### Import your first translation
+
+1. Open **Settings → Inline Bible Verses** and choose **Import translation**. Select a Bible ZIP from the [translation guide](TRANSLATIONS.md) or your own USFM or USJ book files. Review the edition, language and book list.
+2. Choose **Stage translation**, then **Reload library**. Select the staged revision. Check the box for references without a code and choose **Activate and set as default**.
+3. Open a published post containing a reference such as **John 3:16**. To include pages, select **Show scripture previews on Pages** in **Reader settings** and save.
+
+For additional translations, activate each edition and check its code in **Reader settings**. If references stay plain, check the active edition, default and codes, then clear the page cache.
 
 ### Update an existing 1.1.x installation
 
-Back up your site and download the new plugin ZIP from [GitHub Releases](https://github.com/jbeckman1974/inline-bible-verses/releases). Upload it through **Plugins → Add Plugin → Upload Plugin**. Choose **Install Now**, check the versions and select **Replace current with uploaded**. Keep the existing plugin installed during the update. Deleting it removes your imported translations and settings.
+Back up your site. When WordPress offers an update, choose **Update now** under **Plugins → Installed Plugins**.
+
+If you installed the original GitHub 1.1.0 ZIP, switch to WordPress updates once the plugin is listed. Download the plugin ZIP from WordPress.org and choose **Plugins → Add New Plugin → Upload Plugin**. Select the ZIP, choose **Install Now**, check the versions and select **Replace current with uploaded**. Keep the plugin installed during the switch. Deleting it removes your translations and settings.
 
 ## Support and security
 
