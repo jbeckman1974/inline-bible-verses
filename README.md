@@ -32,8 +32,6 @@ An invalid reference, missing passage or unavailable translation stays plain. Th
 
 Use WordPress 6.7 or later and PHP 8.0 or later. Imports and exports require HTTPS, a modern browser with JavaScript and access to the WordPress REST API.
 
-> **Using 1.0.x?** Version 1.1.0 requires a fresh installation. Back up your site and export your translations before removing 1.0.x. You’ll need to reimport them and reapply your settings and any **Keep as plain text** choices.
-
 ### Install the plugin
 
 In your WordPress dashboard, go to **Plugins → Add New Plugin** (called **Add Plugin** in some versions).
