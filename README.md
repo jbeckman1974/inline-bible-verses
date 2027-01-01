@@ -38,6 +38,7 @@ In your WordPress dashboard, go to **Plugins → Add New Plugin** (called **Add 
 
 - **WordPress.org** — Search for **Inline Bible Verses** by **Joseph Beckman**. Choose **Install Now**, then **Activate**.
 - **GitHub ZIP** — If the plugin isn’t listed yet, open the [latest GitHub release](https://github.com/jbeckman1974/inline-bible-verses/releases/latest). Under **Assets**, download the plugin ZIP (for example, `inline-bible-verses-1.1.0.zip`). In WordPress, choose **Upload Plugin**, select the ZIP, then choose **Install Now** and **Activate Plugin**.
+(Note:  Plugin has been submitted to WordPress for review.  Once the plugin is approved and added to the plugin repository the corresponding .zip file release will be added to this repository.  It is intentionally omitted as there are a couple small things that will need to be changed even if the package is approved as-is, such as the plugin slug which is to be provided by WordPress).
 
 ### Import your first translation
 
